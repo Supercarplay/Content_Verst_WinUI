@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Content_Verst_WinUI (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Content_Verst_WinUI (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
