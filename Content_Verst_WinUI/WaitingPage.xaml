@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Content_Verst_WinUI.WaitingPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Content_Verst_WinUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Background="#002B5C">
+        <!-- Видео на весь экран -->
+        <MediaPlayerElement 
+        x:Name="VideoPlayer"
+        HorizontalAlignment="Center" 
+        VerticalAlignment="Center"
+        Width="500" 
+        Height="350"
+        AutoPlay="True"/>
+
+        <!-- Полупрозрачный оверлей -->
+        <Rectangle Fill="#80000000" 
+               HorizontalAlignment="Stretch" 
+               VerticalAlignment="Stretch"/>
+
+        <!-- Текст и индикатор загрузки -->
+        <StackPanel 
+        HorizontalAlignment="Center" 
+        VerticalAlignment="Center"
+        Spacing="20">
+
+            <ProgressRing 
+            IsActive="True" 
+            Width="50" 
+            Height="50"
+            Foreground="White"/>
+
+            <TextBlock 
+            Text="Выполняем..." 
+            FontSize="28" 
+            FontWeight="Bold" 
+            Foreground="White"
+            HorizontalAlignment="Center"
+            Margin="0,20,0,0"/>
+        </StackPanel>
+    </Grid>
+</Page>

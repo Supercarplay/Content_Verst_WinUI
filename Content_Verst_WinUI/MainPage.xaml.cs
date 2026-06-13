@@ -27,5 +27,10 @@ namespace Content_Verst_WinUI
         {
             InitializeComponent();
         }
+
+        private void Btn_Archive_click(object sender, RoutedEventArgs e)
+        {
+            this.Frame?.Navigate(typeof(WaitingPage), typeof(ArchivePage));
+        }
     }
 }
