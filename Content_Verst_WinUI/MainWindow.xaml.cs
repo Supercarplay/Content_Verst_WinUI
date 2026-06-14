@@ -26,7 +26,7 @@ namespace Content_Verst_WinUI
         public MainWindow()
         {
             InitializeComponent();
-            //RootFrame.IsNavigationStackEnabled = false;
+            RootFrame.IsNavigationStackEnabled = false;
         }
     }
 }

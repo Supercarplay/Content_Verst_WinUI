@@ -1,3 +1,4 @@
+using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -31,6 +32,14 @@ namespace Content_Verst_WinUI
         private void Btn_Archive_click(object sender, RoutedEventArgs e)
         {
             this.Frame?.Navigate(typeof(WaitingPage), typeof(ArchivePage));
+        }
+        private void Btn_Open_Settings_click(object sender, RoutedEventArgs e)
+        {
+            SettingsContainer.Visibility= Visibility.Visible;
+        }
+        private void Btn_Close_Settings_click(object sender, RoutedEventArgs e)
+        {
+            SettingsContainer.Visibility = Visibility.Collapsed;
         }
     }
 }
