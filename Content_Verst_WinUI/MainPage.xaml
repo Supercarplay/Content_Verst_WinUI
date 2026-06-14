@@ -36,7 +36,7 @@
                                         <Storyboard>
                                             <ObjectAnimationUsingKeyFrames Storyboard.TargetName="RootGrid" 
                                                                        Storyboard.TargetProperty="Background">
-                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Red"/>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="#AC0000"/>
                                             </ObjectAnimationUsingKeyFrames>
                                             <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" 
                                                                        Storyboard.TargetProperty="Foreground">
