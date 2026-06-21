@@ -202,7 +202,7 @@
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="45"/>
+                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
@@ -237,8 +237,8 @@
                     <!-- Текст в две колонки -->
                     <Grid Grid.Row="1" Grid.Column="0">
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="40"/>
-                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
@@ -249,11 +249,9 @@
                                    Text="Настройка видимости"
                                    HorizontalAlignment="Center"
                                    Margin="10"/>
-                        <CheckBox Grid.Row="1" Grid.Column="0"
-                                  VerticalAlignment="Top"/>
-                        <TextBlock Grid.Row="1" Grid.Column="1"
-                                   Text="Название"
-                                   />
+                        <CheckBox Grid.Row="1" Grid.Column="0" Height="20" Width="20"
+                                  VerticalAlignment="Top" Content="Название"/>
+
                     </Grid>
                     <TextBlock Grid.Row="1" Grid.Column="2"
                                Text="Настройка рассылки"
