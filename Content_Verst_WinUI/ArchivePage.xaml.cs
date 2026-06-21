@@ -31,4 +31,12 @@ public sealed partial class ArchivePage : Page
     {
         this.Frame?.Navigate(typeof(WaitingPage), typeof(MainPage));
     }
+    private void Btn_Open_Settings_click(object sender, RoutedEventArgs e)
+    {
+        SettingsContainer.Visibility = Visibility.Visible;
+    }
+    private void Btn_Close_Settings_click(object sender, RoutedEventArgs e)
+    {
+        SettingsContainer.Visibility = Visibility.Collapsed;
+    }
 }

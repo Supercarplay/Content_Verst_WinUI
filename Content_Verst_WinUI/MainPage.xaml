@@ -199,15 +199,67 @@
                 HorizontalAlignment="Center" 
                 VerticalAlignment="Center"
                 Width="500" Height="400">
-                <Button Width="40" Height="40" CornerRadius="1000" Content="X"  
-                        Foreground="#AC0000" 
-                        Background="#D9D9D9"
-                        Click="Btn_Close_Settings_click"
-                        HorizontalAlignment="Right"
-                        VerticalAlignment="Top"
-                        FontSize="20"
-                        Style="{StaticResource RedHoverButton}"
-                        />
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="45"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Заголовок по центру -->
+                    <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
+                               Padding="11 5 11 6"
+                               Text="Настройки" 
+                               VerticalAlignment="Top" 
+                               HorizontalAlignment="Center"
+                               FontSize="25"
+                               FontFamily="Segoe UI Semibold"/>
+
+                    <!-- Кнопка закрытия справа -->
+                    <Button Grid.Row="0" Grid.Column="2"
+                            Width="40" Height="40" 
+                            CornerRadius="1000" 
+                            Content="X"
+                            Foreground="#AC0000"
+                            Background="#D9D9D9"
+                            Click="Btn_Close_Settings_click"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            FontSize="20"
+                            Style="{StaticResource RedHoverButton}"/>
+
+                    <!-- Текст в две колонки -->
+                    <Grid Grid.Row="1" Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="40"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+                                   Text="Настройка видимости"
+                                   HorizontalAlignment="Center"
+                                   Margin="10"/>
+                        <CheckBox Grid.Row="1" Grid.Column="0"
+                                  VerticalAlignment="Top"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1"
+                                   Text="Название"
+                                   />
+                    </Grid>
+                    <TextBlock Grid.Row="1" Grid.Column="2"
+                               Text="Настройка рассылки"
+                               HorizontalAlignment="Center"
+                               Margin="10"/>
+                </Grid>
             </Border>
         </Grid>
     </Grid>
