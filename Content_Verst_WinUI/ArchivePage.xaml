@@ -64,6 +64,7 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="40"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
@@ -108,6 +109,13 @@
                 </Button>
             </Grid>
         </Border>
+        
+        <!--Панель поиска-->
+        <Grid Grid.Row="1" Margin="20 5 0 5">
+            <TextBox PlaceholderText="🔍 Поиск"
+             Background="WhiteSmoke" Foreground="Black"
+             PlaceholderForeground="Gray" HorizontalAlignment="Left" Width="500"/>
+        </Grid>
 
         <!-- ОСНОВНОЙ КОНТЕНТ -->
         <Grid Grid.Row="1" Padding="20">
