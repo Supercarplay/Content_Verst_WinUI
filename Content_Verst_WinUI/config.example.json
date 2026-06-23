@@ -1,0 +1,12 @@
+{
+  "Database": {
+    "Server": "localhost,1433",
+    "DatabaseName": "YourDatabase",
+    "UserId": "YourUser",
+    "Password": "YourPassword",
+    "TrustServerCertificate": true
+  },
+  "App": {
+    "CurrentUserId": 1
+  }
+}

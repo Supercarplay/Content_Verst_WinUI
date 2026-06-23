@@ -7,12 +7,14 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using System;
+using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
+using Content_Verst_WinUI.Services;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -24,9 +26,33 @@ namespace Content_Verst_WinUI
     /// </summary>
     public sealed partial class MainPage : Page
     {
+        private readonly Database _db = new Database();  // ← Database вместо DatabaseService
+        private readonly int _currentUserId = Config.Instance.GetCurrentUserId();
+
         public MainPage()
         {
-            InitializeComponent();
+            this.InitializeComponent();
+            LoadPosts();
+        }
+
+        private async void LoadPosts()
+        {
+            try
+            {
+                var posts = await _db.GetPostsByUserIdAsync(_currentUserId);
+                PostsListView.ItemsSource = posts;
+            }
+            catch (Exception ex)
+            {
+                var dialog = new ContentDialog
+                {
+                    XamlRoot=this.XamlRoot,
+                    Title = "Ошибка",
+                    Content = $"Не удалось загрузить данные: {ex.Message}",
+                    CloseButtonText = "OK"
+                };
+                await dialog.ShowAsync();
+            }
         }
 
         private void Btn_Archive_click(object sender, RoutedEventArgs e)
@@ -44,6 +70,15 @@ namespace Content_Verst_WinUI
         private void Save_settings(object sender, RoutedEventArgs e)
         {
             SettingsContainer.Visibility = Visibility.Collapsed;
+        }
+
+        private void EditButton_Click(object sender, RoutedEventArgs e)
+        {
+            
+        }
+        private void DeleteButton_Click(object sender, RoutedEventArgs e)
+        {
+            
         }
     }
 }
