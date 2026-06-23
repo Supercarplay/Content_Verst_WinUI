@@ -39,4 +39,8 @@ public sealed partial class ArchivePage : Page
     {
         SettingsContainer.Visibility = Visibility.Collapsed;
     }
+    private void Save_settings(object sender, RoutedEventArgs e)
+    {
+        SettingsContainer.Visibility = Visibility.Collapsed;
+    }
 }

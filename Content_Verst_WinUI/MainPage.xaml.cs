@@ -41,5 +41,9 @@ namespace Content_Verst_WinUI
         {
             SettingsContainer.Visibility = Visibility.Collapsed;
         }
+        private void Save_settings(object sender, RoutedEventArgs e)
+        {
+            SettingsContainer.Visibility = Visibility.Collapsed;
+        }
     }
 }

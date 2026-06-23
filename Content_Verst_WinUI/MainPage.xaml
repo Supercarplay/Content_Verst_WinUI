@@ -64,7 +64,7 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="40"/>
+            <RowDefinition Height="65"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
@@ -128,14 +128,23 @@
         </Border>
         
         <!--Панель поиска-->
-        <Grid Grid.Row="1" Margin="20 5 0 5">
-            <TextBox PlaceholderText="🔍 Поиск"
+        <Grid Grid.Row="1" Margin="20 5 0 0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="500"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox Grid.Column="0" PlaceholderText="🔍 Поиск"
                      Background="WhiteSmoke" Foreground="Black"
-                     PlaceholderForeground="Gray" HorizontalAlignment="Left" Width="500"/>
+                     PlaceholderForeground="Gray" HorizontalAlignment="Left"
+                     Width="500" Height="40" CornerRadius="10" 
+                     Padding="5,10,0,10"/>
+            <Button Grid.Column="1" Content="Фильтр" Height="40" Margin="5"
+                    Background="WhiteSmoke" Foreground="Black"
+                    CornerRadius="15"/>
         </Grid>
         
         <!-- ОСНОВНОЙ КОНТЕНТ -->
-        <Grid Grid.Row="2" Padding="20">
+        <Grid Grid.Row="2" Padding="20 5 20 20">
             <!-- Таблица постов -->
             <Border Grid.Row="0" 
                     Background="#003B7A" 
