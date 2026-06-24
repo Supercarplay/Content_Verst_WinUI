@@ -159,13 +159,13 @@
                     <!-- Заголовки таблицы -->
                     <Grid Grid.Row="0" Padding="10" Background="#002B5C" CornerRadius="4,4,0,0">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" MaxWidth="120"/>
-                            <ColumnDefinition Width="*" MaxWidth="300"/>
-                            <ColumnDefinition Width="*" MaxWidth="300"/>
-                            <ColumnDefinition Width="*" MinWidth="300"/>
-                            <ColumnDefinition Width="*" MinWidth="300"/>
-                            <ColumnDefinition Width="*" MaxWidth="200"/>
-                            <ColumnDefinition Width="*" MaxWidth="120"/>
+                            <ColumnDefinition Width="*" MaxWidth="120"/><!--Дата-->
+                            <ColumnDefinition Width="*" MaxWidth="200"/><!--Название-->
+                            <ColumnDefinition Width="*" MaxWidth="200"/><!--Описание-->
+                            <ColumnDefinition Width="*" /><!--Текст-->
+                            <ColumnDefinition Width="*" /><!--Сценарий-->
+                            <ColumnDefinition Width="*" MaxWidth="100"/><!--Медиа-->
+                            <ColumnDefinition Width="*" MaxWidth="100"/><!--Действие-->
                         </Grid.ColumnDefinitions>
 
                         <TextBlock Grid.Column="0" Text="Дата" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
@@ -179,63 +179,70 @@
 
                     <!-- Список постов (ListView) -->
                     <ListView Grid.Row="1" 
-                  x:Name="PostsListView" 
-                  Background="Transparent"
-                  BorderThickness="0"
-                  SelectionMode="None"
-                  Margin="0,5,0,0">
+                              x:Name="PostsListView" 
+                              Background="Transparent"
+                              SelectionMode="None"
+                              Margin="0,5,0,0">
                         <ListView.ItemTemplate>
                             <DataTemplate>
                                 <Border Padding="10" 
-                            BorderBrush="#1E5A8E" 
+                            BorderBrush="White" 
                             BorderThickness="0,0,0,1">
                                     <Grid>
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" MaxWidth="120"/>
-                                            <ColumnDefinition Width="*" MaxWidth="200"/>
-                                            <ColumnDefinition Width="*" MaxWidth="200"/>
-                                            <ColumnDefinition Width="*" MinWidth="200"/>
-                                            <ColumnDefinition Width="*" MinWidth="200"/>
-                                            <ColumnDefinition Width="*" MaxWidth="200"/>
-                                            <ColumnDefinition Width="*" MaxWidth="120"/>
+                                            <ColumnDefinition Width="*" MaxWidth="120"/> <!--Дата-->
+                                            <ColumnDefinition Width="*" MaxWidth="200"/> <!--Название-->
+                                            <ColumnDefinition Width="*" MaxWidth="200"/> <!--Описание-->
+                                            <ColumnDefinition Width="*" /> <!--Текст-->
+                                            <ColumnDefinition Width="*" /> <!--Сценарий-->
+                                            <ColumnDefinition Width="*" MaxWidth="100"/> <!--Медиа-->
+                                            <ColumnDefinition Width="*" MaxWidth="100"/> <!--Действие-->
                                         </Grid.ColumnDefinitions>
 
                                         <TextBlock Grid.Column="0" 
                                        Text="{Binding Date_post}" 
                                        Foreground="White"
                                        VerticalAlignment="Center"
-                                       HorizontalAlignment="Center"/>
+                                       HorizontalAlignment="Center"
+                                                   TextWrapping="Wrap"
+                                                   Margin="10"/>
 
                                         <TextBlock Grid.Column="1" 
                                        Text="{Binding name_post}" 
                                        Foreground="White"
                                        FontWeight="SemiBold"
                                        VerticalAlignment="Center"
-                                       TextWrapping="Wrap"/>
+                                       TextWrapping="Wrap"
+                                                   Margin="10"/>
 
                                         <TextBlock Grid.Column="2" 
                                        Text="{Binding About_post}" 
-                                       Foreground="#B0C4DE"
+                                       Foreground="White"
                                        VerticalAlignment="Center"
-                                       TextWrapping="Wrap"/>
+                                       TextWrapping="Wrap"
+                                                   Margin="10"/>
 
                                         <TextBlock Grid.Column="3" 
                                        Text="{Binding Text_post}" 
-                                       Foreground="#B0C4DE"
+                                       Foreground="White"
                                        VerticalAlignment="Center"
-                                       TextWrapping="Wrap"/>
+                                       TextWrapping="Wrap"
+                                                   Margin="10"/>
 
                                         <TextBlock Grid.Column="4" 
                                        Text="{Binding Scenario_post}" 
-                                       Foreground="#B0C4DE"
+                                       Foreground="White"
                                        VerticalAlignment="Center"
-                                       TextWrapping="Wrap"/>
+                                       TextWrapping="Wrap"
+                                                   Margin="10"/>
 
                                         <TextBlock Grid.Column="5" 
                                        Text="{Binding ViewMedia_post}" 
-                                       Foreground="#B0C4DE"
+                                       Foreground="White"
                                        VerticalAlignment="Center"
-                                       TextWrapping="Wrap"/>
+                                       TextWrapping="Wrap"
+                                                   HorizontalAlignment="Center"
+                                                   Margin="10"/>
 
                                         <StackPanel Grid.Column="6" 
                                         Orientation="Horizontal" 
@@ -257,6 +264,13 @@
                                         Tag="{Binding ID}"
                                         Click="DeleteButton_Click"/>
                                         </StackPanel>
+
+                                        <Rectangle Grid.Column="0" HorizontalAlignment="Right" Width="1" Fill="WhiteSmoke" Margin="0.5"/>
+                                        <Rectangle Grid.Column="1" HorizontalAlignment="Right" Width="1" Fill="WhiteSmoke" Margin="0.5"/>
+                                        <Rectangle Grid.Column="2" HorizontalAlignment="Right" Width="1" Fill="WhiteSmoke" Margin="0.5"/>
+                                        <Rectangle Grid.Column="3" HorizontalAlignment="Right" Width="1" Fill="WhiteSmoke" Margin="0.5"/>
+                                        <Rectangle Grid.Column="4" HorizontalAlignment="Right" Width="1" Fill="WhiteSmoke" Margin="0.5"/>
+                                        <Rectangle Grid.Column="5" HorizontalAlignment="Right" Width="1" Fill="WhiteSmoke" Margin="0.5"/>
                                     </Grid>
                                 </Border>
                             </DataTemplate>

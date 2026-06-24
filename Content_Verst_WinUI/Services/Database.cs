@@ -29,7 +29,7 @@ namespace Content_Verst_WinUI.Services
                 SELECT ID, Users_ID, Date_post, name_post, About_post, Text_post, Scencens_post, ViewMedia_post, Approved, Published
                 FROM TablePost 
                 WHERE Users_ID = @Users_ID AND Published = 0
-                ORDER BY Date_post DESC";
+                ORDER BY Date_post ASC";
 
             using var command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@Users_ID", userId);
