@@ -54,6 +54,10 @@ namespace Content_Verst_WinUI
                 await dialog.ShowAsync();
             }
         }
+        private async void DeletePost(string postId) 
+        {
+            
+        }
 
         private void Btn_Archive_click(object sender, RoutedEventArgs e)
         {
@@ -76,9 +80,18 @@ namespace Content_Verst_WinUI
         {
             
         }
-        private void DeleteButton_Click(object sender, RoutedEventArgs e)
+        private async void DeleteButton_Click(object sender, RoutedEventArgs e)
         {
             
+        }
+        private void Btn_Add_Post_click(object sender, RoutedEventArgs e)
+        {
+            PanelAddEdit_post.Visibility= Visibility.Visible;
+            TextBlock_AddEdit_post.Text = "Добавление постов";
+        }
+        private void Btn_Close_AddEdit_click(object sender, RoutedEventArgs e) 
+        {
+            PanelAddEdit_post.Visibility = Visibility.Collapsed;
         }
     }
 }
