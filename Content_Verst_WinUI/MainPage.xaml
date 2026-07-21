@@ -421,10 +421,9 @@
                     Padding="20"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
-                    Width="700" Height="Auto">
+                    Width="700" Height="Auto" MaxHeight="1000">
                 <Grid>
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
@@ -432,7 +431,6 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
 
                     <!-- Заголовок по центру -->
@@ -446,7 +444,7 @@
                        FontFamily="Segoe UI Semibold"/>
 
                      <!-- Кнопка закрытия справа -->
-                     <Button Grid.Row="0" Grid.Column="2"
+                     <Button Grid.Row="0" Grid.Column="3"
                             Width="40" Height="40" 
                             CornerRadius="1000" 
                             Content="X"
@@ -457,7 +455,31 @@
                             VerticalAlignment="Top"
                             FontSize="20"
                             Style="{StaticResource RedHoverButton}"/>
-
+                    <!--Основной контент-->
+                    <ScrollView Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  Padding="0,10,0,0">
+                        <Grid Grid.Row="1" Grid.Column="0">
+                            <!-- Настройка строк -->
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <!-- Настройка столбцов -->
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                        
+                        
+                            <TextBlock Text="Название поста" Grid.Column="0"
+                                       FontSize="13"/>
+                            <TextBox Grid.Column="0"
+                                     Background="WhiteSmoke" Foreground="Black"
+                                     PlaceholderForeground="Gray" PlaceholderText="Название поста"/>
+                        </Grid>
+                    </ScrollView>
                 </Grid>
             </Border>
             
