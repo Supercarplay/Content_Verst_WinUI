@@ -458,11 +458,15 @@
                     <!--Основной контент-->
                     <ScrollView Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
                                   VerticalScrollBarVisibility="Auto"
-                                  HorizontalScrollBarVisibility="Disabled"
                                   Padding="0,10,0,0">
-                        <Grid Grid.Row="1" Grid.Column="0">
+                        <Grid Grid.Row="1" Grid.Column="0"
+                              ColumnSpacing="25" RowSpacing="5">
                             <!-- Настройка строк -->
                             <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
@@ -473,11 +477,85 @@
                             </Grid.ColumnDefinitions>
                         
                         
-                            <TextBlock Text="Название поста" Grid.Column="0"
+                            <TextBlock Text="Название поста" Grid.Column="0" Grid.Row="0"
                                        FontSize="13"/>
-                            <TextBox Grid.Column="0"
+                            <TextBox x:Name="NamePost" Grid.Column="0" Grid.Row="1"
                                      Background="WhiteSmoke" Foreground="Black"
-                                     PlaceholderForeground="Gray" PlaceholderText="Название поста"/>
+                                     PlaceholderForeground="Gray" PlaceholderText="Название поста"
+                                     TextWrapping="Wrap"
+                                     Height="60"/>
+                            <TextBlock Text="Описание поста" Grid.Column="1" Grid.Row="0"
+                                        FontSize="13"/>
+                            <TextBox x:Name="AboutPost"
+                                     Grid.Column="1" Grid.Row="1"
+                                     Background="WhiteSmoke" Foreground="Black"
+                                     PlaceholderForeground="Gray" PlaceholderText="Описание поста"
+                                     TextWrapping="Wrap"/>
+                            
+                            <!-- Панель текста и сценария (изначально скрыта) -->
+                            <Button Content="Текст и сценарий поста" Grid.Row="2" Grid.ColumnSpan="2"
+                                    Height="35" 
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    FontSize="15"
+                                    Margin="0 10 0 5"
+                                    Click="Btn_TextPanel_Click"/> 
+                            <Grid x:Name="TextPanel" 
+                                  Visibility="Collapsed"
+                                  Margin="0,10,0,0"
+                                  Grid.Row="3" Grid.ColumnSpan="2"
+                                  ColumnSpacing="25" RowSpacing="5"
+                                  Padding="0 -10 0 0">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Текст поста" Grid.Column="0" Grid.Row="0"
+                                           FontSize="13"/>
+                                <TextBox x:Name="TextPost"
+                                         Grid.Column="0" Grid.Row="1"
+                                         Background="WhiteSmoke" Foreground="Black"
+                                         PlaceholderForeground="Gray" PlaceholderText="Текст поста"
+                                         TextWrapping="Wrap"
+                                         Height="150"
+                                         />
+                                <TextBlock Text="Сценарий поста" Grid.Column="1" Grid.Row="0"
+                                           FontSize="13"/>
+                                <TextBox x:Name="ScentPost"
+                                         Grid.Column="1" Grid.Row="1"
+                                         Background="WhiteSmoke" Foreground="Black"
+                                         PlaceholderForeground="Gray" PlaceholderText="Сценарий поста"
+                                         TextWrapping="Wrap"/>
+                            </Grid>
+                            <!-- Панель Медиа (изначально скрыта) -->
+                            <Button Content="Медиа" Grid.Row="4" Grid.ColumnSpan="2"
+                                    Height="35" 
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    FontSize="15"
+                                    Margin="0 10 0 5"
+                                    Click="Btn_MediaPanel_Click"/>
+                            <Grid x:Name="MediaPanel" 
+                                  Visibility="Collapsed"
+                                  Margin="0,10,0,0"
+                                  Grid.Row="5" Grid.ColumnSpan="2"
+                                  ColumnSpacing="25" RowSpacing="5"
+                                  Padding="0 -10 0 0">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Текст поста" Grid.Column="0" Grid.Row="0"
+                                           FontSize="13"/>
+                            </Grid>
                         </Grid>
                     </ScrollView>
                 </Grid>

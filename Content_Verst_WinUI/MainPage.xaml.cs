@@ -92,6 +92,34 @@ namespace Content_Verst_WinUI
         private void Btn_Close_AddEdit_click(object sender, RoutedEventArgs e) 
         {
             PanelAddEdit_post.Visibility = Visibility.Collapsed;
+            NamePost.Text="";
+            AboutPost.Text = "";
+            TextPost.Text = "";
+            ScentPost.Text = "";
+        }
+        private void Btn_TextPanel_Click(object sender, RoutedEventArgs e)
+        {
+            if (TextPanel.Visibility == Visibility.Visible)
+            {
+                TextPanel.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+                TextPanel.Visibility = Visibility.Visible;
+                MediaPanel.Visibility = Visibility.Collapsed;
+            }
+        }
+        private void Btn_MediaPanel_Click(object sender, RoutedEventArgs e)
+        {
+            if (MediaPanel.Visibility == Visibility.Visible)
+            {
+                MediaPanel.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+                MediaPanel.Visibility = Visibility.Visible;
+                TextPanel.Visibility = Visibility.Collapsed;
+            }
         }
     }
 }
