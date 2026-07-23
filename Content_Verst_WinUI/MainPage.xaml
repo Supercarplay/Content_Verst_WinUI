@@ -114,6 +114,7 @@
                         CornerRadius="22"
                         Padding="15,10"
                         FontSize="16"
+                        Click="Update_TablePost_click"
                         />
 
                 <!-- Кнопка Настройки -->
@@ -201,69 +202,68 @@
                                         </Grid.ColumnDefinitions>
 
                                         <TextBlock Grid.Column="0" 
-                                       Text="{Binding Date_post}" 
-                                       Foreground="White"
-                                       VerticalAlignment="Center"
-                                       HorizontalAlignment="Center"
+                                                   Text="{Binding Date_post}" 
+                                                   Foreground="White"
+                                                   VerticalAlignment="Center"
+                                                   HorizontalAlignment="Center"
                                                    TextWrapping="Wrap"
                                                    Margin="10"/>
 
                                         <TextBlock Grid.Column="1" 
-                                       Text="{Binding name_post}" 
-                                       Foreground="White"
-                                       FontWeight="SemiBold"
-                                       VerticalAlignment="Center"
-                                       TextWrapping="Wrap"
+                                                   Text="{Binding name_post}" 
+                                                   Foreground="White"
+                                                   FontWeight="SemiBold"
+                                                   VerticalAlignment="Center"
+                                                   TextWrapping="Wrap"
                                                    Margin="10"/>
 
                                         <TextBlock Grid.Column="2" 
-                                       Text="{Binding About_post}" 
-                                       Foreground="White"
-                                       VerticalAlignment="Center"
-                                       TextWrapping="Wrap"
+                                                   Text="{Binding About_post}" 
+                                                   Foreground="White"
+                                                   VerticalAlignment="Center"
+                                                   TextWrapping="Wrap"
                                                    Margin="10"/>
 
                                         <TextBlock Grid.Column="3" 
-                                       Text="{Binding Text_post}" 
-                                       Foreground="White"
-                                       VerticalAlignment="Center"
-                                       TextWrapping="Wrap"
+                                                   Text="{Binding Text_post}" 
+                                                   Foreground="White"
+                                                   VerticalAlignment="Center"
+                                                   TextWrapping="Wrap"
                                                    Margin="10"/>
 
                                         <TextBlock Grid.Column="4" 
-                                       Text="{Binding Scenario_post}" 
-                                       Foreground="White"
-                                       VerticalAlignment="Center"
-                                       TextWrapping="Wrap"
+                                                   Text="{Binding Scenario_post}" 
+                                                   Foreground="White"
+                                                   VerticalAlignment="Center"
+                                                   TextWrapping="Wrap"
                                                    Margin="10"/>
 
-                                        <TextBlock Grid.Column="5" 
-                                       Text="{Binding ViewMedia_post}" 
-                                       Foreground="White"
-                                       VerticalAlignment="Center"
-                                       TextWrapping="Wrap"
-                                                   HorizontalAlignment="Center"
-                                                   Margin="10"/>
+                                        <HyperlinkButton Content="{Binding ViewMedia_post}" 
+                                                         Tag="{Binding Files}" 
+                                                         Grid.Column="5" 
+                                                         VerticalAlignment="Center"
+                                                         Foreground="#B0C4DE"
+                                                         Click="FileLink_Click"/>
 
                                         <StackPanel Grid.Column="6" 
-                                        Orientation="Horizontal" 
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        Spacing="5">
+                                                    Orientation="Horizontal" 
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    Spacing="5">
                                             <Button Content="✎" 
-                                        Width="32" Height="32"
-                                        CornerRadius="6"
-                                        Background="#28A745"
-                                        Foreground="White"
-                                        Tag="{Binding ID}"
-                                        Click="EditButton_Click"/>
+                                                    Width="32" Height="32"
+                                                    CornerRadius="6"
+                                                    Background="#28A745"
+                                                    Foreground="White"
+                                                    Tag="{Binding ID}"
+                                                    Click="EditButton_Click"/>
                                             <Button Content="✕" 
-                                        Width="32" Height="32"
-                                        CornerRadius="6"
-                                        Background="#DC3545"
-                                        Foreground="White"
-                                        Tag="{Binding ID}"
-                                        Click="DeleteButton_Click"/>
+                                                    Width="32" Height="32"
+                                                    CornerRadius="6"
+                                                    Background="#DC3545"
+                                                    Foreground="White"
+                                                    Tag="{Binding ID}"
+                                                    Click="DeleteButton_Click"/>
                                         </StackPanel>
 
                                         <Rectangle Grid.Column="0" HorizontalAlignment="Right" Width="1" Fill="WhiteSmoke" Margin="0.5"/>
@@ -348,17 +348,17 @@
                                    HorizontalAlignment="Center"
                                    Margin="10"/>
                         <CheckBox Grid.Row="1" Grid.Column="0" Height="20" Width="20"
-                                  VerticalAlignment="Top" Content="Дата"/>
+                                  VerticalAlignment="Top" Content="Дата" x:Name="VisibleData_CheckBox"/>
                         <CheckBox Grid.Row="2" Grid.Column="0" Height="20" Width="20"
-                                  VerticalAlignment="Top" Content="Название"/>
+                                  VerticalAlignment="Top" Content="Название" x:Name="VisibleName_CheckBox"/>
                         <CheckBox Grid.Row="3" Grid.Column="0" Height="20" Width="20"
-                                  VerticalAlignment="Top" Content="Описание"/>
+                                  VerticalAlignment="Top" Content="Описание" x:Name="VisibleAbout_CheckBox"/>
                         <CheckBox Grid.Row="4" Grid.Column="0" Height="20" Width="20"
-                                  VerticalAlignment="Top" Content="Текст"/>
+                                  VerticalAlignment="Top" Content="Текст" x:Name="VisibleText_CheckBox"/>
                         <CheckBox Grid.Row="5" Grid.Column="0" Height="20" Width="20"
-                                  VerticalAlignment="Top" Content="Сценарий"/>
+                                  VerticalAlignment="Top" Content="Сценарий" x:Name="VisibleScenario_CheckBox"/>
                         <CheckBox Grid.Row="6" Grid.Column="0" Height="20" Width="20"
-                                  VerticalAlignment="Top" Content="Медиа"/>
+                                  VerticalAlignment="Top" Content="Медиа" x:Name="VisibleMedia_CheckBox"/>
                     </Grid>
 
                     <!-- Настройки справа -->
@@ -469,6 +469,8 @@
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
                             <!-- Настройка столбцов -->
                             <Grid.ColumnDefinitions>
@@ -492,6 +494,7 @@
                                      PlaceholderForeground="Gray" PlaceholderText="Описание поста"
                                      TextWrapping="Wrap"/>
                             
+
                             <!-- Панель текста и сценария (изначально скрыта) -->
                             <Button Content="Текст и сценарий поста" Grid.Row="2" Grid.ColumnSpan="2"
                                     Height="35" 
@@ -525,7 +528,7 @@
                                          />
                                 <TextBlock Text="Сценарий поста" Grid.Column="1" Grid.Row="0"
                                            FontSize="13"/>
-                                <TextBox x:Name="ScentPost"
+                                <TextBox x:Name="ScenarioPost"
                                          Grid.Column="1" Grid.Row="1"
                                          Background="WhiteSmoke" Foreground="Black"
                                          PlaceholderForeground="Gray" PlaceholderText="Сценарий поста"
@@ -550,12 +553,30 @@
                                     <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Text="Текст поста" Grid.Column="0" Grid.Row="0"
+                                <TextBlock Text="Медиа" Grid.Column="0" Grid.Row="0"
                                            FontSize="13"/>
+                                <Button x:Name="AttachFile"
+                                        Content="Прикрепить файл" Grid.Column="0" Grid.Row="1" CornerRadius="15" Click="AttachFile_Click"/>
+                                <HyperlinkButton x:Name="FileLink"
+                                                 Content="" 
+                                                 Grid.Column="1" Grid.Row="1" 
+                                                 Margin="0 5 0 5"
+                                                 Foreground="White"
+                                                 Click="FileLink_Click"/>
                             </Grid>
+                            <!-- Конечные кнопки -->
+                            <CheckBox x:Name="AprovedPost_CheckBox" Content="Согласовать пост"
+                                      Grid.Row="6"/>
+                            <Button x:Name="Btn_SavePost" 
+                                    Grid.Row="7" Grid.ColumnSpan="2" Content="Сохранить"
+                                    Foreground="Black"
+                                    Background="WhiteSmoke"
+                                    HorizontalAlignment="Center"
+                                    FontSize="16" Width="200" Height="40" CornerRadius="15"
+                                    Click="Btn_SavePost_Click"/>
                         </Grid>
                     </ScrollView>
                 </Grid>

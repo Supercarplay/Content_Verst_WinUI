@@ -16,6 +16,7 @@ namespace Content_Verst_WinUI.Services
         public string Text_post { get; set; }
         public string Scenario_post { get; set; }
         public string ViewMedia_post { get; set; }
+        public string Files { get; set; }
         public bool Approved { get; set; }
         public bool Published { get; set; }
     }

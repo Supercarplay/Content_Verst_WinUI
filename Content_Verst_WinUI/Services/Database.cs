@@ -26,7 +26,7 @@ namespace Content_Verst_WinUI.Services
             await connection.OpenAsync();
 
             string query = @"
-                SELECT ID, Users_ID, Date_post, name_post, About_post, Text_post, Scencens_post, ViewMedia_post, Approved, Published
+                SELECT ID, Users_ID, Date_post, name_post, About_post, Text_post, Scencens_post, ViewMedia_post, Files, Approved, Published
                 FROM TablePost 
                 WHERE Users_ID = @Users_ID AND Published = 0
                 ORDER BY Date_post ASC";
@@ -48,12 +48,59 @@ namespace Content_Verst_WinUI.Services
                     Text_post = reader.IsDBNull(5) ? "" : reader.GetString(5),
                     Scenario_post = reader.IsDBNull(6) ? "" : reader.GetString(6),
                     ViewMedia_post = reader.IsDBNull(7) ? "" : reader.GetString(7),
+                    Files = reader.IsDBNull(8) ? "" : reader.GetString(8),
                     //Approved = reader.IsDBNull(8) ? false : reader.GetBoolean(10),
                     //Published = reader.IsDBNull(9) ? false : reader.GetBoolean(8)
                 });
             }
 
             return posts;
+        }
+
+        public async Task<SettingsItem> GetSettingsByUserIdAsync(int userId)
+        {
+            using var connection = GetConnection();
+            await connection.OpenAsync();
+
+            string query = @"
+                SELECT ID_Users, Visible_Data, Visible_Name, Visible_About, Visible_Text, Visible_Scences, Visible_Media, has_Approved, End_Word
+                FROM UserSettings 
+                WHERE ID_Users = @ID_Users";
+
+            using var command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@ID_Users", userId);
+
+            using var reader = await command.ExecuteReaderAsync();
+
+            if (await reader.ReadAsync())
+            {
+                return new SettingsItem
+                {
+                    ID_Users = reader.GetInt32(0),
+                    Visible_Data = reader.IsDBNull(1) ? false : reader.GetBoolean(1),
+                    Visible_Name = reader.IsDBNull(2) ? false : reader.GetBoolean(2),
+                    Visible_About = reader.IsDBNull(3) ? false : reader.GetBoolean(3),
+                    Visible_Text = reader.IsDBNull(4) ? false : reader.GetBoolean(4),
+                    Visible_Scences = reader.IsDBNull(5) ? false : reader.GetBoolean(5),
+                    Visible_Media = reader.IsDBNull(6) ? false : reader.GetBoolean(6),
+                    has_Approved = reader.IsDBNull(7) ? false : reader.GetBoolean(7),
+                    End_Word = reader.IsDBNull(8) ? "" : reader.GetString(8)
+                };
+            }
+
+            // Если настроек нет — возвращаем дефолтные
+            return new SettingsItem
+            {
+                ID_Users = userId,
+                Visible_Data = true,
+                Visible_Name = true,
+                Visible_About = true,
+                Visible_Text = true,
+                Visible_Scences = true,
+                Visible_Media = true,
+                has_Approved = false,
+                End_Word = ""
+            };
         }
 
         public async Task AddPostAsync(PostItem post)
