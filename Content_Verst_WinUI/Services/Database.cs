@@ -49,7 +49,7 @@ namespace Content_Verst_WinUI.Services
                     Scenario_post = reader.IsDBNull(6) ? "" : reader.GetString(6),
                     ViewMedia_post = reader.IsDBNull(7) ? "" : reader.GetString(7),
                     Files = reader.IsDBNull(8) ? "" : reader.GetString(8),
-                    //Approved = reader.IsDBNull(8) ? false : reader.GetBoolean(10),
+                    Approved = reader.IsDBNull(9) ? false : reader.GetBoolean(9),
                     //Published = reader.IsDBNull(9) ? false : reader.GetBoolean(8)
                 });
             }
@@ -109,7 +109,7 @@ namespace Content_Verst_WinUI.Services
             await connection.OpenAsync();
 
             string query = @"
-                INSERT INTO TablePost (UserID, Date_post, name_post, About_post, Text_post, Scenario_post, ViewMedia_post, Approved, Published)
+                INSERT INTO TablePost (UserID, Date_post, name_post, About_post, Text_post, Scencens_post, ViewMedia_post, Approved, Published)
                 VALUES (@UserID, @Date_post, @name_post, @About_post, @Text_post, @Scenario_post, @ViewMedia_post, @Approved, 0)";
 
             using var command = new SqlCommand(query, connection);
@@ -135,7 +135,7 @@ namespace Content_Verst_WinUI.Services
                 SET name_post = @name_post, 
                     About_post = @About_post, 
                     Text_post = @Text_post,
-                    Scenario_post = @Scenario_post,
+                    Scencens_post = @Scenario_post,
                     ViewMedia_post = @ViewMedia_post,
                     Approved = @Approved
                 WHERE ID = @ID";

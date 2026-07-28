@@ -43,7 +43,7 @@ namespace Content_Verst_WinUI.Services
             try
             {
                 // Путь к config.json в папке приложения
-                string configPath = Path.Combine(AppContext.BaseDirectory, "config.json");
+                string configPath = System.IO.Path.Combine(AppContext.BaseDirectory, "config.json");
 
                 if (!File.Exists(configPath))
                 {

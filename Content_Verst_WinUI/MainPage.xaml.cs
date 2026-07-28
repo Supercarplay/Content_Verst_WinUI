@@ -96,7 +96,43 @@ namespace Content_Verst_WinUI
 
         private void EditButton_Click(object sender, RoutedEventArgs e)
         {
-            
+            if (sender is Button btn && btn.Tag is int postId)
+            {
+                // 1. Находим пост в текущем списке
+                var posts = PostsListView.ItemsSource as List<PostItem>;
+                var postToEdit = posts?.FirstOrDefault(p => p.ID == postId);
+
+                if (postToEdit != null)
+                {
+                    // 2. Заполняем поля
+                    NamePost.Text = postToEdit.name_post;
+                    AboutPost.Text = postToEdit.About_post;
+                    TextPost.Text = postToEdit.Text_post;
+                    ScenarioPost.Text = postToEdit.Scenario_post;
+                    AprovedPost_CheckBox.IsChecked = postToEdit.Approved;
+
+                    // 3. Восстанавливаем файл
+                    if (!string.IsNullOrEmpty(postToEdit.Files))
+                    {
+                        FileLink.Content = postToEdit.Files;
+                        FileLink.Tag = postToEdit.Files; // КРИТИЧЕСКИ ВАЖНО!
+                        FileLink.Visibility = Visibility.Visible;
+                    }
+                    else
+                    {
+                        FileLink.Content = "";
+                        FileLink.Tag = "";
+                        FileLink.Visibility = Visibility.Collapsed;
+                    }
+
+                    // 4. УКАЗЫВАЕМ РЕЖИМ "РЕДАКТИРОВАНИЕ" через Tag
+                    Btn_SavePost.Tag = postToEdit.ID;
+
+                    // 5. Настраиваем интерфейс
+                    TextBlock_AddEdit_post.Text = "Редактирование поста";
+                    PanelAddEdit_post.Visibility = Visibility.Visible;
+                }
+            }
         }
         private async void DeleteButton_Click(object sender, RoutedEventArgs e)
         {
@@ -104,16 +140,39 @@ namespace Content_Verst_WinUI
         }
         private void Btn_Add_Post_click(object sender, RoutedEventArgs e)
         {
-            PanelAddEdit_post.Visibility= Visibility.Visible;
-            TextBlock_AddEdit_post.Text = "Добавление постов";
+            // 1. Очищаем все поля
+            NamePost.Text = "";
+            AboutPost.Text = "";
+            TextPost.Text = "";
+            ScenarioPost.Text = "";
+            AprovedPost_CheckBox.IsChecked = false;
+
+            // 2. Сбрасываем файл
+            _selectedFileForUpload = null;
+            FileLink.Content = "";
+            FileLink.Tag = "";
+            FileLink.Visibility = Visibility.Collapsed;
+
+            // 3. УКАЗЫВАЕМ РЕЖИМ "ДОБАВЛЕНИЕ" через Tag
+            Btn_SavePost.Tag = null;
+
+            // 4. Настраиваем интерфейс
+            TextBlock_AddEdit_post.Text = "Добавление поста";
+            PanelAddEdit_post.Visibility = Visibility.Visible;
         }
         private void Btn_Close_AddEdit_click(object sender, RoutedEventArgs e) 
         {
             PanelAddEdit_post.Visibility = Visibility.Collapsed;
-            NamePost.Text="";
+            NamePost.Text = "";
             AboutPost.Text = "";
             TextPost.Text = "";
             ScenarioPost.Text = "";
+            AprovedPost_CheckBox.IsChecked = false;
+            _selectedFileForUpload = null;
+            FileLink.Content = "";
+            FileLink.Tag = "";
+            FileLink.Visibility = Visibility.Collapsed;
+            Btn_SavePost.Tag = null;
         }
         private void Btn_TextPanel_Click(object sender, RoutedEventArgs e)
         {
@@ -217,6 +276,92 @@ namespace Content_Verst_WinUI
             catch (Exception ex)
             {
                 await ShowErrorDialog($"Ошибка выбора файла: {ex.Message}");
+            }
+        }
+        private async void Btn_SavePost_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                string fileNameToSave = "";
+                string mediaType = "Ничего";
+
+                // ШАГ 1: Обработка файла
+                if (_selectedFileForUpload != null)
+                {
+                    // Пользователь выбрал НОВЫЙ файл
+                    var networkFolder = await StorageFolder.GetFolderFromPathAsync(NetworkFolderPath);
+                    var copiedFile = await _selectedFileForUpload.CopyAsync(
+                        networkFolder, null,
+                        NameCollisionOption.GenerateUniqueName
+                    );
+                    fileNameToSave = copiedFile.Name;
+                    mediaType = "Файл";
+                }
+                else
+                {
+                    // Используем СТАРЫЙ файл из редактирования
+                    fileNameToSave = FileLink.Tag as string ?? "";
+                    if (!string.IsNullOrEmpty(fileNameToSave))
+                    {
+                        mediaType = "Файл";
+                    }
+                }
+
+                // ШАГ 2: Проверка режима (Добавление или Редактирование)
+                if (Btn_SavePost.Tag is int postId && postId > 0)
+                {
+                    // === РЕЖИМ РЕДАКТИРОВАНИЯ ===
+                    var updatedPost = new PostItem
+                    {
+                        ID = postId,
+                        name_post = NamePost.Text,
+                        About_post = AboutPost.Text,
+                        Text_post = TextPost.Text,
+                        Scenario_post = ScenarioPost.Text,
+                        ViewMedia_post = mediaType,
+                        Files = fileNameToSave,
+                        Approved = AprovedPost_CheckBox.IsChecked ?? false
+                    };
+
+                    await _db.UpdatePostAsync(updatedPost);
+                }
+                else
+                {
+                    // === РЕЖИМ ДОБАВЛЕНИЯ ===
+                    var newPost = new PostItem
+                    {
+                        UserID = _currentUserId,
+                        Date_post = DateTime.Now.ToString("dd.MM.yyyy HH:mm"),
+                        name_post = NamePost.Text,
+                        About_post = AboutPost.Text,
+                        Text_post = TextPost.Text,
+                        Scenario_post = ScenarioPost.Text,
+                        ViewMedia_post = mediaType,
+                        Files = fileNameToSave,
+                        Approved = AprovedPost_CheckBox.IsChecked ?? false,
+                        Published = false
+                    };
+
+                    await _db.AddPostAsync(newPost);
+                }
+
+                // ШАГ 3: Очистка и обновление
+                Btn_Close_AddEdit_click(null, null);
+                LoadPosts();
+
+                // Показываем успешное сообщение
+                var successDialog = new ContentDialog
+                {
+                    XamlRoot = this.XamlRoot,
+                    Title = "Успех",
+                    Content = "Пост успешно сохранен!",
+                    CloseButtonText = "OK"
+                };
+                await successDialog.ShowAsync();
+            }
+            catch (Exception ex)
+            {
+                await ShowErrorDialog($"Ошибка сохранения: {ex.Message}");
             }
         }
     }

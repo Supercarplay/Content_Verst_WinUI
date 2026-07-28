@@ -10,7 +10,7 @@
 
   <Identity
     Name="24640e9a-4286-4367-91bc-2381b3179eee"
-    Publisher="CN=Super"
+    Publisher="CN=Dmitry Shcherbakov"
     Version="1.0.0.0" />
 
   <mp:PhoneIdentity PhoneProductId="24640e9a-4286-4367-91bc-2381b3179eee" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
@@ -35,7 +35,7 @@
       Executable="$targetnametoken$.exe"
       EntryPoint="$targetentrypoint$">
       <uap:VisualElements
-        DisplayName="Content_Verst_WinUI"
+        DisplayName="Content_Verst"
         Description="Content_Verst_WinUI"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
