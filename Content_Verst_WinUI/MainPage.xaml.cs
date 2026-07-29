@@ -34,6 +34,8 @@ namespace Content_Verst_WinUI
         private const string NetworkFolderPath = @"\\10.19.0.160\obmen\Program\";
         private StorageFile _selectedFileForUpload;
 
+        public DateTimeOffset? LocalDate { get; set; } = DateTimeOffset.Now;
+
         public MainPage()
         {
             this.InitializeComponent();
@@ -111,6 +113,10 @@ namespace Content_Verst_WinUI
                     ScenarioPost.Text = postToEdit.Scenario_post;
                     AprovedPost_CheckBox.IsChecked = postToEdit.Approved;
 
+                    // ВРЕМЯ
+                    PostDatePicker.Date = postToEdit.Date_post;
+                    PostTimePicker.Time = postToEdit.Date_post.TimeOfDay;
+
                     // 3. Восстанавливаем файл
                     if (!string.IsNullOrEmpty(postToEdit.Files))
                     {
@@ -131,6 +137,8 @@ namespace Content_Verst_WinUI
                     // 5. Настраиваем интерфейс
                     TextBlock_AddEdit_post.Text = "Редактирование поста";
                     PanelAddEdit_post.Visibility = Visibility.Visible;
+                    TextPanel.Visibility = Visibility.Collapsed;
+                    MediaPanel.Visibility = Visibility.Collapsed;
                 }
             }
         }
@@ -285,6 +293,10 @@ namespace Content_Verst_WinUI
                 string fileNameToSave = "";
                 string mediaType = "Ничего";
 
+                DateTime selectedDate = PostDatePicker.Date?.DateTime.Date ?? DateTime.Today;
+                TimeSpan selectedTime = PostTimePicker.Time;
+                DateTime finalDateTime = selectedDate.Date + selectedTime;
+
                 // ШАГ 1: Обработка файла
                 if (_selectedFileForUpload != null)
                 {
@@ -314,6 +326,7 @@ namespace Content_Verst_WinUI
                     var updatedPost = new PostItem
                     {
                         ID = postId,
+                        Date_post = finalDateTime,
                         name_post = NamePost.Text,
                         About_post = AboutPost.Text,
                         Text_post = TextPost.Text,
@@ -331,7 +344,7 @@ namespace Content_Verst_WinUI
                     var newPost = new PostItem
                     {
                         UserID = _currentUserId,
-                        Date_post = DateTime.Now.ToString("dd.MM.yyyy HH:mm"),
+                        Date_post = finalDateTime,
                         name_post = NamePost.Text,
                         About_post = AboutPost.Text,
                         Text_post = TextPost.Text,

@@ -42,7 +42,7 @@ namespace Content_Verst_WinUI.Services
                 {
                     ID = reader.GetInt32(0),
                     UserID = reader.GetInt32(1),
-                    Date_post = reader.GetValue(2).ToString(),
+                    Date_post = reader.IsDBNull(2) ? DateTime.MinValue : reader.GetDateTime(2),
                     name_post = reader.IsDBNull(3) ? "" : reader.GetString(3),
                     About_post = reader.IsDBNull(4) ? "" : reader.GetString(4),
                     Text_post = reader.IsDBNull(5) ? "" : reader.GetString(5),
@@ -109,7 +109,7 @@ namespace Content_Verst_WinUI.Services
             await connection.OpenAsync();
 
             string query = @"
-                INSERT INTO TablePost (UserID, Date_post, name_post, About_post, Text_post, Scencens_post, ViewMedia_post, Approved, Published)
+                INSERT INTO TablePost (Users_ID, Date_post, name_post, About_post, Text_post, Scencens_post, ViewMedia_post, Approved, Published)
                 VALUES (@UserID, @Date_post, @name_post, @About_post, @Text_post, @Scenario_post, @ViewMedia_post, @Approved, 0)";
 
             using var command = new SqlCommand(query, connection);
@@ -132,7 +132,8 @@ namespace Content_Verst_WinUI.Services
 
             string query = @"
                 UPDATE TablePost 
-                SET name_post = @name_post, 
+                SET Date_post = @Date_post,
+                    name_post = @name_post, 
                     About_post = @About_post, 
                     Text_post = @Text_post,
                     Scencens_post = @Scenario_post,
@@ -142,6 +143,7 @@ namespace Content_Verst_WinUI.Services
 
             using var command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@ID", post.ID);
+            command.Parameters.AddWithValue("@Date_post", post.Date_post);
             command.Parameters.AddWithValue("@name_post", post.name_post);
             command.Parameters.AddWithValue("@About_post", post.About_post ?? "");
             command.Parameters.AddWithValue("@Text_post", post.Text_post ?? "");
