@@ -103,6 +103,44 @@ namespace Content_Verst_WinUI.Services
             };
         }
 
+        public async Task UpdateSettingsAsync(SettingsItem settings)
+        {
+            using var connection = GetConnection();
+            await connection.OpenAsync();
+
+            // Используем MERGE, чтобы либо обновить существующую запись, либо создать новую
+            string query = @"
+                MERGE INTO UserSettings AS target
+                USING (SELECT @ID_Users AS ID_Users) AS source
+                ON target.ID_Users = source.ID_Users
+                WHEN MATCHED THEN
+                    UPDATE SET 
+                        Visible_Data = @Visible_Data,
+                        Visible_Name = @Visible_Name,
+                        Visible_About = @Visible_About,
+                        Visible_Text = @Visible_Text,
+                        Visible_Scences = @Visible_Scences,
+                        Visible_Media = @Visible_Media,
+                        has_Approved = @has_Approved,
+                        End_Word = @End_Word
+                WHEN NOT MATCHED THEN
+                    INSERT (ID_Users, Visible_Data, Visible_Name, Visible_About, Visible_Text, Visible_Scences, Visible_Media, has_Approved, End_Word)
+                    VALUES (@ID_Users, @Visible_Data, @Visible_Name, @Visible_About, @Visible_Text, @Visible_Scences, @Visible_Media, @has_Approved, @End_Word);";
+
+            using var command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@ID_Users", settings.ID_Users);
+            command.Parameters.AddWithValue("@Visible_Data", settings.Visible_Data);
+            command.Parameters.AddWithValue("@Visible_Name", settings.Visible_Name);
+            command.Parameters.AddWithValue("@Visible_About", settings.Visible_About);
+            command.Parameters.AddWithValue("@Visible_Text", settings.Visible_Text);
+            command.Parameters.AddWithValue("@Visible_Scences", settings.Visible_Scences);
+            command.Parameters.AddWithValue("@Visible_Media", settings.Visible_Media);
+            command.Parameters.AddWithValue("@has_Approved", settings.has_Approved);
+            command.Parameters.AddWithValue("@End_Word", (object)settings.End_Word ?? DBNull.Value);
+
+            await command.ExecuteNonQueryAsync();
+        }
+
         public async Task AddPostAsync(PostItem post)
         {
             using var connection = GetConnection();

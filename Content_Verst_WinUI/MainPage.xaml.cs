@@ -34,15 +34,34 @@ namespace Content_Verst_WinUI
         private const string NetworkFolderPath = @"\\10.19.0.160\obmen\Program\"; // путь к серверной папке
         private StorageFile selectedFileForUpload; // Новый выбранный файл
         private string oldFileName;                // Имя файла, которое было в базе до редактирования (аналог HistoryFileEditPost)
+        private bool isFileDeleted = false; // Удаляется ли файл?
+
 
         public DateTimeOffset? LocalDate { get; set; } = DateTimeOffset.Now;
 
         public MainPage()
         {
             this.InitializeComponent();
+            LoadSettingsToUI();
             LoadPosts();
         }
+        private async void LoadSettingsToUI()
+        {
+            // 1. Загружаем из БД в память
+            await Settings.LoadAsync(_currentUserId, _db);
 
+            // 2. Применяем из памяти к UI элементам (подставь свои реальные x:Name чекбоксов)
+            VisibleData_CheckBox.IsChecked = Settings.Current.Visible_Data;
+            VisibleName_CheckBox.IsChecked = Settings.Current.Visible_Name;
+            VisibleAbout_CheckBox.IsChecked = Settings.Current.Visible_About;
+            VisibleText_CheckBox.IsChecked = Settings.Current.Visible_Text;
+            VisibleScenario_CheckBox.IsChecked = Settings.Current.Visible_Scences;
+            VisibleMedia_CheckBox.IsChecked = Settings.Current.Visible_Media;
+
+            //HasApproved_CheckBox.IsChecked = Settings.Current.has_Approved;
+
+            ApplyVisibilityToGrid();
+        }
         private async void LoadPosts()
         {
             try
@@ -65,14 +84,6 @@ namespace Content_Verst_WinUI
         private async void Update_TablePost_click(object sender, RoutedEventArgs e)
         {
             LoadPosts();
-            var dialog = new ContentDialog
-            {
-                XamlRoot = this.XamlRoot,
-                Title = "Ошибка",
-                Content = $"Таблица обновлена!",
-                CloseButtonText = "OK"
-            };
-            await dialog.ShowAsync();
         }
         private void Btn_Archive_click(object sender, RoutedEventArgs e)
         {
@@ -86,9 +97,44 @@ namespace Content_Verst_WinUI
         {
             SettingsContainer.Visibility = Visibility.Collapsed;
         }
-        private void Save_settings(object sender, RoutedEventArgs e)
+        private async void Save_settings(object sender, RoutedEventArgs e)
         {
             SettingsContainer.Visibility = Visibility.Collapsed;
+            try
+            {
+                // 1. Собираем данные с UI и обновляем объект в памяти
+                Settings.UpdateFromUI(
+                    VisibleData_CheckBox.IsChecked ?? false,
+                    VisibleName_CheckBox.IsChecked ?? false,
+                    VisibleAbout_CheckBox.IsChecked ?? false,
+                    VisibleText_CheckBox.IsChecked ?? false,
+                    VisibleScenario_CheckBox.IsChecked ?? false,
+                    VisibleMedia_CheckBox.IsChecked ?? false
+                );
+
+                // 2. Сохраняем в БД через менеджер
+                await Settings.SaveAsync(_db);
+
+                // 3. Применяем изменения к интерфейсу сразу
+                ApplyVisibilityToGrid();
+            }
+            catch (Exception ex)
+            {
+                await ShowErrorDialog($"Ошибка сохранения настроек: {ex.Message}");
+            }
+        }
+
+        // Метод, который скрывает/показывает колонки в зависимости от настроек
+        private void ApplyVisibilityToGrid()
+        {
+            var settings = Settings.Current;
+
+            //Col_Date.Width = settings.Visible_Data ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
+            //Col_Name.Width = settings.Visible_Name ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
+            //Col_About.Width = settings.Visible_About ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
+            //Col_Text.Width = settings.Visible_Text ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
+            //Col_Scenario.Width = settings.Visible_Scences ? new GridLength(1, GridUnitType.Star) : new GridLength(0); // Обрати внимание: в модели свойство называется Visible_Scences
+            //Col_Media.Width = settings.Visible_Media ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
         }
 
         private void EditButton_Click(object sender, RoutedEventArgs e)
@@ -112,6 +158,8 @@ namespace Content_Verst_WinUI
                     PostDatePicker.Date = postToEdit.Date_post;
                     PostTimePicker.Time = postToEdit.Date_post.TimeOfDay;
 
+                    ComboBox_ViewMedia.SelectedItem = postToEdit.ViewMedia_post;
+
                     // 3. Восстанавливаем файл
                     if (!string.IsNullOrEmpty(postToEdit.Files))
                     {
@@ -130,7 +178,7 @@ namespace Content_Verst_WinUI
 
                     if (!string.IsNullOrEmpty(oldFileName))
                     {
-                        FileLink.Content = $"📎 {oldFileName}";
+                        FileLink.Content = oldFileName;
                         FileLink.Visibility = Visibility.Visible;
                     }
                     else
@@ -250,6 +298,9 @@ namespace Content_Verst_WinUI
             FileLink.Tag = "";
             FileLink.Visibility = Visibility.Collapsed;
             Btn_SavePost.Tag = null;
+            isFileDeleted = false;
+            selectedFileForUpload = null;
+            oldFileName = null;
         }
         private void Btn_TextPanel_Click(object sender, RoutedEventArgs e)
         {
@@ -348,6 +399,7 @@ namespace Content_Verst_WinUI
                     FileLink.Content = file.Name;
                     //FileLink.Tag = file.Name;
                     FileLink.Visibility = Visibility.Visible;
+                    BTN_DeleteFile.Visibility = Visibility.Visible;
                 }
             }
             catch (Exception ex)
@@ -355,11 +407,20 @@ namespace Content_Verst_WinUI
                 await ShowErrorDialog($"Ошибка выбора файла: {ex.Message}");
             }
         }
+
+        private async void DeleteFile_Click(object sender, RoutedEventArgs e)
+        {
+            selectedFileForUpload = null;
+            isFileDeleted = true;
+            ComboBox_ViewMedia.SelectedIndex = 0;
+            FileLink.Visibility = Visibility.Collapsed;
+            BTN_DeleteFile.Visibility = Visibility.Collapsed;
+        }
         private async void Btn_SavePost_Click(object sender, RoutedEventArgs e)
         {
             try
             {
-                string mediaType = "Ничего";
+                string mediaType = ComboBox_ViewMedia.SelectedItem?.ToString()?? "Ничего";
 
                 DateTime selectedDate = PostDatePicker.Date?.DateTime.Date ?? DateTime.Today;
                 TimeSpan selectedTime = PostTimePicker.Time;
@@ -410,7 +471,6 @@ namespace Content_Verst_WinUI
 
                         // Обновляем имя для сохранения в базу
                         fileNameToSave = newFileName;
-                        mediaType = "Файл";
 
                         System.Diagnostics.Debug.WriteLine($"[DEBUG] Файл успешно скопирован как: {newFileName}");
                     }
@@ -421,10 +481,29 @@ namespace Content_Verst_WinUI
                         return; // Прерываем сохранение, раз файл не загрузился
                     }
                 }
-                else
+
+                if (isFileDeleted)
                 {
-                    // Файл не менялся. fileNameToSave уже равен _oldFileName.
-                    mediaType = string.IsNullOrEmpty(fileNameToSave) ? "Ничего" : "Файл";
+                    fileNameToSave = null;
+                    string cleanNetworkPath = NetworkFolderPath.TrimEnd('\\');
+                    string oldFilePath = System.IO.Path.Combine(cleanNetworkPath, oldFileName);
+                    if (System.IO.File.Exists(oldFilePath))
+                    {
+                        try
+                        {
+                            System.IO.File.Delete(oldFilePath);
+                            System.Diagnostics.Debug.WriteLine($"[DEBUG] Старый файл удалён: {oldFileName}");
+                        }
+                        catch (Exception delEx)
+                        {
+                            // Игнорируем ошибку удаления (файл может быть занят), просто идём дальше
+                            System.Diagnostics.Debug.WriteLine($"[DEBUG] Не удалось удалить старый файл: {delEx.Message}");
+                        }
+                    }
+                }
+
+                if (mediaType == "Ничего" && fileNameToSave != null) {
+                    mediaType = "Файл";
                 }
 
                 // ШАГ 2: Проверка режима (Добавление или Редактирование)
@@ -471,6 +550,7 @@ namespace Content_Verst_WinUI
                 LoadPosts();
                 selectedFileForUpload = null;
                 oldFileName = null;
+                isFileDeleted = false;
 
                 // Показываем успешное сообщение
                 var successDialog = new ContentDialog

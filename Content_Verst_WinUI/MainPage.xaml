@@ -161,13 +161,13 @@
                     <!-- Заголовки таблицы -->
                     <Grid x:Name="Header_Table" Grid.Row="0" Padding="10" Background="#002B5C" CornerRadius="4,4,0,0">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" MaxWidth="120"/><!--Дата-->
-                            <ColumnDefinition Width="*" MaxWidth="200"/><!--Название-->
-                            <ColumnDefinition Width="*" MaxWidth="200"/><!--Описание-->
-                            <ColumnDefinition Width="*" /><!--Текст-->
-                            <ColumnDefinition Width="*" /><!--Сценарий-->
-                            <ColumnDefinition Width="*" MaxWidth="100"/><!--Медиа-->
-                            <ColumnDefinition Width="*" MaxWidth="100"/><!--Действие-->
+                            <ColumnDefinition x:Name="Header_Date" Width="*" MaxWidth="120"/><!--Дата-->
+                            <ColumnDefinition x:Name="Header_Name" Width="*" MaxWidth="200"/><!--Название-->
+                            <ColumnDefinition x:Name="Header_About" Width="*" MaxWidth="200"/><!--Описание-->
+                            <ColumnDefinition x:Name="Header_Text" Width="*" /><!--Текст-->
+                            <ColumnDefinition x:Name="Header_Scenario" Width="*" /><!--Сценарий-->
+                            <ColumnDefinition x:Name="Header_Media" Width="*" MaxWidth="100"/><!--Медиа-->
+                            <ColumnDefinition x:Name="Header_Action" Width="*" MaxWidth="100"/><!--Действие-->
                         </Grid.ColumnDefinitions>
 
                         <TextBlock Grid.Column="0" Text="Дата" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
@@ -188,17 +188,17 @@
                         <ListView.ItemTemplate>
                             <DataTemplate>
                                 <Border Padding="10" 
-                            BorderBrush="White" 
-                            BorderThickness="0,0,0,1">
+                                        BorderBrush="White" 
+                                        BorderThickness="0,0,0,1">  
                                     <Grid>
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" MaxWidth="120"/> <!--Дата-->
-                                            <ColumnDefinition Width="*" MaxWidth="200"/> <!--Название-->
-                                            <ColumnDefinition Width="*" MaxWidth="200"/> <!--Описание-->
-                                            <ColumnDefinition Width="*" /> <!--Текст-->
-                                            <ColumnDefinition Width="*" /> <!--Сценарий-->
-                                            <ColumnDefinition Width="*" MaxWidth="100"/> <!--Медиа-->
-                                            <ColumnDefinition Width="*" MaxWidth="100"/> <!--Действие-->
+                                            <ColumnDefinition x:Name="Col_Date" Width="*" MaxWidth="120"/> <!--Дата-->
+                                            <ColumnDefinition x:Name="Col_Name" Width="*" MaxWidth="200"/> <!--Название-->
+                                            <ColumnDefinition x:Name="Col_About" Width="*" MaxWidth="200"/> <!--Описание-->
+                                            <ColumnDefinition x:Name="Col_Text" Width="*" /> <!--Текст-->
+                                            <ColumnDefinition x:Name="Col_Scenario" Width="0" /> <!--Сценарий-->   <!--НЕ ЗАБУДЬ ИЗМЕНИТЬ И ПОДПРАВИТЬ-->
+                                            <ColumnDefinition x:Name="Col_Media" Width="*" MaxWidth="100"/> <!--Медиа-->
+                                            <ColumnDefinition x:Name="Col_Action" Width="*" MaxWidth="100"/> <!--Действие-->
                                         </Grid.ColumnDefinitions>
 
                                         <TextBlock Grid.Column="0" 
@@ -378,6 +378,7 @@
                                    HorizontalAlignment="Center"
                                    Margin="10"/>
                         <CheckBox Grid.Row="1" 
+                                  x:Name="HasApproved_CheckBox"
                                   VerticalAlignment="Top"
                                   Content="Включить согласование постов"/>
                         <TextBox Grid.Row="2" Height="100" Width="250"
@@ -568,9 +569,12 @@
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="Медиа" Grid.Column="0" Grid.Row="0"
@@ -583,6 +587,25 @@
                                                  Margin="0 5 0 5"
                                                  Foreground="White"
                                                  Click="FileLink_Click"/>
+                                <Button Grid.Row="1" Grid.Column="3"
+                                        Style="{StaticResource RedHoverButton}"
+                                        Width="25" Height="25"
+                                        Content="x" VerticalContentAlignment="Center"
+                                        Click="DeleteFile_Click"
+                                        x:Name="BTN_DeleteFile"/>
+
+                                <TextBlock Text="Вид файла" Grid.Column="0" Grid.Row="2"
+                                            FontSize="13"/>
+                                <ComboBox Grid.Row="3" 
+                                          x:Name="ComboBox_ViewMedia"
+                                          PlaceholderText="Вид файла" Width="200" 
+                                          FontSize="13" FontFamily="Segoe UI Semi"
+                                          SelectedIndex="0">
+                                    <x:String>Ничего</x:String>
+                                    <x:String>Файл</x:String>
+                                    <x:String>Фото</x:String>
+                                    <x:String>Видео</x:String>
+                                </ComboBox>
                             </Grid>
                             <!-- Конечные кнопки -->
                             <CheckBox x:Name="AprovedPost_CheckBox" Content="Согласовать пост"
