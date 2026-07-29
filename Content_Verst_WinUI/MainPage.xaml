@@ -101,6 +101,7 @@
                         Padding="25,10"
                         FontSize="14"
                         FontWeight="SemiBold"
+                        Click="Btn_Add_Post_click"
                         />
                 <Button Grid.Column="2"
                         HorizontalContentAlignment="Left"
@@ -113,6 +114,7 @@
                         CornerRadius="22"
                         Padding="15,10"
                         FontSize="16"
+                        Click="Update_TablePost_click"
                         />
 
                 <!-- Кнопка Настройки -->
@@ -144,7 +146,7 @@
         </Grid>
         
         <!-- ОСНОВНОЙ КОНТЕНТ -->
-        <Grid Grid.Row="2" Padding="20 5 20 20">
+        <Grid x:Name="Content" Grid.Row="2" Padding="20 5 20 20">
             <!-- Таблица постов -->
             <Border Grid.Row="0" 
                     Background="#003B7A" 
@@ -157,15 +159,15 @@
                     </Grid.RowDefinitions>
 
                     <!-- Заголовки таблицы -->
-                    <Grid Grid.Row="0" Padding="10" Background="#002B5C" CornerRadius="4,4,0,0">
+                    <Grid x:Name="Header_Table" Grid.Row="0" Padding="10" Background="#002B5C" CornerRadius="4,4,0,0">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" MaxWidth="120"/><!--Дата-->
-                            <ColumnDefinition Width="*" MaxWidth="200"/><!--Название-->
-                            <ColumnDefinition Width="*" MaxWidth="200"/><!--Описание-->
-                            <ColumnDefinition Width="*" /><!--Текст-->
-                            <ColumnDefinition Width="*" /><!--Сценарий-->
-                            <ColumnDefinition Width="*" MaxWidth="100"/><!--Медиа-->
-                            <ColumnDefinition Width="*" MaxWidth="100"/><!--Действие-->
+                            <ColumnDefinition x:Name="Header_Date" Width="*" MaxWidth="120"/><!--Дата-->
+                            <ColumnDefinition x:Name="Header_Name" Width="*" MaxWidth="200"/><!--Название-->
+                            <ColumnDefinition x:Name="Header_About" Width="*" MaxWidth="200"/><!--Описание-->
+                            <ColumnDefinition x:Name="Header_Text" Width="*" /><!--Текст-->
+                            <ColumnDefinition x:Name="Header_Scenario" Width="*" /><!--Сценарий-->
+                            <ColumnDefinition x:Name="Header_Media" Width="*" MaxWidth="100"/><!--Медиа-->
+                            <ColumnDefinition x:Name="Header_Action" Width="*" MaxWidth="100"/><!--Действие-->
                         </Grid.ColumnDefinitions>
 
                         <TextBlock Grid.Column="0" Text="Дата" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
@@ -186,83 +188,82 @@
                         <ListView.ItemTemplate>
                             <DataTemplate>
                                 <Border Padding="10" 
-                            BorderBrush="White" 
-                            BorderThickness="0,0,0,1">
+                                        BorderBrush="White" 
+                                        BorderThickness="0,0,0,1">  
                                     <Grid>
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" MaxWidth="120"/> <!--Дата-->
-                                            <ColumnDefinition Width="*" MaxWidth="200"/> <!--Название-->
-                                            <ColumnDefinition Width="*" MaxWidth="200"/> <!--Описание-->
-                                            <ColumnDefinition Width="*" /> <!--Текст-->
-                                            <ColumnDefinition Width="*" /> <!--Сценарий-->
-                                            <ColumnDefinition Width="*" MaxWidth="100"/> <!--Медиа-->
-                                            <ColumnDefinition Width="*" MaxWidth="100"/> <!--Действие-->
+                                            <ColumnDefinition x:Name="Col_Date" Width="*" MaxWidth="120"/> <!--Дата-->
+                                            <ColumnDefinition x:Name="Col_Name" Width="*" MaxWidth="200"/> <!--Название-->
+                                            <ColumnDefinition x:Name="Col_About" Width="*" MaxWidth="200"/> <!--Описание-->
+                                            <ColumnDefinition x:Name="Col_Text" Width="*" /> <!--Текст-->
+                                            <ColumnDefinition x:Name="Col_Scenario" Width="0" /> <!--Сценарий-->   <!--НЕ ЗАБУДЬ ИЗМЕНИТЬ И ПОДПРАВИТЬ-->
+                                            <ColumnDefinition x:Name="Col_Media" Width="*" MaxWidth="100"/> <!--Медиа-->
+                                            <ColumnDefinition x:Name="Col_Action" Width="*" MaxWidth="100"/> <!--Действие-->
                                         </Grid.ColumnDefinitions>
 
                                         <TextBlock Grid.Column="0" 
-                                       Text="{Binding Date_post}" 
-                                       Foreground="White"
-                                       VerticalAlignment="Center"
-                                       HorizontalAlignment="Center"
+                                                   Text="{Binding Date_post}" 
+                                                   Foreground="White"
+                                                   VerticalAlignment="Center"
+                                                   HorizontalAlignment="Center"
                                                    TextWrapping="Wrap"
                                                    Margin="10"/>
 
                                         <TextBlock Grid.Column="1" 
-                                       Text="{Binding name_post}" 
-                                       Foreground="White"
-                                       FontWeight="SemiBold"
-                                       VerticalAlignment="Center"
-                                       TextWrapping="Wrap"
+                                                   Text="{Binding name_post}" 
+                                                   Foreground="White"
+                                                   FontWeight="SemiBold"
+                                                   VerticalAlignment="Center"
+                                                   TextWrapping="Wrap"
                                                    Margin="10"/>
 
                                         <TextBlock Grid.Column="2" 
-                                       Text="{Binding About_post}" 
-                                       Foreground="White"
-                                       VerticalAlignment="Center"
-                                       TextWrapping="Wrap"
+                                                   Text="{Binding About_post}" 
+                                                   Foreground="White"
+                                                   VerticalAlignment="Center"
+                                                   TextWrapping="Wrap"
                                                    Margin="10"/>
 
                                         <TextBlock Grid.Column="3" 
-                                       Text="{Binding Text_post}" 
-                                       Foreground="White"
-                                       VerticalAlignment="Center"
-                                       TextWrapping="Wrap"
+                                                   Text="{Binding Text_post}" 
+                                                   Foreground="White"
+                                                   VerticalAlignment="Center"
+                                                   TextWrapping="Wrap"
                                                    Margin="10"/>
 
                                         <TextBlock Grid.Column="4" 
-                                       Text="{Binding Scenario_post}" 
-                                       Foreground="White"
-                                       VerticalAlignment="Center"
-                                       TextWrapping="Wrap"
+                                                   Text="{Binding Scenario_post}" 
+                                                   Foreground="White"
+                                                   VerticalAlignment="Center"
+                                                   TextWrapping="Wrap"
                                                    Margin="10"/>
 
-                                        <TextBlock Grid.Column="5" 
-                                       Text="{Binding ViewMedia_post}" 
-                                       Foreground="White"
-                                       VerticalAlignment="Center"
-                                       TextWrapping="Wrap"
-                                                   HorizontalAlignment="Center"
-                                                   Margin="10"/>
+                                        <HyperlinkButton Content="{Binding ViewMedia_post}" 
+                                                         Tag="{Binding Files}" 
+                                                         Grid.Column="5" 
+                                                         VerticalAlignment="Center"
+                                                         Foreground="#B0C4DE"
+                                                         Click="FileLink_Click"/>
 
                                         <StackPanel Grid.Column="6" 
-                                        Orientation="Horizontal" 
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        Spacing="5">
+                                                    Orientation="Horizontal" 
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    Spacing="5">
                                             <Button Content="✎" 
-                                        Width="32" Height="32"
-                                        CornerRadius="6"
-                                        Background="#28A745"
-                                        Foreground="White"
-                                        Tag="{Binding ID}"
-                                        Click="EditButton_Click"/>
+                                                    Width="32" Height="32"
+                                                    CornerRadius="6"
+                                                    Background="#28A745"
+                                                    Foreground="White"
+                                                    Tag="{Binding ID}"
+                                                    Click="EditButton_Click"/>
                                             <Button Content="✕" 
-                                        Width="32" Height="32"
-                                        CornerRadius="6"
-                                        Background="#DC3545"
-                                        Foreground="White"
-                                        Tag="{Binding ID}"
-                                        Click="DeleteButton_Click"/>
+                                                    Width="32" Height="32"
+                                                    CornerRadius="6"
+                                                    Background="#DC3545"
+                                                    Foreground="White"
+                                                    Tag="{Binding ID}"
+                                                    Click="DeleteButton_Click"/>
                                         </StackPanel>
 
                                         <Rectangle Grid.Column="0" HorizontalAlignment="Right" Width="1" Fill="WhiteSmoke" Margin="0.5"/>
@@ -286,11 +287,11 @@
                        HorizontalAlignment="Stretch"
                        VerticalAlignment="Stretch"/>
             <Border Background="#002B5C" 
-                CornerRadius="12" 
-                Padding="20"
-                HorizontalAlignment="Center" 
-                VerticalAlignment="Center"
-                Width="600" Height="Auto">
+                    CornerRadius="12" 
+                    Padding="20"
+                    HorizontalAlignment="Center" 
+                    VerticalAlignment="Center"
+                    Width="600" Height="Auto">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -347,17 +348,17 @@
                                    HorizontalAlignment="Center"
                                    Margin="10"/>
                         <CheckBox Grid.Row="1" Grid.Column="0" Height="20" Width="20"
-                                  VerticalAlignment="Top" Content="Дата"/>
+                                  VerticalAlignment="Top" Content="Дата" x:Name="VisibleData_CheckBox"/>
                         <CheckBox Grid.Row="2" Grid.Column="0" Height="20" Width="20"
-                                  VerticalAlignment="Top" Content="Название"/>
+                                  VerticalAlignment="Top" Content="Название" x:Name="VisibleName_CheckBox"/>
                         <CheckBox Grid.Row="3" Grid.Column="0" Height="20" Width="20"
-                                  VerticalAlignment="Top" Content="Описание"/>
+                                  VerticalAlignment="Top" Content="Описание" x:Name="VisibleAbout_CheckBox"/>
                         <CheckBox Grid.Row="4" Grid.Column="0" Height="20" Width="20"
-                                  VerticalAlignment="Top" Content="Текст"/>
+                                  VerticalAlignment="Top" Content="Текст" x:Name="VisibleText_CheckBox"/>
                         <CheckBox Grid.Row="5" Grid.Column="0" Height="20" Width="20"
-                                  VerticalAlignment="Top" Content="Сценарий"/>
+                                  VerticalAlignment="Top" Content="Сценарий" x:Name="VisibleScenario_CheckBox"/>
                         <CheckBox Grid.Row="6" Grid.Column="0" Height="20" Width="20"
-                                  VerticalAlignment="Top" Content="Медиа"/>
+                                  VerticalAlignment="Top" Content="Медиа" x:Name="VisibleMedia_CheckBox"/>
                     </Grid>
 
                     <!-- Настройки справа -->
@@ -377,6 +378,7 @@
                                    HorizontalAlignment="Center"
                                    Margin="10"/>
                         <CheckBox Grid.Row="1" 
+                                  x:Name="HasApproved_CheckBox"
                                   VerticalAlignment="Top"
                                   Content="Включить согласование постов"/>
                         <TextBox Grid.Row="2" Height="100" Width="250"
@@ -408,6 +410,218 @@
                     </Grid>
                 </Grid>
             </Border>
+        </Grid>
+        
+        <!--Панель добавление и редактирования постов-->
+        <Grid x:Name="PanelAddEdit_post" Visibility="Collapsed" Grid.RowSpan="3">
+            <Rectangle Fill="#80000000"
+                       HorizontalAlignment="Stretch"
+                       VerticalAlignment="Stretch"/>
+            <Border Background="#002B5C"
+                    CornerRadius="12"
+                    Padding="20"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Width="700" Height="Auto" MaxHeight="1000">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Заголовок по центру -->
+                    <TextBlock x:Name="TextBlock_AddEdit_post"
+                        Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
+                       Padding="11 5 11 6"
+                       Text="" 
+                       VerticalAlignment="Top" 
+                       HorizontalAlignment="Center"
+                       FontSize="25"
+                       FontFamily="Segoe UI Semibold"/>
+
+                     <!-- Кнопка закрытия справа -->
+                     <Button Grid.Row="0" Grid.Column="3"
+                            Width="40" Height="40" 
+                            CornerRadius="1000" 
+                            Content="X"
+                            Foreground="#AC0000"
+                            Background="#D9D9D9"
+                            Click="Btn_Close_AddEdit_click"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            FontSize="20"
+                            Style="{StaticResource RedHoverButton}"/>
+                    <!--Основной контент-->
+                    <ScrollView Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                  VerticalScrollBarVisibility="Auto"
+                                  Padding="0,10,0,0">
+                        <Grid Grid.Row="1" Grid.Column="0"
+                              ColumnSpacing="25" RowSpacing="5">
+                            <!-- Настройка строк -->
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <!-- Настройка столбцов -->
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                        
+                        
+                            <TextBlock Text="Название поста" Grid.Column="0" Grid.Row="0"
+                                       FontSize="13"/>
+                            <TextBox x:Name="NamePost" Grid.Column="0" Grid.Row="1"
+                                     Background="WhiteSmoke" Foreground="Black"
+                                     PlaceholderForeground="Gray" PlaceholderText="Название поста"
+                                     TextWrapping="Wrap"
+                                     AcceptsReturn="True"
+                                     Height="60"/>
+                            <TextBlock Text="Описание поста" Grid.Column="1" Grid.Row="0"
+                                        FontSize="13"/>
+                            <TextBox x:Name="AboutPost"
+                                     Grid.Column="1" Grid.Row="1"
+                                     Background="WhiteSmoke" Foreground="Black"
+                                     PlaceholderForeground="Gray" PlaceholderText="Описание поста"
+                                     TextWrapping="Wrap"
+                                     AcceptsReturn="True"
+                                     Height="60"/>
+                            <TextBlock Text="Дата и время выхода поста" Grid.Column="0" Grid.Row="2"
+                                        FontSize="13"/>
+                            <CalendarDatePicker x:Name="PostDatePicker"
+                                                Grid.Column="0" Grid.Row="3"
+                                                Date="{x:Bind LocalDate, Mode=TwoWay}"
+                                                HorizontalAlignment="Stretch"/>
+
+                            <TimePicker x:Name="PostTimePicker"
+                                        Grid.Column="1" Grid.Row="3"                                        
+                                        HorizontalAlignment="Stretch"/>
+
+                            <!-- Панель текста и сценария (изначально скрыта) -->
+                            <Button Content="Текст и сценарий поста" Grid.Row="4" Grid.ColumnSpan="2"
+                                    Height="35" 
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    FontSize="15"
+                                    Margin="0 10 0 5"
+                                    Click="Btn_TextPanel_Click"/> 
+                            <Grid x:Name="TextPanel" 
+                                  Visibility="Collapsed"
+                                  Margin="0,10,0,0"
+                                  Grid.Row="5" Grid.ColumnSpan="2"
+                                  ColumnSpacing="25" RowSpacing="5"
+                                  Padding="0 -10 0 0">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Текст поста" Grid.Column="0" Grid.Row="0"
+                                           FontSize="13"/>
+                                <TextBox x:Name="TextPost"
+                                         Grid.Column="0" Grid.Row="1"
+                                         Background="WhiteSmoke" Foreground="Black"
+                                         PlaceholderForeground="Gray" PlaceholderText="Текст поста"
+                                         TextWrapping="Wrap"
+                                         AcceptsReturn="True"
+                                         Height="200"
+                                         />
+                                <TextBlock Text="Сценарий поста" Grid.Column="1" Grid.Row="0"
+                                           FontSize="13"/>
+                                <TextBox x:Name="ScenarioPost"
+                                         Grid.Column="1" Grid.Row="1"
+                                         Background="WhiteSmoke" Foreground="Black"
+                                         PlaceholderForeground="Gray" PlaceholderText="Сценарий поста"
+                                         TextWrapping="Wrap"
+                                         AcceptsReturn="True"
+                                         Height="200"/>
+                            </Grid>
+                            <!-- Панель Медиа (изначально скрыта) -->
+                            <Button Content="Медиа" Grid.Row="6" Grid.ColumnSpan="2"
+                                    Height="35" 
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    FontSize="15"
+                                    Margin="0 10 0 5"
+                                    Click="Btn_MediaPanel_Click"/>
+                            <Grid x:Name="MediaPanel" 
+                                  Visibility="Collapsed"
+                                  Margin="0,10,0,0"
+                                  Grid.Row="7" Grid.ColumnSpan="2"
+                                  ColumnSpacing="25" RowSpacing="5"
+                                  Padding="0 -10 0 0">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Медиа" Grid.Column="0" Grid.Row="0"
+                                           FontSize="13"/>
+                                <Button x:Name="AttachFile"
+                                        Content="Прикрепить файл" Grid.Column="0" Grid.Row="1" CornerRadius="15" Click="AttachFile_Click"/>
+                                <HyperlinkButton x:Name="FileLink"
+                                                 Content="" 
+                                                 Grid.Column="1" Grid.Row="1" 
+                                                 Margin="0 5 0 5"
+                                                 Foreground="White"
+                                                 Click="FileLink_Click"/>
+                                <Button Grid.Row="1" Grid.Column="3"
+                                        Style="{StaticResource RedHoverButton}"
+                                        Width="25" Height="25"
+                                        Content="x" VerticalContentAlignment="Center"
+                                        Click="DeleteFile_Click"
+                                        x:Name="BTN_DeleteFile"/>
+
+                                <TextBlock Text="Вид файла" Grid.Column="0" Grid.Row="2"
+                                            FontSize="13"/>
+                                <ComboBox Grid.Row="3" 
+                                          x:Name="ComboBox_ViewMedia"
+                                          PlaceholderText="Вид файла" Width="200" 
+                                          FontSize="13" FontFamily="Segoe UI Semi"
+                                          SelectedIndex="0">
+                                    <x:String>Ничего</x:String>
+                                    <x:String>Файл</x:String>
+                                    <x:String>Фото</x:String>
+                                    <x:String>Видео</x:String>
+                                </ComboBox>
+                            </Grid>
+                            <!-- Конечные кнопки -->
+                            <CheckBox x:Name="AprovedPost_CheckBox" Content="Согласовать пост"
+                                      Grid.Row="8"/>
+                            <Button x:Name="Btn_SavePost" 
+                                    Grid.Row="9" Grid.ColumnSpan="2" Content="Сохранить"
+                                    Foreground="Black"
+                                    Background="WhiteSmoke"
+                                    HorizontalAlignment="Center"
+                                    FontSize="16" Width="200" Height="40" CornerRadius="15"
+                                    Click="Btn_SavePost_Click"/>
+                        </Grid>
+                    </ScrollView>
+                </Grid>
+            </Border>
+            
         </Grid>
     </Grid>
 </Page>
