@@ -31,8 +31,9 @@ namespace Content_Verst_WinUI
     {
         private readonly Database _db = new Database();  // ← Database вместо DatabaseService
         private readonly int _currentUserId = Config.Instance.GetCurrentUserId();
-        private const string NetworkFolderPath = @"\\10.19.0.160\obmen\Program\";
-        private StorageFile _selectedFileForUpload;
+        private const string NetworkFolderPath = @"\\10.19.0.160\obmen\Program\"; // путь к серверной папке
+        private StorageFile selectedFileForUpload; // Новый выбранный файл
+        private string oldFileName;                // Имя файла, которое было в базе до редактирования (аналог HistoryFileEditPost)
 
         public DateTimeOffset? LocalDate { get; set; } = DateTimeOffset.Now;
 
@@ -73,12 +74,6 @@ namespace Content_Verst_WinUI
             };
             await dialog.ShowAsync();
         }
-
-        private async void DeletePost(string postId) 
-        {
-            
-        }
-
         private void Btn_Archive_click(object sender, RoutedEventArgs e)
         {
             this.Frame?.Navigate(typeof(WaitingPage), typeof(ArchivePage));
@@ -131,6 +126,18 @@ namespace Content_Verst_WinUI
                         FileLink.Visibility = Visibility.Collapsed;
                     }
 
+                    oldFileName = postToEdit.Files;
+
+                    if (!string.IsNullOrEmpty(oldFileName))
+                    {
+                        FileLink.Content = $"📎 {oldFileName}";
+                        FileLink.Visibility = Visibility.Visible;
+                    }
+                    else
+                    {
+                        FileLink.Visibility = Visibility.Collapsed;
+                    }
+
                     // 4. УКАЗЫВАЕМ РЕЖИМ "РЕДАКТИРОВАНИЕ" через Tag
                     Btn_SavePost.Tag = postToEdit.ID;
 
@@ -144,7 +151,69 @@ namespace Content_Verst_WinUI
         }
         private async void DeleteButton_Click(object sender, RoutedEventArgs e)
         {
-            
+            // Получаем ID поста из Tag кнопки
+            if (sender is Button btn && btn.Tag is int postId)
+            {
+                // Показываем диалог подтверждения
+                var confirmDialog = new ContentDialog
+                {
+                    XamlRoot = this.XamlRoot,
+                    Title = "Подтверждение удаления",
+                    Content = "Вы уверены, что хотите удалить этот пост? Это действие нельзя отменить.",
+                    PrimaryButtonText = "Удалить",
+                    CloseButtonText = "Отмена",
+                    DefaultButton = ContentDialogButton.Close
+                };
+
+                var result = await confirmDialog.ShowAsync();
+
+                // Если пользователь нажал "Удалить"
+                if (result == ContentDialogResult.Primary)
+                {
+                    try
+                    {
+                        var postToDelete = (PostsListView.ItemsSource as List<PostItem>)?.FirstOrDefault(p => p.ID == postId);
+
+                        if (postToDelete != null && !string.IsNullOrEmpty(postToDelete.Files))
+                        {
+                            try
+                            {
+                                string cleanNetworkPath = NetworkFolderPath.TrimEnd('\\');
+                                string filePath = System.IO.Path.Combine(cleanNetworkPath, postToDelete.Files);
+
+                                if (System.IO.File.Exists(filePath))
+                                {
+                                    System.IO.File.Delete(filePath);
+                                    System.Diagnostics.Debug.WriteLine($"[DEBUG] Файл удалён: {postToDelete.Files}");
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                System.Diagnostics.Debug.WriteLine($"[DEBUG] Ошибка удаления файла: {ex.Message}");
+                            }
+                        }
+                        // Удаляем пост из базы
+                        await _db.DeletePostAsync(postId);
+
+                        // Обновляем список
+                        LoadPosts();
+
+                        // Показываем сообщение об успехе
+                        var successDialog = new ContentDialog
+                        {
+                            XamlRoot = this.XamlRoot,
+                            Title = "Успех",
+                            Content = "Пост успешно удален!",
+                            CloseButtonText = "OK"
+                        };
+                        await successDialog.ShowAsync();
+                    }
+                    catch (Exception ex)
+                    {
+                        await ShowErrorDialog($"Ошибка удаления: {ex.Message}");
+                    }
+                }
+            }
         }
         private void Btn_Add_Post_click(object sender, RoutedEventArgs e)
         {
@@ -156,7 +225,7 @@ namespace Content_Verst_WinUI
             AprovedPost_CheckBox.IsChecked = false;
 
             // 2. Сбрасываем файл
-            _selectedFileForUpload = null;
+            selectedFileForUpload = null;
             FileLink.Content = "";
             FileLink.Tag = "";
             FileLink.Visibility = Visibility.Collapsed;
@@ -176,7 +245,7 @@ namespace Content_Verst_WinUI
             TextPost.Text = "";
             ScenarioPost.Text = "";
             AprovedPost_CheckBox.IsChecked = false;
-            _selectedFileForUpload = null;
+            selectedFileForUpload = null;
             FileLink.Content = "";
             FileLink.Tag = "";
             FileLink.Visibility = Visibility.Collapsed;
@@ -272,7 +341,7 @@ namespace Content_Verst_WinUI
 
                 if (file != null)
                 {
-                    _selectedFileForUpload = file;
+                    selectedFileForUpload = file;
                     System.Diagnostics.Debug.WriteLine($"✅ Файл выбран: {file.Name}");
 
                     // Здесь можно обновить UI, например:
@@ -290,33 +359,72 @@ namespace Content_Verst_WinUI
         {
             try
             {
-                string fileNameToSave = "";
                 string mediaType = "Ничего";
 
                 DateTime selectedDate = PostDatePicker.Date?.DateTime.Date ?? DateTime.Today;
                 TimeSpan selectedTime = PostTimePicker.Time;
                 DateTime finalDateTime = selectedDate.Date + selectedTime;
 
-                // ШАГ 1: Обработка файла
-                if (_selectedFileForUpload != null)
+                // ШАГ 1: Обработка файла (по логике твоего старого приложения)
+                bool fileChanged = selectedFileForUpload != null; // Аналог statusFile
+                string fileNameToSave = oldFileName;              // По умолчанию оставляем старый
+
+                if (fileChanged)
                 {
-                    // Пользователь выбрал НОВЫЙ файл
-                    var networkFolder = await StorageFolder.GetFolderFromPathAsync(NetworkFolderPath);
-                    var copiedFile = await _selectedFileForUpload.CopyAsync(
-                        networkFolder, null,
-                        NameCollisionOption.GenerateUniqueName
-                    );
-                    fileNameToSave = copiedFile.Name;
-                    mediaType = "Файл";
+                    try
+                    {
+                        // 1. Формируем новое имя: YYYYMMDD_ИмяФайла
+                        string datePrefix = finalDateTime.ToString("yyyyMMdd");
+                        string newFileName = $"{datePrefix}_{selectedFileForUpload.Name}";
+
+                        // Убираем лишние слеши в конце пути, чтобы Path.Combine работал идеально
+                        string cleanNetworkPath = NetworkFolderPath.TrimEnd('\\');
+
+                        // 2. Попытка удалить старый файл (если он был)
+                        if (!string.IsNullOrEmpty(oldFileName))
+                        {
+                            string oldFilePath = System.IO.Path.Combine(cleanNetworkPath, oldFileName);
+                            if (System.IO.File.Exists(oldFilePath))
+                            {
+                                try
+                                {
+                                    System.IO.File.Delete(oldFilePath);
+                                    System.Diagnostics.Debug.WriteLine($"[DEBUG] Старый файл удалён: {oldFileName}");
+                                }
+                                catch (Exception delEx)
+                                {
+                                    // Игнорируем ошибку удаления (файл может быть занят), просто идём дальше
+                                    System.Diagnostics.Debug.WriteLine($"[DEBUG] Не удалось удалить старый файл: {delEx.Message}");
+                                }
+                            }
+                        }
+
+                        // 3. Копируем новый файл на сервер
+                        string destServer = System.IO.Path.Combine(cleanNetworkPath, newFileName);
+
+                        // ВАЖНО: В WinUI 3 свойство .Path может быть пустым без прав broadFileSystemAccess.
+                        // Если .Path работает - используем File.Copy. Если нет - используем потоки (вариант ниже).
+                        using var sourceStream = await selectedFileForUpload.OpenStreamForReadAsync();
+                        using var destStream = new System.IO.FileStream(destServer, System.IO.FileMode.Create, System.IO.FileAccess.Write);
+                        await sourceStream.CopyToAsync(destStream);
+
+                        // Обновляем имя для сохранения в базу
+                        fileNameToSave = newFileName;
+                        mediaType = "Файл";
+
+                        System.Diagnostics.Debug.WriteLine($"[DEBUG] Файл успешно скопирован как: {newFileName}");
+                    }
+                    catch (Exception ex)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"[DEBUG] Ошибка копирования: {ex.Message}");
+                        await ShowErrorDialog($"Не удалось сохранить файл на сервер.\n\nОшибка: {ex.Message}");
+                        return; // Прерываем сохранение, раз файл не загрузился
+                    }
                 }
                 else
                 {
-                    // Используем СТАРЫЙ файл из редактирования
-                    fileNameToSave = FileLink.Tag as string ?? "";
-                    if (!string.IsNullOrEmpty(fileNameToSave))
-                    {
-                        mediaType = "Файл";
-                    }
+                    // Файл не менялся. fileNameToSave уже равен _oldFileName.
+                    mediaType = string.IsNullOrEmpty(fileNameToSave) ? "Ничего" : "Файл";
                 }
 
                 // ШАГ 2: Проверка режима (Добавление или Редактирование)
@@ -361,6 +469,8 @@ namespace Content_Verst_WinUI
                 // ШАГ 3: Очистка и обновление
                 Btn_Close_AddEdit_click(null, null);
                 LoadPosts();
+                selectedFileForUpload = null;
+                oldFileName = null;
 
                 // Показываем успешное сообщение
                 var successDialog = new ContentDialog

@@ -109,17 +109,18 @@ namespace Content_Verst_WinUI.Services
             await connection.OpenAsync();
 
             string query = @"
-                INSERT INTO TablePost (Users_ID, Date_post, name_post, About_post, Text_post, Scencens_post, ViewMedia_post, Approved, Published)
-                VALUES (@UserID, @Date_post, @name_post, @About_post, @Text_post, @Scenario_post, @ViewMedia_post, @Approved, 0)";
+                INSERT INTO TablePost (Users_ID, Date_post, name_post, About_post, Text_post, Scencens_post, ViewMedia_post, Files, Approved, Published)
+                VALUES (@UserID, @Date_post, @name_post, @About_post, @Text_post, @Scenario_post, @ViewMedia_post, @Files, @Approved, 0)";
 
             using var command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@UserID", post.UserID);
             command.Parameters.AddWithValue("@Date_post", post.Date_post);
-            command.Parameters.AddWithValue("@name_post", post.name_post);
-            command.Parameters.AddWithValue("@About_post", post.About_post ?? "");
-            command.Parameters.AddWithValue("@Text_post", post.Text_post ?? "");
-            command.Parameters.AddWithValue("@Scenario_post", post.Scenario_post ?? "");
-            command.Parameters.AddWithValue("@ViewMedia_post", post.ViewMedia_post ?? "");
+            command.Parameters.AddWithValue("@name_post", (object)post.name_post);
+            command.Parameters.AddWithValue("@About_post", (object)post.About_post ?? "");
+            command.Parameters.AddWithValue("@Text_post", (object)post.Text_post ?? "");
+            command.Parameters.AddWithValue("@Scenario_post", (object)post.Scenario_post ?? "");
+            command.Parameters.AddWithValue("@ViewMedia_post", (object)post.ViewMedia_post ?? "");
+            command.Parameters.AddWithValue("@Files", (object)post.Files ?? DBNull.Value);
             command.Parameters.AddWithValue("@Approved", post.Approved);
 
             await command.ExecuteNonQueryAsync();
@@ -138,7 +139,8 @@ namespace Content_Verst_WinUI.Services
                     Text_post = @Text_post,
                     Scencens_post = @Scenario_post,
                     ViewMedia_post = @ViewMedia_post,
-                    Approved = @Approved
+                    Approved = @Approved,
+                    Files=@Files
                 WHERE ID = @ID";
 
             using var command = new SqlCommand(query, connection);
@@ -149,6 +151,7 @@ namespace Content_Verst_WinUI.Services
             command.Parameters.AddWithValue("@Text_post", post.Text_post ?? "");
             command.Parameters.AddWithValue("@Scenario_post", post.Scenario_post ?? "");
             command.Parameters.AddWithValue("@ViewMedia_post", post.ViewMedia_post ?? "");
+            command.Parameters.AddWithValue("@Files", post.Files ?? "");
             command.Parameters.AddWithValue("@Approved", post.Approved);
 
             await command.ExecuteNonQueryAsync();
