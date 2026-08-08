@@ -382,6 +382,7 @@
                                   VerticalAlignment="Top"
                                   Content="Включить согласование постов"/>
                         <TextBox Grid.Row="2" Height="100" Width="250"
+                                 x:Name="End_Word_textbox"
                                  HorizontalAlignment="Left"
                                  PlaceholderText="Конечная фраза"/>
                         <Button Grid.Row="3" Margin="0 10 0 0"
@@ -504,7 +505,8 @@
                             <CalendarDatePicker x:Name="PostDatePicker"
                                                 Grid.Column="0" Grid.Row="3"
                                                 Date="{x:Bind LocalDate, Mode=TwoWay}"
-                                                HorizontalAlignment="Stretch"/>
+                                                HorizontalAlignment="Stretch"
+                                                FirstDayOfWeek="Monday"/>
 
                             <TimePicker x:Name="PostTimePicker"
                                         Grid.Column="1" Grid.Row="3"                                        
