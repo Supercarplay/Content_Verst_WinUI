@@ -57,10 +57,17 @@ namespace Content_Verst_WinUI
             VisibleText_CheckBox.IsChecked = Settings.Current.Visible_Text;
             VisibleScenario_CheckBox.IsChecked = Settings.Current.Visible_Scences;
             VisibleMedia_CheckBox.IsChecked = Settings.Current.Visible_Media;
+            HasApproved_CheckBox.IsChecked = Settings.Current.has_Approved;
+            End_Word_textbox.Text = Settings.Current.End_Word;
 
             //HasApproved_CheckBox.IsChecked = Settings.Current.has_Approved;
 
             ApplyVisibilityToGrid();
+        }
+
+        private async void CheckedSettingsApproved()
+        {
+
         }
         private async void LoadPosts()
         {
