@@ -28,27 +28,29 @@ public sealed partial class WaitingPage : Page
     {
         this.InitializeComponent();
     }
-
+    public class NavigationData
+    {
+        public Type TargetPage { get; set; }
+        public int UserId { get; set; }
+    }
     protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
 
-        // Ждем 1 секунды
         await Task.Delay(1000);
 
-        // Получаем тип целевой страницы из параметра
         if (this.Frame != null)
         {
-            var targetPageType = e.Parameter as Type;
-
-            if (targetPageType != null)
+            if (e.Parameter is NavigationData navData)
             {
-                // Переходим на нужную страницу
+                this.Frame.Navigate(navData.TargetPage, navData.UserId);
+            }
+            else if (e.Parameter is Type targetPageType)
+            {
                 this.Frame.Navigate(targetPageType);
             }
             else
             {
-                // Если тип не передан, переходим на MainPage по умолчанию
                 this.Frame.Navigate(typeof(MainPage));
             }
         }

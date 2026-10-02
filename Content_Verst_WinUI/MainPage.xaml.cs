@@ -30,13 +30,24 @@ namespace Content_Verst_WinUI
     public sealed partial class MainPage : Page
     {
         private readonly Database _db = new Database();  // ← Database вместо DatabaseService
-        private readonly int _currentUserId = Config.Instance.GetCurrentUserId();
+        private int _currentUserId;
         private const string NetworkFolderPath = @"\\10.19.0.160\obmen\Program\"; // путь к серверной папке
         private StorageFile selectedFileForUpload; // Новый выбранный файл
         private string oldFileName;                // Имя файла, которое было в базе до редактирования (аналог HistoryFileEditPost)
         private bool isFileDeleted = false; // Удаляется ли файл?
 
 
+        protected override void OnNavigatedTo(NavigationEventArgs e)
+        {
+            base.OnNavigatedTo(e);
+
+            if (e.Parameter is int userId)
+            {
+                _currentUserId = userId;
+                LoadSettingsToUI();
+                LoadPosts();
+            }
+        }
         public DateTimeOffset? LocalDate { get; set; } = DateTimeOffset.Now;
 
         public MainPage()

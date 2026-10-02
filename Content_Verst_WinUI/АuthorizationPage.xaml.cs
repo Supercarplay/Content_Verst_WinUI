@@ -1,4 +1,4 @@
-﻿using Content_Verst_WinUI.AuthServices;
+﻿using Content_Verst_WinUI.Services;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -13,6 +13,8 @@ using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
+using static Content_Verst_WinUI.WaitingPage;
+
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -28,7 +30,7 @@ namespace Content_Verst_WinUI
         {
             InitializeComponent();
         }
-        private DBAuth metod = new DBAuth();
+        private AuthServices metod = new AuthServices();
         private void BTN_TypeofReg_system_click(object sender, RoutedEventArgs e)
         {
             RegistrationWindow.Visibility = Visibility;
@@ -44,23 +46,30 @@ namespace Content_Verst_WinUI
         {
             String Login = Login_User.Text;
             String Password = Password_User.Password;
+            Password = metod.HashPassword(Password);
+
             try
             {
                 int ID = await metod.GetIDUser(Login, Password);
                 if (ID != -1)
                 {
-
+                    var navData = new NavigationData
+                    {
+                        TargetPage = typeof(MainPage),
+                        UserId = ID
+                    };
+                    this.Frame?.Navigate(typeof(WaitingPage), navData);
                 }
                 else
                 {
-                    Warning_AUTH.Visibility = Visibility;
+                    Warning_AUTH.Visibility = Visibility.Visible;
                     Warning_AUTH.Text = "Неверный логин или пароль!";
                 }
             }
             catch (Exception ex)
             {
-                Warning_AUTH.Visibility = Visibility;
-                Warning_AUTH.Text = "Нету подключения к базе данных! Перезагрузите приложение и попробуйте ещё раз";
+                Warning_AUTH.Visibility = Visibility.Visible;
+                Warning_AUTH.Text = "Нет подключения к базе данных! Перезагрузите приложение и попробуйте ещё раз";
             }
         }
     }

@@ -4,13 +4,15 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using Windows.System;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
-namespace Content_Verst_WinUI.AuthServices
+namespace Content_Verst_WinUI.Services
 {
-    internal class DBAuth
+    internal class AuthServices
     {
         private readonly string connectionString = Config.Instance.GetConnectionString();
         public SqlConnection GetConnection()
@@ -41,6 +43,18 @@ namespace Content_Verst_WinUI.AuthServices
                 }
             }
             return -1;
+        }
+
+        public string HashPassword(string password)
+        {
+            string salt = "Content_Verst_Salt";
+            string saltedPassword = password + salt;
+            byte[] bytes = Encoding.UTF8.GetBytes(saltedPassword);
+            using (SHA256 sha256 = SHA256.Create())
+            {
+                byte[] hash = sha256.ComputeHash(bytes);
+                return Convert.ToHexString(hash).ToLower();
+            }
         }
     }
 }
