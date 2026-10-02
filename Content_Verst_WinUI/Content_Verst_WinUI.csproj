@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
@@ -38,6 +38,7 @@
     <None Remove="ArchivePage.xaml" />
     <None Remove="config.json" />
     <None Remove="WaitingPage.xaml" />
+    <None Remove="АuthorizationPage.xaml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -69,6 +70,11 @@
     <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.2" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2526" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.3.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="АuthorizationPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="WaitingPage.xaml">
@@ -106,10 +112,10 @@
     <AppxPackageSigningEnabled>True</AppxPackageSigningEnabled>
     <AppxPackageSigningTimestampDigestAlgorithm>SHA256</AppxPackageSigningTimestampDigestAlgorithm>
     <AppxAutoIncrementPackageRevision>False</AppxAutoIncrementPackageRevision>
-    <AppxPackageDir>D:\Content Verst\</AppxPackageDir>
+    <AppxPackageDir>E:\CV\</AppxPackageDir>
     <GenerateTestArtifacts>False</GenerateTestArtifacts>
     <AppxBundle>Never</AppxBundle>
-    <AppInstallerUri>D:\Content Verst\Publ</AppInstallerUri>
+    <AppInstallerUri>D:\Content Verst</AppInstallerUri>
     <HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
     <PackageCertificateThumbprint>8B415DA6942D246B147FF1246AB59506E44D0840</PackageCertificateThumbprint>
   </PropertyGroup>

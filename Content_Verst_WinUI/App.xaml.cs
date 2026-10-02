@@ -48,7 +48,8 @@ namespace Content_Verst_WinUI
         {
             _window = new MainWindow();
             var rootFrame=_window.Content as Frame;
-            rootFrame?.Navigate(typeof(WaitingPage), typeof(MainPage));
+            //rootFrame?.Navigate(typeof(WaitingPage), typeof(MainPage));
+            rootFrame?.Navigate(typeof(АuthorizationPage));
             _window.Activate();
         }
     }

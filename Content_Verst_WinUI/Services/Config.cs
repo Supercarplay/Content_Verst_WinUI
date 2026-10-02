@@ -66,7 +66,8 @@ namespace Content_Verst_WinUI.Services
                    $"Database={db.DatabaseName};" +
                    $"User Id={db.UserId};" +
                    $"Password={db.Password};" +
-                   $"TrustServerCertificate={db.TrustServerCertificate};";
+                   $"TrustServerCertificate={db.TrustServerCertificate};" +
+                   $"Connection Timeout=5;";
         }
 
         public int GetCurrentUserId()

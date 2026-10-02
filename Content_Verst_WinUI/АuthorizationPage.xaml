@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Content_Verst_WinUI.АuthorizationPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Content_Verst_WinUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <Page.Resources>
+        <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="Gray"/>
+    </Page.Resources>
+
+    <Grid>
+        <!--Окно авторизации-->
+        <Grid x:Name="AutorizationWindow">
+            <Border 
+                    Background="#002B5C"
+                    BorderBrush="WhiteSmoke"
+                    BorderThickness="3"
+                    CornerRadius="12"
+                    Padding="20"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Width="500" Height="Auto" MaxHeight="1000">
+                <Grid Padding="5 0 5 0">
+                    
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <!--Надпись + кнопка закрытия-->
+                        <RowDefinition Height="*"/>
+                        <!--Логин-->
+                        <RowDefinition Height="*"/>
+                        <!--Пароль-->
+                        <RowDefinition Height="*"/>
+                        <!--Запомнить или нет-->
+                        <RowDefinition Height="*"/>
+                        <!--Вход-->
+                        <RowDefinition Height="*"/>
+                        <!--зарегестрироваться-->
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="Авторизация"
+                               FontFamily="Segoe UI Black"
+                               FontSize="25"
+                               HorizontalAlignment="Center"
+                               Foreground="White"/>
+                    <Button Grid.Row="0" Grid.Column="1"  Content="X"
+                            CornerRadius="20"
+                            Foreground="white"
+                            Background="DarkRed"
+                            HorizontalAlignment="Right"/>
+
+                    <TextBox x:Name="Login_User"
+                             Grid.Row="1" Grid.ColumnSpan="2" Margin="0 20 0 0"
+                             PlaceholderForeground="Gray" PlaceholderText="Введите логин"
+                             Background="White"
+                             Foreground="Black"/>
+                    <PasswordBox x:Name="Password_User"
+                                 Grid.Row="2" Grid.ColumnSpan="2" Margin="0 10 0 0"
+                                 PlaceholderText="Введите пароль"
+                                 Background="White"
+                                 Foreground="Black"
+                                 IsPasswordRevealButtonEnabled="True">
+                        <PasswordBox.Resources>
+                            <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="Gray"/>
+                        </PasswordBox.Resources>
+                    </PasswordBox>
+
+                    <CheckBox x:Name="save_data_Auth"
+                              Grid.Row="3" Grid.ColumnSpan="2" Margin="0 5 0 0"
+                              Content="Запомнить данные авторизации"
+                              Foreground="White"
+                              
+                              FontFamily="Segoe UI Semibold"/>
+                    <TextBlock x:Name="Warning_AUTH"
+                               Grid.Row="4" Grid.ColumnSpan="2" Margin="5"
+                               Text="ЧЕКИНГ. Выводить ошибку из ответа БД"
+                               FontFamily="Segoe UI Semibold"
+                               Foreground="Red"
+                               Visibility="Collapsed"
+                               TextWrapping="Wrap"
+                               Height="Auto"/>
+                    <Button x:Name="Btn_Authorization_system"
+                            Click="Btn_Authorization_system_Click"
+                            Grid.Row="5" Grid.ColumnSpan="2"
+                            HorizontalAlignment="Center"
+                            Background="White"
+                            Foreground="Black"
+                            Content="Войти"
+                            FontFamily="Segoe UI Semibold"
+                            FontSize="15"/>
+                    <HyperlinkButton x:Name="BTN_TypeofReg_system"
+                                     Click="BTN_TypeofReg_system_click"
+                                     Grid.Row="6" Grid.ColumnSpan="2"
+                                     HorizontalAlignment="Center"
+                                     Margin="0 -5 0 -10"
+                                     Content="Зарегистрироваться"
+                                     Foreground="#FFA54B"/>
+                </Grid>
+            </Border>
+        </Grid>
+        <!--Окно регистрации-->
+        <Grid x:Name="RegistrationWindow"
+              Visibility="Collapsed">
+            <Border 
+                    Background="#002B5C"
+                    BorderBrush="WhiteSmoke"
+                    BorderThickness="3"
+                    CornerRadius="12"
+                    Padding="20"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Width="500" Height="Auto" MaxHeight="1000">
+                <Grid Padding="5 0 5 0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <!--Надпись-->
+                        <RowDefinition Height="*"/>
+                        <!--Логин-->
+                        <RowDefinition Height="*"/>
+                        <!--Пароль-->
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                        <!--регистр-->
+                        <RowDefinition Height="*"/>
+                        <!--переход на вход-->
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="Регистрация"
+                               FontFamily="Segoe UI Black"
+                               FontSize="25"
+                               HorizontalAlignment="Center"
+                               Foreground="White"/>
+
+                    <TextBox x:Name="New_Login_User"
+                             Grid.Row="1" Grid.ColumnSpan="2" Margin="0 20 0 0"
+                             PlaceholderForeground="Gray" PlaceholderText="Логин"
+                             Background="White"/>
+                    <PasswordBox x:Name="New_Password_User"
+                                 Grid.Row="2" Grid.ColumnSpan="2" Margin="0 10 0 0"
+                                 PlaceholderText="Пароль"
+                                 Background="White"
+                                 IsPasswordRevealButtonEnabled="True"/>
+                    <PasswordBox x:Name="New_Password_User_repeat"
+                                 Grid.Row="3" Grid.ColumnSpan="2" Margin="0 10 0 0"
+                                 PlaceholderText="Повторите пароль"
+                                 Background="White"
+                                 IsPasswordRevealButtonEnabled="True"/>   
+
+                    <TextBlock x:Name="Warning"
+                               Grid.Row="4" Grid.ColumnSpan="2" Margin="5"
+                               Text="ЧЕКИНГ. Выводить ошибку из ответа БД"
+                               FontFamily="Segoe UI Semibold"
+                               Foreground="Red"
+                               Visibility="Collapsed"/>
+
+                    <Button x:Name="Btn_Registration_system"
+                            Grid.Row="5" Grid.ColumnSpan="2"
+                            HorizontalAlignment="Center"
+                            Margin="0 10 0 0"
+                            Background="White"
+                            Foreground="Black"
+                            Content="Зарегистрироваться"
+                            FontFamily="Segoe UI Semibold"
+                            FontSize="15"/>
+                    <HyperlinkButton x:Name="BTN_TypeofAuth_system"
+                                     Click="BTN_TypeofAuth_system_Click"
+                                     Grid.Row="6" Grid.ColumnSpan="2"
+                                     HorizontalAlignment="Center"
+                                     Margin="0 -5 0 -15"
+                                     Content="Войти"
+                                     Foreground="#FFA54B"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>
