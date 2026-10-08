@@ -1,3 +1,4 @@
+using Content_Verst_WinUI.Services;
 using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -7,17 +8,17 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using System;
-using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
+using System.Threading.Tasks;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
-using Content_Verst_WinUI.Services;
 using Windows.Storage;
 using Windows.Storage.Pickers;
 using WinRT.Interop;
+using static Content_Verst_WinUI.WaitingPage;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -105,7 +106,12 @@ namespace Content_Verst_WinUI
         }
         private void Btn_Archive_click(object sender, RoutedEventArgs e)
         {
-            this.Frame?.Navigate(typeof(WaitingPage), typeof(ArchivePage));
+            var navData = new NavigationData
+            {
+                TargetPage = typeof(ArchivePage),
+                UserId = _currentUserId
+            };
+            this.Frame?.Navigate(typeof(WaitingPage), navData);
         }
         private void Btn_Open_Settings_click(object sender, RoutedEventArgs e)
         {

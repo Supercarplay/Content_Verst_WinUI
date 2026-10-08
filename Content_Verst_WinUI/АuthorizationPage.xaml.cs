@@ -47,6 +47,8 @@ namespace Content_Verst_WinUI
             String Login = Login_User.Text;
             String Password = Password_User.Password;
             Password = metod.HashPassword(Password);
+            Btn_Authorization_system.IsEnabled = false;
+            Btn_Authorization_system.Content = "Ожидайте";
 
             try
             {
@@ -64,6 +66,8 @@ namespace Content_Verst_WinUI
                 {
                     Warning_AUTH.Visibility = Visibility.Visible;
                     Warning_AUTH.Text = "Неверный логин или пароль!";
+                    Btn_Authorization_system.IsEnabled = true;
+                    Btn_Authorization_system.Content = "Войти";
                 }
             }
             catch (Exception ex)
