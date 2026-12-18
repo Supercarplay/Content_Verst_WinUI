@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 using Windows.System;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
-namespace Content_Verst_WinUI.Services
+namespace Content_Verst_WinUI.Logic
 {
     internal class AuthServices
     {
@@ -26,7 +26,7 @@ namespace Content_Verst_WinUI.Services
             await connection.OpenAsync();
 
             string query = @"
-                SELECT ID, Name_Users, Password_Users
+                SELECT ID, Name_Users, Password_Users 
                 FROM Login
                 WHERE Name_Users=@login";
 

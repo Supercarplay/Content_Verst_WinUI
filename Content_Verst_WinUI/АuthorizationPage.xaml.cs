@@ -1,4 +1,4 @@
-﻿using Content_Verst_WinUI.Services;
+﻿using Content_Verst_WinUI.Logic;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
