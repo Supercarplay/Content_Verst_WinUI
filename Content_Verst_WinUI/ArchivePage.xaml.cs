@@ -72,8 +72,8 @@ public sealed partial class ArchivePage : Page
     {
         try
         {
-            var posts = await _db.GetPostsByUserIdAsync(currentUserId);
-            PostsListView.ItemsSource = posts;
+            //var posts = await _db.GetPostsByUserIdAsync(currentUserId);
+            //PostsListView.ItemsSource = posts;
         }
         catch (Exception ex)
         {

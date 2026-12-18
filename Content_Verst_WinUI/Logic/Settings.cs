@@ -12,13 +12,13 @@ namespace Content_Verst_WinUI.Logic
         public static SettingsItem Current { get; private set; }
         public static async Task LoadAsync(int userId, Database db)
         {
-            Current = await db.GetSettingsByUserIdAsync(userId);
+            //Current = await db.GetSettingsByUserIdAsync(userId);
         }
         public static async Task SaveAsync(Database db)
         {
             if (Current != null)
             {
-                await db.UpdateSettingsAsync(Current);
+               // await db.UpdateSettingsAsync(Current);
             }
         }
         public static void UpdateFromUI(

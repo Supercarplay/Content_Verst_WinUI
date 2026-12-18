@@ -5,8 +5,5 @@
     "UserId": "YourUser",
     "Password": "YourPassword",
     "TrustServerCertificate": true
-  },
-  "App": {
-    "CurrentUserId": 1
   }
 }

@@ -14,17 +14,14 @@ namespace Content_Verst_WinUI.Logic
 {
     internal class AuthServices
     {
-        private readonly string connectionString = Config.Instance.GetConnectionString();
-        public SqlConnection GetConnection()
-        {
-            return new SqlConnection(connectionString);
+        private readonly Database db;
+        public AuthServices(Database database){
+            db=database;
         }
-
-        public async Task<int> GetIDUser(string login, string password)
+        
+        public async Task<int?> Authenticate(string login, string password)
         {
-            using var connection = GetConnection();
-            await connection.OpenAsync();
-
+            await using var connection = await db.GetConnectionAsync();
             string query = @"
                 SELECT ID, Name_Users, Password_Users 
                 FROM Login
@@ -42,7 +39,7 @@ namespace Content_Verst_WinUI.Logic
                     return ID;
                 }
             }
-            return -1;
+            return null;
         }
 
         public string HashPassword(string password)

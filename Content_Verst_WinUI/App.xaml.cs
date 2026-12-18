@@ -1,20 +1,8 @@
-﻿using Microsoft.UI.Xaml;
+﻿using Content_Verst_WinUI.Services;
+using Content_Verst_WinUI.Logic;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
-using Microsoft.UI.Xaml.Shapes;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
-using Windows.ApplicationModel;
-using Windows.ApplicationModel.Activation;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
+using Windows.ApplicationModel.UserActivities;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -26,14 +14,12 @@ namespace Content_Verst_WinUI
     /// </summary>
     public partial class App : Application
     {
-        //private Window? _window;
-
         /// <summary>
         /// Initializes the singleton application object.  This is the first line of authored code
         /// executed, and as such is the logical equivalent of main() or WinMain().
         /// </summary>
         public App()
-        {
+        {   
             InitializeComponent();
         }
 
@@ -42,15 +28,18 @@ namespace Content_Verst_WinUI
         /// </summary>
         /// <param name="args">Details about the launch request and process.</param>
 
-        public static Window _window { get; private set; }
+        public static Window Window { get; private set; }
+        internal Database db { get; private set; }
+        internal UserSession userSession { get; set; }
 
         protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
         {
-            _window = new MainWindow();
-            var rootFrame=_window.Content as Frame;
+            db=new Database();
+            Window = new MainWindow();
+            var rootFrame=Window.Content as Frame;
             //rootFrame?.Navigate(typeof(WaitingPage), typeof(MainPage));
             rootFrame?.Navigate(typeof(АuthorizationPage));
-            _window.Activate();
+            Window.Activate();
         }
     }
 }

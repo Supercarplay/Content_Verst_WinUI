@@ -26,11 +26,12 @@ namespace Content_Verst_WinUI
     /// </summary>
     public sealed partial class АuthorizationPage : Page
     {
+        private AuthServices metod;
         public АuthorizationPage()
         {
             InitializeComponent();
+            metod = new(((App)Application.Current).db);
         }
-        private AuthServices metod = new AuthServices();
         private void BTN_TypeofReg_system_click(object sender, RoutedEventArgs e)
         {
             RegistrationWindow.Visibility = Visibility;
@@ -52,15 +53,11 @@ namespace Content_Verst_WinUI
 
             try
             {
-                int ID = await metod.GetIDUser(Login, Password);
-                if (ID != -1)
+                int? ID = await metod.Authenticate(Login, Password);
+                if (ID is int id)
                 {
-                    var navData = new NavigationData
-                    {
-                        TargetPage = typeof(MainPage),
-                        UserId = ID
-                    };
-                    this.Frame?.Navigate(typeof(WaitingPage), navData);
+                    ((App)Application.Current).userSession=new UserSession(id);
+                    this.Frame?.Navigate(typeof(WaitingPage));
                 }
                 else
                 {
@@ -70,10 +67,11 @@ namespace Content_Verst_WinUI
                     Btn_Authorization_system.Content = "Войти";
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 Warning_AUTH.Visibility = Visibility.Visible;
                 Warning_AUTH.Text = "Нет подключения к базе данных! Перезагрузите приложение и попробуйте ещё раз";
+                throw;
             }
         }
     }
