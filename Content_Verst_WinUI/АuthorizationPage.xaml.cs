@@ -1,4 +1,5 @@
 ﻿using Content_Verst_WinUI.Logic;
+using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -51,11 +52,20 @@ namespace Content_Verst_WinUI
         // Проходит авторизация при нажатие на кнопку «Вход» с автоматическим сохранением данных на компьютере
         private async void Btn_Authorization_system_Click(object sender, RoutedEventArgs e)
         {
-            String Login = Login_User.Text;
-            String Password = Password_User.Password;
-            Password = metod.HashPassword(Password);
+            String Login = Login_User.Text.Trim();
+            String Password = Password_User.Password.Trim();
             Btn_Authorization_system.IsEnabled = false;
             Btn_Authorization_system.Content = "Ожидайте";
+            Warning_AUTH.Foreground = new SolidColorBrush(Colors.Red);
+
+            // Проверка на пустоту
+            if (Login == "" || Password == "") {
+                Warning_AUTH.Visibility = Visibility.Visible;
+                Warning_AUTH.Text = "ОШИБКА!!! Вы что рыбка гуппи?";
+                Btn_Authorization_system.IsEnabled = true;
+                Btn_Authorization_system.Content = "Войти";
+                return;
+            }
 
             try
             {
@@ -65,7 +75,7 @@ namespace Content_Verst_WinUI
                     ((App)Application.Current).userSession=new UserSession(id);
                     if (save_data_Auth.IsChecked == true)
                     {
-                        metod.writeData(Login, Password_User.Password, true);
+                        metod.writeData(Login, Password, true);
                     }
                     else {
                         metod.writeData("", "", false);
@@ -103,23 +113,35 @@ namespace Content_Verst_WinUI
         // РЕГИСТРАЦИЯ
         private async void Btn_Registration_system_Click(object sender, RoutedEventArgs e)
         {
-            string Login=New_Login_User.Text;
-            string Password=New_Password_User.Password;
-            string PasswordRepeat=New_Password_User_repeat.Password;
-
+            string Login=New_Login_User.Text.Trim();
+            string Password=New_Password_User.Password.Trim();
+            string PasswordRepeat=New_Password_User_repeat.Password.Trim();
             Btn_Registration_system.IsEnabled = false;
             Btn_Registration_system.Content = "Ожидайте";
+
+            // Проверка на пустоту
+            if (Login == "" || Password == "" || PasswordRepeat=="")
+            {
+                Warning.Visibility = Visibility.Visible;
+                Warning.Text = "ОШИБКА!!! Вы что рыбка гуппи?";
+                Btn_Registration_system.IsEnabled = true;
+                Btn_Registration_system.Content = "Зарегистрироваться";
+                return;
+            }
+
+            
             // Проверка совпадает ли пароль
             if (Password != PasswordRepeat) {
                 Btn_Registration_system.IsEnabled = true;
                 Btn_Registration_system.Content = "Зарегистрироваться";
                 Warning.Visibility = Visibility.Visible;
                 Warning.Text = "Пароли не совпадают!";
+                return;
             }
 
             try
             {
-                bool IsRegistration = await metod.Registration(Login, Password);
+                var IsRegistration = await metod.Registration(Login, Password);
                 // Проверка нету ли других пользователей
                 if (IsRegistration == false) {
                     Btn_Registration_system.IsEnabled = true;
@@ -129,12 +151,17 @@ namespace Content_Verst_WinUI
                     return;
                 }
 
-
+                RegistrationWindow.Visibility = Visibility.Collapsed;
+                AutorizationWindow.Visibility = Visibility;
+                Warning_AUTH.Foreground = new SolidColorBrush(Colors.Green);
+                Warning_AUTH.Visibility = Visibility.Visible;
+                Warning_AUTH.Text = "Вы успешно зарегистрировались!";
             }
             catch (Exception)
             {
                 Warning_AUTH.Visibility = Visibility.Visible;
-                Btn_Authorization_system.IsEnabled = true;
+                Btn_Registration_system.IsEnabled = true;
+                Btn_Registration_system.Content = "Зарегистрироваться";
                 Warning_AUTH.Text = "Нет подключения к базе данных! Перезагрузите приложение и попробуйте ещё раз";
                 throw;
             }

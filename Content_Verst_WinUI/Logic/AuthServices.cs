@@ -30,6 +30,7 @@ namespace Content_Verst_WinUI.Logic
                 FROM Login
                 WHERE Name_Users=@login";
 
+            password = HashPassword(password);
             using var command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@login", login);
 
@@ -48,28 +49,45 @@ namespace Content_Verst_WinUI.Logic
         public async Task<bool> Registration(string login, string password)
         {
             await using var connection = await db.GetConnectionAsync();
-            string query = @"
-                SELECT ID, Name_Users, Password_Users 
-                FROM Login
-                WHERE Name_Users=@login";
 
+            bool status = await ExistsUser(login);
+            if (status) {
+                return false;
+            }
+
+
+            string query = @"INSERT INTO Login (Name_Users, Password_Users) 
+                            Values (@login, @password)";
+
+            password = HashPassword(password);
             using var command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@login", login);
+            command.Parameters.AddWithValue("@password", password);
 
-            using var reader = await command.ExecuteReaderAsync();
-            if (reader.Read())
+            var resultAdd = await command.ExecuteNonQueryAsync();
+            if (resultAdd!=0)
             {
-                string dbPassword = reader["Password_Users"].ToString();
-                if (dbPassword == password)
-                {
-                    int ID = Convert.ToInt32(reader["ID"]);
-                    return ID;
-                }
+                return true;
             }
-            return null;
+            return false;
         }
 
-        public string HashPassword(string password)
+        private async Task<bool> ExistsUser(string login)
+        {
+            await using var connection = await db.GetConnectionAsync();
+            string query = @"SELECT 1
+                            FROM Login
+                            WHERE Name_Users=@login";
+            using var command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@login", login);
+            var reader = await command.ExecuteScalarAsync();
+            if (reader!=null) {
+                return true;
+            }
+            return false;
+        }
+
+        private string HashPassword(string password)
         {
             string salt = "Content_Verst_Salt";
             string saltedPassword = password + salt;
