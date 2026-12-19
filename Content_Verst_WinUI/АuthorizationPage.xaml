@@ -7,9 +7,9 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
-    <Page.Resources>
+    <!--<Page.Resources>
         <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="Gray"/>
-    </Page.Resources>
+    </Page.Resources>-->
 
     <Grid>
         <!--Окно авторизации-->
@@ -172,6 +172,7 @@
                             Foreground="Black"
                             Content="Зарегистрироваться"
                             FontFamily="Segoe UI Semibold"
+                            Click="Btn_Registration_system_Click"
                             FontSize="15"/>
                     <HyperlinkButton x:Name="BTN_TypeofAuth_system"
                                      Click="BTN_TypeofAuth_system_Click"
