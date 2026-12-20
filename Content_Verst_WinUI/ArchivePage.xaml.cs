@@ -89,12 +89,7 @@ public sealed partial class ArchivePage : Page
     }
     private void Btn_Return_Archive_click(object sender, RoutedEventArgs e)
     {
-        var navData = new NavigationData
-        {
-            TargetPage = typeof(MainPage),
-            UserId = currentUserId
-        };
-        this.Frame?.Navigate(typeof(WaitingPage), navData);
+        this.Frame?.Navigate(typeof(WaitingPage));
     }
     private void Btn_Open_Settings_click(object sender, RoutedEventArgs e)
     {

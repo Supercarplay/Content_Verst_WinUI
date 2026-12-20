@@ -31,6 +31,7 @@ namespace Content_Verst_WinUI
         public static Window Window { get; private set; }
         internal Database db { get; private set; }
         internal UserSession userSession { get; set; }
+        internal Error error;
 
         protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
         {

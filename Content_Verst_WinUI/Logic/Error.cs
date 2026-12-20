@@ -13,7 +13,7 @@ namespace Content_Verst_WinUI.Logic
         {
             var dialog = new ContentDialog
             {
-                XamlRoot = (App)Application.XamlRoot,
+                //XamlRoot = (App)Application.XamlRoot,
                 Title = "Ошибка",
                 Content = message,
                 CloseButtonText = "OK"

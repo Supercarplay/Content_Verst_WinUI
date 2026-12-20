@@ -6,6 +6,7 @@
     xmlns:local="using:Content_Verst_WinUI"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:tv="using:WinUI.TableView"
     mc:Ignorable="d">
 
     <Grid>
@@ -106,15 +107,15 @@
                     </Grid.RowDefinitions>
 
                     <!-- Заголовки таблицы -->
-                    <Grid x:Name="Header_Table" Grid.Row="0" Padding="10" Background="#002B5C" CornerRadius="4,4,0,0">
+                    <!--<Grid x:Name="Header_Table" Grid.Row="0" Padding="10" Background="#002B5C" CornerRadius="4,4,0,0">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition x:Name="Header_Date" Width="*" MaxWidth="120"/><!--Дата-->
-                            <ColumnDefinition x:Name="Header_Name" Width="*" MaxWidth="200"/><!--Название-->
-                            <ColumnDefinition x:Name="Header_About" Width="*" MaxWidth="200"/><!--Описание-->
-                            <ColumnDefinition x:Name="Header_Text" Width="*" /><!--Текст-->
-                            <ColumnDefinition x:Name="Header_Scenario" Width="*" /><!--Сценарий-->
-                            <ColumnDefinition x:Name="Header_Media" Width="*" MaxWidth="100"/><!--Медиа-->
-                            <ColumnDefinition x:Name="Header_Action" Width="*" MaxWidth="100"/><!--Действие-->
+                            <ColumnDefinition x:Name="Header_Date" Width="*" MaxWidth="120"/>--><!--Дата--><!--
+                            <ColumnDefinition x:Name="Header_Name" Width="*" MaxWidth="200"/>--><!--Название--><!--
+                            <ColumnDefinition x:Name="Header_About" Width="*" MaxWidth="200"/>--><!--Описание--><!--
+                            <ColumnDefinition x:Name="Header_Text" Width="*" />--><!--Текст--><!--
+                            <ColumnDefinition x:Name="Header_Scenario" Width="*" />--><!--Сценарий--><!--
+                            <ColumnDefinition x:Name="Header_Media" Width="*" MaxWidth="100"/>--><!--Медиа--><!--
+                            <ColumnDefinition x:Name="Header_Action" Width="*" MaxWidth="100"/>--><!--Действие--><!--
                         </Grid.ColumnDefinitions>
 
                         <TextBlock Grid.Column="0" Text="Дата" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
@@ -126,7 +127,7 @@
                         <TextBlock Grid.Column="6" Text="Действия" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
                     </Grid>
 
-                    <!-- Список постов (ListView) -->
+                    --><!-- Список постов (ListView) --><!--
                     <ListView Grid.Row="1" 
                               x:Name="PostsListView" 
                               Background="Transparent"
@@ -139,17 +140,17 @@
                                         BorderThickness="0,0,0,1">  
                                     <Grid>
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition x:Name="Col_Date" Width="*" MaxWidth="120"/> <!--Дата-->
-                                            <ColumnDefinition x:Name="Col_Name" Width="*" MaxWidth="200"/> <!--Название-->
-                                            <ColumnDefinition x:Name="Col_About" Width="*" MaxWidth="200"/> <!--Описание-->
-                                            <ColumnDefinition x:Name="Col_Text" Width="*" /> <!--Текст-->
-                                            <ColumnDefinition x:Name="Col_Scenario" Width="0" /> <!--Сценарий-->   <!--НЕ ЗАБУДЬ ИЗМЕНИТЬ И ПОДПРАВИТЬ-->
-                                            <ColumnDefinition x:Name="Col_Media" Width="*" MaxWidth="100"/> <!--Медиа-->
-                                            <ColumnDefinition x:Name="Col_Action" Width="*" MaxWidth="100"/> <!--Действие-->
+                                            <ColumnDefinition x:Name="Col_Date" Width="*" MaxWidth="120"/> --><!--Дата--><!--
+                                            <ColumnDefinition x:Name="Col_Name" Width="*" MaxWidth="200"/> --><!--Название--><!--
+                                            <ColumnDefinition x:Name="Col_About" Width="*" MaxWidth="200"/> --><!--Описание--><!--
+                                            <ColumnDefinition x:Name="Col_Text" Width="*" /> --><!--Текст--><!--
+                                            <ColumnDefinition x:Name="Col_Scenario" Width="0" /> --><!--Сценарий-->   <!--НЕ ЗАБУДЬ ИЗМЕНИТЬ И ПОДПРАВИТЬ--><!--
+                                            <ColumnDefinition x:Name="Col_Media" Width="*" MaxWidth="100"/> --><!--Медиа--><!--
+                                            <ColumnDefinition x:Name="Col_Action" Width="*" MaxWidth="100"/> --><!--Действие--><!--
                                         </Grid.ColumnDefinitions>
 
                                         <TextBlock Grid.Column="0" 
-                                                   Text="{Binding Date_post}" 
+                                                   Text="{Binding dateTime}" 
                                                    Foreground="White"
                                                    VerticalAlignment="Center"
                                                    HorizontalAlignment="Center"
@@ -158,7 +159,7 @@
 
                                         <TextBlock x:Name="TextBlockNamePost"
                                                    Grid.Column="1" 
-                                                   Text="{Binding name_post}" 
+                                                   Text="{Binding NamePost}" 
                                                    Foreground="White"
                                                    FontWeight="SemiBold"
                                                    VerticalAlignment="Center"
@@ -166,28 +167,28 @@
                                                    Margin="10"/>
 
                                         <TextBlock Grid.Column="2" 
-                                                   Text="{Binding About_post}" 
+                                                   Text="{Binding AboutPost}" 
                                                    Foreground="White"
                                                    VerticalAlignment="Center"
                                                    TextWrapping="Wrap"
                                                    Margin="10"/>
 
                                         <TextBlock Grid.Column="3" 
-                                                   Text="{Binding Text_post}" 
+                                                   Text="{Binding TextPost}" 
                                                    Foreground="White"
                                                    VerticalAlignment="Center"
                                                    TextWrapping="Wrap"
                                                    Margin="10"/>
 
                                         <TextBlock Grid.Column="4" 
-                                                   Text="{Binding Scenario_post}" 
+                                                   Text="{Binding ScriptPost}" 
                                                    Foreground="White"
                                                    VerticalAlignment="Center"
                                                    TextWrapping="Wrap"
                                                    Margin="10"/>
 
-                                        <HyperlinkButton Content="{Binding ViewMedia_post}" 
-                                                         Tag="{Binding Files}" 
+                                        <HyperlinkButton Content="{Binding ViewMediaPost}" 
+                                                         Tag="{Binding FileURL}" 
                                                          Grid.Column="5" 
                                                          VerticalAlignment="Center"
                                                          Foreground="#B0C4DE"
@@ -224,7 +225,60 @@
                                 </Border>
                             </DataTemplate>
                         </ListView.ItemTemplate>
-                    </ListView>
+                    </ListView>-->
+                    <tv:TableView Grid.Row="1"
+                                  x:Name="PostsTableView"
+                                  AutoGenerateColumns="False"
+                                  Background="Transparent"
+                                  Margin="0,5,0,0"
+                                  CanDrag="False"
+                                  CanDragItems="False"
+                                  CanCopy="False"
+                                  CanPaste="False"
+                                  CanReorderItems="False"
+                                  CanSortColumns="False" CanFilterColumns="False" CanResizeColumns="False" CanReorderColumns="False" CanGroupColumns="False"
+                                  IsReadOnly="True"
+                                  SelectionMode="None">
+                        <tv:TableView.Columns>
+                            <tv:TableViewTextColumn Header="Дата" Binding="{Binding dateTime}" 
+                                                    Width="*" MaxWidth="120"/>
+                            <tv:TableViewTextColumn Header="Название" Binding="{Binding NamePost}" 
+                                                    Width="*" MaxWidth="200"/>
+                            <tv:TableViewTextColumn Header="Описание" Binding="{Binding AboutPost}" 
+                                                    Width="*" MaxWidth="200"/>
+                            <tv:TableViewTextColumn Header="Текст" Binding="{Binding TextPost}" 
+                                                    Width="*" CanFilter="False"/>
+                            <tv:TableViewTextColumn Header="Сценарий" Binding="{Binding ScriptPost}" 
+                                                    Width="*" CanFilter="False"
+                                                    Visibility="Collapsed"/>
+                            <tv:TableViewTemplateColumn Header="Медиа">
+                                <tv:TableViewTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <HyperlinkButton Content="{Binding ViewMediaPost}"
+                                                         Tag="{Binding FileURL}"
+                                                         Foreground="#B0C4DE"
+                                                         Click="FileLink_Click"/>
+                                    </DataTemplate>
+                                </tv:TableViewTemplateColumn.CellTemplate>
+                            </tv:TableViewTemplateColumn>
+                            <tv:TableViewTemplateColumn Header="Действия">
+                                    <tv:TableViewTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="5">
+                                                <Button Content="✎" Width="32" Height="32" CornerRadius="6" 
+                                                        Background="#28A745" Foreground="White" 
+                                                        Tag="{Binding ID}" 
+                                                        Click="EditButton_Click"/>
+                                                <Button Content="✕" Width="32" Height="32" CornerRadius="6" 
+                                                        Background="#DC3545" Foreground="White" 
+                                                        Tag="{Binding ID}" 
+                                                        Click="DeleteButton_Click"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </tv:TableViewTemplateColumn.CellTemplate>
+                             </tv:TableViewTemplateColumn>
+                        </tv:TableView.Columns>
+                    </tv:TableView>
                 </Grid>
             </Border>
         </Grid>

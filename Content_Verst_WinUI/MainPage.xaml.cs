@@ -38,15 +38,22 @@ namespace Content_Verst_WinUI
         {
             InitializeComponent();
             service = new(((App)Application.Current).db);
+            LoadPost();
+        }
+
+        public async void LoadPost() {
+            var PostsAll = await service.GetAllPosts(((App)Application.Current).userSession.Id);
+            var NoPublishedPosts = PostsAll.Where(p => !p.IsPublished).ToList();
+            PostsTableView.ItemsSource = NoPublishedPosts;
         }
         
         private async void Update_TablePost_click(object sender, RoutedEventArgs e)
         {
-            var PostsAll=service.GetAllPosts(((App)Application.Current).userSession.Id);
+            LoadPost();
         }
         private void Btn_Archive_click(object sender, RoutedEventArgs e)
         {
-            Frame?.Navigate(typeof(WaitingPage));
+            Frame?.Navigate(typeof(WaitingPage), typeof(ArchivePage));
         }
         private void Btn_Open_Settings_click(object sender, RoutedEventArgs e)
         {
@@ -114,8 +121,8 @@ namespace Content_Verst_WinUI
 
         private async void DeleteFile_Click(object sender, RoutedEventArgs e)
         {
-            selectedFileForUpload = null;
-            isFileDeleted = true;
+            //selectedFileForUpload = null;
+            //isFileDeleted = true;
             ComboBox_ViewMedia.SelectedIndex = 0;
             FileLink.Visibility = Visibility.Collapsed;
             BTN_DeleteFile.Visibility = Visibility.Collapsed;

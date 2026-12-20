@@ -28,11 +28,7 @@ public sealed partial class WaitingPage : Page
     {
         this.InitializeComponent();
     }
-    public class NavigationData
-    {
-        public Type TargetPage { get; set; }
-        public int UserId { get; set; }
-    }
+
     protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
@@ -41,11 +37,7 @@ public sealed partial class WaitingPage : Page
 
         if (this.Frame != null)
         {
-            if (e.Parameter is NavigationData navData)
-            {
-                this.Frame.Navigate(navData.TargetPage, navData.UserId);
-            }
-            else if (e.Parameter is Type targetPageType)
+            if (e.Parameter is Type targetPageType)
             {
                 this.Frame.Navigate(targetPageType);
             }

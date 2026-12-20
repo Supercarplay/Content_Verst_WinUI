@@ -23,7 +23,9 @@ namespace Content_Verst_WinUI.Logic
             await using var connection = await db.GetConnectionAsync();
             string query = @"SELECT ID, Date_post, name_post, About_post, Text_post, Scencens_post, ViewMedia_post, Files, Published, Approved
                         FROM TablePost 
-                        WHERE Users_ID=@ID";
+                        WHERE Users_ID=@ID
+                        ORDER BY Date_post ASC";
+
             using var command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@ID", Userid);
 
