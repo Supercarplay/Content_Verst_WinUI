@@ -11,17 +11,13 @@ namespace Content_Verst_WinUI.Logic
     {
         public int ID { get; set; }
         public DateTime dateTime { get; set;}
-        public string NamePost { get; set; }
-        public string AboutPost {  get; set; }
-        public string TextPost { get; set; }
-        public string ScriptPost { get; set; }
-        public string FileURL {  get; set; }
+        public string? NamePost { get; set; }
+        public string? AboutPost {  get; set; }
+        public string? TextPost { get; set; }
+        public string? ScriptPost { get; set; }
+        public string ViewMediaPost {  get; set; }
+        public string? FileURL {  get; set; }
         public bool IsPublished { get; set; }
         public bool IsApproved { get; set; }
-        public string Tag { get; set; }
-
-        public async void loadAllPost(Database db) { 
-            
-        }
     }
 }
