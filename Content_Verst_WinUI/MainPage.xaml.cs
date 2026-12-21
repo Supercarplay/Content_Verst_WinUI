@@ -43,8 +43,8 @@ namespace Content_Verst_WinUI
 
         public async void LoadPost() {
             var PostsAll = await service.GetAllPosts(((App)Application.Current).userSession.Id);
-            var NoPublishedPosts = PostsAll.Where(p => !p.IsPublished).ToList();
-            PostsTableView.ItemsSource = NoPublishedPosts;
+            var PostsList = PostsAll.Where(p => !p.IsPublished).ToList();
+            PostsTableView.ItemsSource = PostsList;
         }
         
         private async void Update_TablePost_click(object sender, RoutedEventArgs e)
@@ -67,22 +67,93 @@ namespace Content_Verst_WinUI
         {
 
         }
-
-        private void EditButton_Click(object sender, RoutedEventArgs e)
+        /// <summary>
+        /// Редактирование постов из таблицы. Вывод панели редактирования
+        /// </summary>
+        private async void EditButton_Click(object sender, RoutedEventArgs e)
         {
+            if(sender is Button btn && btn.Tag is int postID)
+            {
+                var postsList = PostsTableView.ItemsSource as List<ContentElement>;
+                var postEdit = postsList?.FirstOrDefault(p => p.ID == postID);
+                if (postEdit != null)
+                {
+                    //Настройка интерфейса
+                    TextBlock_AddEdit_post.Text = "Редактирование поста";
+                    PanelAddEdit_post.Visibility = Visibility.Visible;
+                    TextPanel.Visibility = Visibility.Collapsed;
+                    MediaPanel.Visibility = Visibility.Collapsed;
 
+                    //Вывод данных на экран
+                    NamePost.Text = postEdit.NamePost;
+                    AboutPost.Text = postEdit.AboutPost;
+                    TextPost.Text = postEdit.TextPost;
+                    ScenarioPost.Text = postEdit.ScriptPost;
+
+                    PostDatePicker.Date = postEdit.dateTime;
+                    PostTimePicker.Time = postEdit.dateTime.TimeOfDay;
+
+                    if (postEdit.FileURL != null && postEdit.FileURL!="") { 
+                        FileLink.Content = postEdit.FileURL.Substring(9);
+                        FileBox.Visibility = Visibility.Visible;
+                        ComboBox_ViewMedia.SelectedItem = postEdit.ViewMediaPost;
+                    }
+                    else
+                    {
+                        FileBox.Visibility = Visibility.Collapsed;
+                        ComboBox_ViewMedia.SelectedIndex = 0;
+                    }
+                }
+                else
+                {
+                    await ((App)Application.Current).InfoContext.ShowErrorDialog("Пост не найден. Перезагрузите приложение!", this.XamlRoot);
+                }
+            }
         }
+        /// <summary>
+        /// Удаление постов из таблицы и вызов функции удаления из базы данных
+        /// </summary>
         private async void DeleteButton_Click(object sender, RoutedEventArgs e)
         {
+            if (sender is Button btn && btn.Tag is int postID)
+            {
+                var postsList = PostsTableView.ItemsSource as List<ContentElement>;
+                var postDelete = postsList?.FirstOrDefault(p => p.ID == postID);
+                if (postDelete != null)
+                {
+                    var confirmDialog = new ContentDialog
+                    {
+                        XamlRoot = this.XamlRoot,
+                        Title = "Подтверждение удаления",
+                        Content = "Вы уверены, что хотите удалить этот пост? Это действие нельзя отменить.",
+                        PrimaryButtonText = "Удалить",
+                        CloseButtonText = "Отмена",
+                        DefaultButton = ContentDialogButton.Close
+                    };
 
+                    var result = await confirmDialog.ShowAsync();
+                    if (result == ContentDialogResult.Primary)
+                    {
+                        service.DeleteAsyncPost(postID);
+                        LoadPost();
+                        await ((App)Application.Current).InfoContext.ShowInfoDialog("Пост успешно удалён!", this.XamlRoot);
+                    }
+
+                }
+                else
+                {
+                    await ((App)Application.Current).InfoContext.ShowErrorDialog("Пост не найден. Перезагрузите приложение!", this.XamlRoot);
+                }
+            }
         }
         private void Btn_Add_Post_click(object sender, RoutedEventArgs e)
         {
+            PanelAddEdit_post.Visibility = Visibility.Visible;
 
         }
         private void Btn_Close_AddEdit_click(object sender, RoutedEventArgs e)
         {
-
+            PanelAddEdit_post.Visibility = Visibility.Collapsed;
         }
         private void Btn_TextPanel_Click(object sender, RoutedEventArgs e)
         {
@@ -121,11 +192,8 @@ namespace Content_Verst_WinUI
 
         private async void DeleteFile_Click(object sender, RoutedEventArgs e)
         {
-            //selectedFileForUpload = null;
-            //isFileDeleted = true;
             ComboBox_ViewMedia.SelectedIndex = 0;
-            FileLink.Visibility = Visibility.Collapsed;
-            BTN_DeleteFile.Visibility = Visibility.Collapsed;
+            FileBox.Visibility = Visibility.Collapsed;
         }
         private async void Btn_SavePost_Click(object sender, RoutedEventArgs e)
         {

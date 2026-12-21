@@ -31,11 +31,12 @@ namespace Content_Verst_WinUI
         public static Window Window { get; private set; }
         internal Database db { get; private set; }
         internal UserSession userSession { get; set; }
-        internal Error error;
+        internal InfoDialog InfoContext;
 
         protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
         {
             db=new Database();
+            InfoContext = new InfoDialog();
             Window = new MainWindow();
             var rootFrame=Window.Content as Frame;
             //rootFrame?.Navigate(typeof(WaitingPage), typeof(MainPage));

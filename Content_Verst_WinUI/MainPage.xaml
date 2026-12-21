@@ -468,7 +468,7 @@
                                     <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="140"/>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
@@ -476,23 +476,34 @@
                                            FontSize="13"/>
                                 <Button x:Name="AttachFile"
                                         Content="Прикрепить файл" Grid.Column="0" Grid.Row="1" CornerRadius="15" Click="AttachFile_Click"/>
-                                <HyperlinkButton x:Name="FileLink"
-                                                 Content="" 
-                                                 Grid.Column="1" Grid.Row="1" 
-                                                 Margin="0 5 0 5"
-                                                 Foreground="White"
-                                                 Click="FileLink_Click"/>
-                                <Button Grid.Row="1" Grid.Column="3"
-                                        Width="25" Height="25"
-                                        Content="x" VerticalContentAlignment="Center"
-                                        Click="DeleteFile_Click"
-                                        x:Name="BTN_DeleteFile"/>
+                                <Grid x:Name="FileBox"
+                                      Visibility="Collapsed"
+                                      Grid.Column="1" Grid.Row="1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <HyperlinkButton x:Name="FileLink"
+                                                     Content=""
+                                                     Grid.Column="0"
+                                                     Foreground="White"
+                                                     Click="FileLink_Click"/>
+                                    <Button Width="25" Height="25" Grid.Column="1"
+                                            Content="x" VerticalContentAlignment="Center"
+                                            Padding="0 -5 0 -5"
+                                            CornerRadius="15"
+                                            FontSize="15"
+                                            Click="DeleteFile_Click"
+                                            Background="WhiteSmoke"
+                                            Foreground="Red"
+                                            x:Name="BTN_DeleteFile"/>
+                                </Grid>
 
                                 <TextBlock Text="Вид файла" Grid.Column="0" Grid.Row="2"
                                             FontSize="13"/>
                                 <ComboBox Grid.Row="3" 
                                           x:Name="ComboBox_ViewMedia"
-                                          PlaceholderText="Вид файла" Width="200" 
+                                          PlaceholderText="Вид файла" Width="140" 
                                           FontSize="13" FontFamily="Segoe UI Semi"
                                           SelectedIndex="0">
                                     <x:String>Ничего</x:String>
@@ -502,8 +513,16 @@
                                 </ComboBox>
                             </Grid>
                             <!-- Конечные кнопки -->
-                            <CheckBox x:Name="AprovedPost_CheckBox" Content="Согласовать пост"
-                                      Grid.Row="8"/>
+                            <Grid Grid.Row="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <CheckBox x:Name="AprovedPost_CheckBox" Content="Согласовать пост"
+                                      Grid.Row="8" Grid.Column="0"/>
+                                <CheckBox x:Name="ArchivePost_CheckBox" Content="Архивировать пост"
+                                      Grid.Row="8" Grid.Column="1"/>
+                            </Grid>
                             <Button x:Name="Btn_SavePost" 
                                     Grid.Row="9" Grid.ColumnSpan="2" Content="Сохранить"
                                     Foreground="Black"

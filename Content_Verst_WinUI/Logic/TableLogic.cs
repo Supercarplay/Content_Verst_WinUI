@@ -8,5 +8,8 @@ namespace Content_Verst_WinUI.Logic
 {
     internal class TableLogic
     {
+        public async void OpenFile(string nameFiles) { 
+        
+        }
     }
 }

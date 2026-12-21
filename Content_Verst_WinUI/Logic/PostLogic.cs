@@ -47,5 +47,22 @@ namespace Content_Verst_WinUI.Logic
             }
             return postList;
         }
+
+        public async void AddAsyncPost(string NamePost, string AboutPost)
+        {
+
+        }
+        /// <summary>
+        /// Удалене выбранного поста из базы данных
+        /// </summary>
+        /// <param name="postId">ID поста, который подлежит удалению</param>
+        public async void DeleteAsyncPost(int postId)
+        {
+
+        }
+        public async void UpdateAsyncPost()
+        {
+
+        }
     }
 }
