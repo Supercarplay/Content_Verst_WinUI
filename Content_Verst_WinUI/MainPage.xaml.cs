@@ -32,7 +32,7 @@ namespace Content_Verst_WinUI
     public sealed partial class MainPage : Page
     {
         private PostLogic service;
-        public DateTimeOffset? LocalDate { get; set; } = DateTimeOffset.Now;
+        private DateTimeOffset? LocalDate { get; set; } = DateTimeOffset.Now;
 
         public MainPage()
         {
@@ -152,9 +152,15 @@ namespace Content_Verst_WinUI
                     var result = await confirmDialog.ShowAsync();
                     if (result == ContentDialogResult.Primary)
                     {
-                        service.DeleteAsyncPost(postID);
-                        LoadPost();
-                        await ((App)Application.Current).InfoContext.ShowInfoDialog("Пост успешно удалён!", this.XamlRoot);
+                        var status = await service.DeleteAsyncPost(postID);
+                        if (!status)
+                        {
+                            LoadPost();
+                            await ((App)Application.Current).InfoContext.ShowInfoDialog("Пост успешно удалён!", this.XamlRoot);
+                        }
+                        else{
+                            await ((App)Application.Current).InfoContext.ShowErrorDialog("Пост не удалён", this.XamlRoot);
+                        }
                     }
 
                 }

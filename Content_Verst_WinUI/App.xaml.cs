@@ -29,18 +29,19 @@ namespace Content_Verst_WinUI
         /// <param name="args">Details about the launch request and process.</param>
 
         public static Window Window { get; private set; }
-        internal Database db { get; private set; }
+        internal Database db = new Database();
         internal UserSession userSession { get; set; }
+        internal Logger log = new();
         internal InfoDialog InfoContext;
-
+        
         protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
         {
-            db=new Database();
-            InfoContext = new InfoDialog();
+            InfoContext = new InfoDialog(log);
             Window = new MainWindow();
             var rootFrame=Window.Content as Frame;
             //rootFrame?.Navigate(typeof(WaitingPage), typeof(MainPage));
             rootFrame?.Navigate(typeof(АuthorizationPage));
+            log.Info("Приложение запущено");
             Window.Activate();
         }
     }

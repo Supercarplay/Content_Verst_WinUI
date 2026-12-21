@@ -1,4 +1,6 @@
-﻿using Microsoft.UI.Xaml.Controls;
+﻿using Content_Verst_WinUI.Services;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +11,8 @@ namespace Content_Verst_WinUI.Logic
 {
     internal class InfoDialog
     {
+        private readonly Logger log;
+        public InfoDialog(Logger logger) { log = logger; }
         public async Task ShowErrorDialog(string message, Microsoft.UI.Xaml.XamlRoot xamlRoot)
         {
             var dialog = new ContentDialog

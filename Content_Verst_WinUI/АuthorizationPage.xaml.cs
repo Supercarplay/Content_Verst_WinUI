@@ -83,8 +83,8 @@ namespace Content_Verst_WinUI
             {
                 Warning_AUTH.Visibility = Visibility.Visible;
                 Btn_Authorization_system.IsEnabled = true;
-                Warning_AUTH.Text = "Нет подключения к базе данных! Перезагрузите приложение и попробуйте ещё раз";
-                throw;
+                Warning_AUTH.Text = "Нет подключения к базе данных! Включите VPN и попробуйте ещё раз";
+                Btn_Authorization_system.Content = "Войти";
             }
         }
 
