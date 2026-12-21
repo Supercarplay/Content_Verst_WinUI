@@ -155,5 +155,9 @@ namespace Content_Verst_WinUI
                 throw;
             }
         }
+        private void Btn_CloseApp_Click(object sender, RoutedEventArgs e)
+        {
+            ((App)Application.Current).Exit();
+        }
     }
 }
