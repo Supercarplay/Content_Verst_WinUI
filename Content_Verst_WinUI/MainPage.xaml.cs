@@ -41,12 +41,30 @@ namespace Content_Verst_WinUI
             LoadPost();
         }
 
-        public async void LoadPost() {
+        private async void LoadPost() {
+            var scroll = PostsTableView.VerticalOffset;
             var PostsAll = await service.GetAllPosts(((App)Application.Current).userSession.Id);
             var PostsList = PostsAll.Where(p => !p.IsPublished).ToList();
             PostsTableView.ItemsSource = PostsList;
+            PostsTableView.UpdateLayout();
+            FindScrollViewer(PostsTableView)?.ChangeView(null, scroll, null);
         }
-        
+
+        private static ScrollViewer? FindScrollViewer(DependencyObject element)
+        {
+            int count = VisualTreeHelper.GetChildrenCount(element);
+            for (int i = 0; i < count; i++)
+            {
+                if (VisualTreeHelper.GetChild(element, i) is DependencyObject child)
+                {
+                    if (child is ScrollViewer sv) return sv;
+                    var found = FindScrollViewer(child);
+                    if (found is not null) return found;
+                }
+            }
+            return null;
+        }
+
         private async void Update_TablePost_click(object sender, RoutedEventArgs e)
         {
             LoadPost();
