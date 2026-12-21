@@ -1,4 +1,4 @@
-﻿using Content_Verst_WinUI.Services;
+﻿using Content_Verst_WinUI.Logic;
 using Microsoft.Data.SqlClient;
 using Microsoft.UI.Xaml;
 using System;
@@ -7,12 +7,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Content_Verst_WinUI.Logic
+namespace Content_Verst_WinUI.Services
 {
-    internal class PostLogic
+    internal class PostService
     {
         private readonly Database db;
-        public PostLogic(Database database)
+        public PostService(Database database)
         {
             db = database;
         }
@@ -48,7 +48,7 @@ namespace Content_Verst_WinUI.Logic
             return postList;
         }
 
-        public async Task<bool> AddAsyncPost(string NamePost, string AboutPost)
+        public async Task<bool> AddAsyncPost(ContentElement NewPost)
         {
             return false;
         }
@@ -60,7 +60,7 @@ namespace Content_Verst_WinUI.Logic
         {
             return false;
         }
-        public async Task<bool> UpdateAsyncPost()
+        public async Task<bool> UpdateAsyncPost(ContentElement UpdatePost)
         {
             return false;
         }

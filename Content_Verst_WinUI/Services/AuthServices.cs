@@ -1,12 +1,11 @@
-﻿using Content_Verst_WinUI.Services;
-using Microsoft.Data.SqlClient;
+﻿using Microsoft.Data.SqlClient;
 using System;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Content_Verst_WinUI.Logic
+namespace Content_Verst_WinUI.Services
 {
     internal class AuthServices
     {

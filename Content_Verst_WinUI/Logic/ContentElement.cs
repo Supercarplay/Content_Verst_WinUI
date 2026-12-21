@@ -15,7 +15,7 @@ namespace Content_Verst_WinUI.Logic
         public string? AboutPost {  get; set; }
         public string? TextPost { get; set; }
         public string? ScriptPost { get; set; }
-        public string ViewMediaPost {  get; set; }
+        public string? ViewMediaPost {  get; set; }
         public string? FileURL {  get; set; }
         public bool IsPublished { get; set; }
         public bool IsApproved { get; set; }

@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Content_Verst_WinUI.Logic
+namespace Content_Verst_WinUI.Pages
 {
     internal class InfoDialog
     {

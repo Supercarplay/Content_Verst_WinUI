@@ -31,7 +31,8 @@ namespace Content_Verst_WinUI
     /// </summary>
     public sealed partial class MainPage : Page
     {
-        private PostLogic service;
+        private PostService service;
+        private int? editPostId;
         private DateTimeOffset? LocalDate { get; set; } = DateTimeOffset.Now;
 
         public MainPage()
@@ -121,6 +122,8 @@ namespace Content_Verst_WinUI
                         FileBox.Visibility = Visibility.Collapsed;
                         ComboBox_ViewMedia.SelectedIndex = 0;
                     }
+
+                    editPostId = postID;
                 }
                 else
                 {
@@ -173,7 +176,7 @@ namespace Content_Verst_WinUI
         private void Btn_Add_Post_click(object sender, RoutedEventArgs e)
         {
             PanelAddEdit_post.Visibility = Visibility.Visible;
-
+            editPostId = null;
         }
         private void Btn_Close_AddEdit_click(object sender, RoutedEventArgs e)
         {
@@ -221,7 +224,26 @@ namespace Content_Verst_WinUI
         }
         private async void Btn_SavePost_Click(object sender, RoutedEventArgs e)
         {
+            if (editPostId!=null && editPostId>=0)
+            {
+                var updatePost = new ContentElement();
+                DateTime selectedDate = PostDatePicker.Date?.DateTime.Date?? DateTime.Today;
+                TimeSpan selectedTime = PostTimePicker.Time;
+                DateTime newDateTime = selectedDate + selectedTime;
+                updatePost.ID = Convert.ToInt32(editPostId);
+                updatePost.dateTime = newDateTime;
+                updatePost.NamePost = NamePost.Text;
+                updatePost.AboutPost = AboutPost.Text;
+                updatePost.TextPost = TextPost.Text;
+                updatePost.ScriptPost = ScenarioPost.Text;
+                updatePost.ViewMediaPost = Convert.ToString(ComboBox_ViewMedia.SelectedItem);
+                updatePost.IsApproved=AprovedPost_CheckBox.IsChecked.GetValueOrDefault();
+                updatePost.IsPublished = ArchivePost_CheckBox.IsChecked.GetValueOrDefault();
+                var status = await service.UpdateAsyncPost(updatePost);
+            }else if (Btn_SavePost.Tag == null)
+            {
 
+            }
         }
     }
 }
