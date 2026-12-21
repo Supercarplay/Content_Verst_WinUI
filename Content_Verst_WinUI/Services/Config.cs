@@ -32,10 +32,20 @@ namespace Content_Verst_WinUI.Services
     }
 
     public class AppConfig { 
-        public string Server { get; set; }
-        public string DatabaseName {  get; set; }
-        public string User { get; set; }
-        public string Password { get; set; }
-        public bool TrustServerCertificate { get; set; }
+        public DatabaseConfig Database {  get; set; }
+        public PathConfig Path { get; set; }
+        
+    }
+
+    public class DatabaseConfig{
+        public string? Server { get; set; }
+        public string? DatabaseName { get; set; }
+        public string? User { get; set; }
+        public string? Password { get; set; }
+        public bool? TrustServerCertificate { get; set; }
+    }
+
+    public class PathConfig {
+        public string? Path { get; set; }
     }
 }

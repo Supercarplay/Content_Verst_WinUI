@@ -11,11 +11,11 @@ namespace Content_Verst_WinUI.Services
             Config config = new Config();
             var settings = config.readConfig();
             connectionString =
-                       $"Server={settings.Server};" +
-                       $"Database={settings.DatabaseName};" +
-                       $"User Id={settings.User};" +
-                       $"Password={settings.Password};" +
-                       $"TrustServerCertificate={settings.TrustServerCertificate};" +
+                       $"Server={settings.Database.Server};" +
+                       $"Database={settings.Database.DatabaseName};" +
+                       $"User Id={settings.Database.User};" +
+                       $"Password={settings.Database.Password};" +
+                       $"TrustServerCertificate={settings.Database.TrustServerCertificate};" +
                        $"Connection Timeout=5;";
         }
         
