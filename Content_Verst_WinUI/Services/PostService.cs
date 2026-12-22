@@ -78,7 +78,7 @@ namespace Content_Verst_WinUI.Services
                     throw new PersonalException("Добавить пост не удалось!");
                 }
             }catch (Exception ex) {
-                ((App)Application.Current).log.Error(ex.ToString());
+                ((App)Application.Current).log.Error(ex.Message);
                 throw new PersonalException("Добавить пост не удалось. Причина в логах.");
             }
         }
@@ -107,7 +107,7 @@ namespace Content_Verst_WinUI.Services
             }
             catch (Exception ex)
             {
-                ((App)Application.Current).log.Error(ex.ToString());
+                ((App)Application.Current).log.Error(ex.Message);
                 throw new PersonalException("Удалить пост не удалось. Причина в логах.");
             }
         }
@@ -146,7 +146,7 @@ namespace Content_Verst_WinUI.Services
             }
             catch (Exception ex)
             {
-                ((App)Application.Current).log.Error(ex.ToString());
+                ((App)Application.Current).log.Error(ex.Message);
                 throw new PersonalException("Обновить пост не удалось. Причина в логах.");
             }
         }
