@@ -36,6 +36,7 @@ namespace Content_Verst_WinUI
         private int? editPostId;
         private DateTimeOffset? LocalDate { get; set; } = DateTimeOffset.Now;
         private App app = (App)Application.Current;
+        private FileSystem file = new();
 
         public MainPage()
         {
@@ -114,6 +115,7 @@ namespace Content_Verst_WinUI
 
                     if (postEdit.FileURL != null && postEdit.FileURL!="") { 
                         FileLink.Content = postEdit.FileURL.Substring(9);
+                        FileBox.Tag = postEdit.FileURL;
                         FileBox.Visibility = Visibility.Visible;
                         ComboBox_ViewMedia.SelectedItem = postEdit.ViewMediaPost;
                     }
@@ -159,8 +161,9 @@ namespace Content_Verst_WinUI
                         try
                         {
                             await logic.DeleteAsyncPost(postID);
+                            await file.DeleteFile(postDelete.FileURL);
                             LoadPost();
-                            await ((App)Application.Current).dialog.ShowInfoDialog("Пост успешно удалён!", this.XamlRoot);
+                            await app.dialog.ShowInfoDialog("Пост успешно удалён!", this.XamlRoot);
                         }
                         catch {
                             await app.dialog.ShowErrorDialog("Тест", XamlRoot);
@@ -170,7 +173,7 @@ namespace Content_Verst_WinUI
                 }
                 else
                 {
-                    await ((App)Application.Current).dialog.ShowErrorDialog("Пост не найден. Перезагрузите приложение!", this.XamlRoot);
+                    await app.dialog.ShowErrorDialog("Пост не найден. Перезагрузите приложение!", this.XamlRoot);
                 }
             }
         }
@@ -211,58 +214,108 @@ namespace Content_Verst_WinUI
         {
             if (sender is HyperlinkButton link && link.Tag is string FileName)
             {
-                logic.OpenFile(FileName);
+                file.OpenFile(FileName);
             }
             else if (sender is HyperlinkButton linkContent && linkContent.Content is string FileNameContent) {
                 DateTime date = PostDatePicker.Date?.DateTime.Date ?? DateTime.Today;
-                logic.OpenFile(FileNameContent, date);
+                file.OpenFile(FileNameContent, date);
             }
         }
 
-
         private async void AttachFile_Click(object sender, RoutedEventArgs e)
         {
-
+            var picker = new FileOpenPicker();
+            var hwnd = WindowNative.GetWindowHandle(App.Window);
+            InitializeWithWindow.Initialize(picker, hwnd);
+            picker.FileTypeFilter.Add(".jpg");
+            picker.FileTypeFilter.Add(".png");
+            picker.FileTypeFilter.Add(".pdf");
+            picker.FileTypeFilter.Add(".docx");
+            picker.FileTypeFilter.Add(".doc");
+            var result = await picker.PickSingleFileAsync();
+            if (result != null)
+            {
+                app.log.Info("Пользователь выбрал: " + result.Path);
+                FileLink.Tag = result.Path;
+                FileLink.Content = result.Name;
+            }
+            else
+            {
+                app.log.Info("Пользователь отменил выбор файла");
+            }
         }
 
         private async void DeleteFile_Click(object sender, RoutedEventArgs e)
         {
             ComboBox_ViewMedia.SelectedIndex = 0;
             FileBox.Visibility = Visibility.Collapsed;
+            FileBox.Tag = FileLink.Content;
+            FileLink.Content = "";
+            FileLink.Tag = null;
         }
         private async void Btn_SavePost_Click(object sender, RoutedEventArgs e)
         {
             try
             {
+                var Post = new ContentElement();
+                DateTime selectedDate = PostDatePicker.Date?.DateTime.Date ?? DateTime.Today;
+                TimeSpan selectedTime = PostTimePicker.Time;
+                DateTime newDateTime = selectedDate + selectedTime;
+                Post.ID = Convert.ToInt32(editPostId);
+                Post.dateTime = newDateTime;
+                Post.NamePost = NamePost.Text.Trim();
+                Post.AboutPost = AboutPost.Text.Trim();
+                Post.TextPost = TextPost.Text.Trim();
+                Post.ScriptPost = ScenarioPost.Text.Trim();
+                Post.ViewMediaPost = Convert.ToString(ComboBox_ViewMedia.SelectedItem);
+                if (FileLink.Content.ToString() == "") { Post.FileURL = null; }
+                else { Post.FileURL = FileLink.Content.ToString(); }
+                Post.IsApproved = AprovedPost_CheckBox.IsChecked.GetValueOrDefault();
+                Post.IsPublished = ArchivePost_CheckBox.IsChecked.GetValueOrDefault();
+                try
+                {
+                    if (editPostId != null && editPostId >= 0 && FileLink.Tag != null)
+                    {
+                        await file.OverriteFile(FileLink.Tag.ToString(), FileBox.Tag.ToString());
+                        app.log.Info("Файл перезаписан в существующей записи");
+                    }
+                    else if (editPostId != null && editPostId >= 0 && FileLink.Content.ToString() == "")
+                    {
+                        file.DeleteFile(FileBox.Tag.ToString());
+                        app.log.Info("Файл удалён");
+                    }
+                    else if (editPostId == null && FileLink.Tag != null)
+                    {
+                        file.SaveFile(FileLink.Tag.ToString());
+                        app.log.Info("Файл сохранён для нового поста");
+                    }
+                }
+                catch 
+                { 
+                
+                }
+
                 if (editPostId != null && editPostId >= 0)
                 {
-                    var updatePost = new ContentElement();
-                    DateTime selectedDate = PostDatePicker.Date?.DateTime.Date ?? DateTime.Today;
-                    TimeSpan selectedTime = PostTimePicker.Time;
-                    DateTime newDateTime = selectedDate + selectedTime;
-                    updatePost.ID = Convert.ToInt32(editPostId);
-                    updatePost.dateTime = newDateTime;
-                    updatePost.NamePost = NamePost.Text;
-                    updatePost.AboutPost = AboutPost.Text;
-                    updatePost.TextPost = TextPost.Text;
-                    updatePost.ScriptPost = ScenarioPost.Text;
-                    updatePost.ViewMediaPost = Convert.ToString(ComboBox_ViewMedia.SelectedItem);
-                    updatePost.IsApproved = AprovedPost_CheckBox.IsChecked.GetValueOrDefault();
-                    updatePost.IsPublished = ArchivePost_CheckBox.IsChecked.GetValueOrDefault();
-                    await logic.UpdateAsyncPost(updatePost);
-                    PanelAddEdit_post.Visibility = Visibility.Collapsed;
-                    LoadPost();
+                    await logic.UpdateAsyncPost(Post);
                 }
                 else if (Btn_SavePost.Tag == null)
                 {
-
+                    await logic.AddAsyncPost(Post);
                 }
+                PanelAddEdit_post.Visibility = Visibility.Collapsed;
+                LoadPost();
             }
             catch (ServerException ex)
             {
                 await app.dialog.ShowErrorDialog(ex.Message, XamlRoot);
+
             }
-            catch (Exception ex) {
+            catch (ValidException ex) {
+                await app.dialog.ShowErrorDialog(ex.Message, XamlRoot);
+            }
+            catch (Exception ex)
+            {
                 app.log.Error(ex.Message);
             }
         }

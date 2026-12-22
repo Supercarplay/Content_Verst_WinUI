@@ -14,54 +14,13 @@ namespace Content_Verst_WinUI.Logic
     internal class PostLogic
     {
         private PostService service = new(((App)Application.Current).db);
-        private App app = ((App)Application.Current);
+        private App app = (App)Application.Current;
 
         public async Task<List<ContentElement>> GetPostsAsync(bool IsPublished) {
             var posts = await service.GetAllPosts(app.userSession.Id);
             if (IsPublished) { posts = posts.Where(p => p.IsPublished).ToList(); }
             else { posts = posts.Where(p => !p.IsPublished).ToList(); }
             return posts;
-        }
-
-        // ОТКРЫТИЕ ФАЙЛОВ
-        /// <summary>
-        /// Открытие файла из таблицы или без дополнений
-        /// </summary>
-        /// <param name="nameFiles">Название файла в система</param>
-        public async void OpenFile(string nameFiles) 
-        {
-            Config config = new Config();
-            var settings = config.readConfig();
-            string? path = settings.Path.Path;
-            if (!string.IsNullOrEmpty(path))
-            {
-                string pathFile = path+nameFiles;
-                var file = await StorageFile.GetFileFromPathAsync(pathFile);
-                if (File.Exists(pathFile)) {
-                    await Windows.System.Launcher.LaunchFileAsync(file);
-                }
-            }
-        }
-        /// <summary>
-        /// Открытыие файла с дополнением
-        /// </summary>
-        /// <param name="nameFiles">Название файла в система</param>
-        /// <param name="date">Дополнение в виде даты. Дополняется как "yyyyddMM_"</param>
-        public async void OpenFile(string nameFiles, DateTime date)
-        {
-            Config config = new Config();
-            var settings = config.readConfig();
-            string? path = settings.Path.Path;
-            if (!string.IsNullOrEmpty(path))
-            {
-                nameFiles = date.ToString("yyyyddMM") + "_" +nameFiles;
-                string pathFile = path + nameFiles;
-                var file = await StorageFile.GetFileFromPathAsync(pathFile);
-                if (File.Exists(pathFile))
-                {
-                    await Windows.System.Launcher.LaunchFileAsync(file);
-                }
-            }
         }
 
         // РАБОТА С ПОСТАМИ

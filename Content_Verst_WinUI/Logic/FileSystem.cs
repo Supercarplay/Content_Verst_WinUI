@@ -1,0 +1,89 @@
+﻿using Content_Verst_WinUI.Services;
+using Microsoft.UI.Xaml;
+using Microsoft.Windows.Storage.Pickers;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Windows.Storage;
+using Windows.UI.WindowManagement;
+
+namespace Content_Verst_WinUI.Logic
+{
+    internal class FileSystem
+    {
+        private string? path;
+        private PostService service = new(((App)Application.Current).db);
+
+        public FileSystem() {
+            Config config = new Config();
+            var settings = config.readConfig();
+            path = settings.Path.Path;
+        }
+
+        /// <summary>
+        /// Открытие файла из таблицы или без дополнений
+        /// </summary>
+        /// <param name="nameFiles">Название файла в система</param>
+        public async void OpenFile(string nameFiles)
+        {
+            if (!string.IsNullOrEmpty(path))
+            {
+                string pathFile = path + nameFiles;
+                
+                if (File.Exists(pathFile))
+                {
+                    var file = await StorageFile.GetFileFromPathAsync(pathFile);
+                    await Windows.System.Launcher.LaunchFileAsync(file);
+                }
+            }
+        }
+        /// <summary>
+        /// Открытыие файла с дополнением
+        /// </summary>
+        /// <param name="nameFiles">Название файла в система</param>
+        /// <param name="date">Дополнение в виде даты. Дополняется как "yyyyddMM_"</param>
+        public async void OpenFile(string nameFiles, DateTime date)
+        {
+            if (!string.IsNullOrEmpty(path))
+            {
+                nameFiles = date.ToString("yyyyddMM") + "_" + nameFiles;
+                string pathFile = path + nameFiles;
+                
+                if (File.Exists(pathFile))
+                {
+                    var file = await StorageFile.GetFileFromPathAsync(pathFile);
+                    await Windows.System.Launcher.LaunchFileAsync(file);
+                }
+            }
+        }
+
+        public async Task OverriteFile(string NewFilePath, string OldFileName)
+        {
+            string OldFilePath = path + OldFileName;
+            if (File.Exists(OldFilePath))
+            {
+                File.Delete(OldFilePath);
+            }
+            File.Copy(NewFilePath, OldFilePath);
+        }
+        public async Task SaveFile(string pathFiles)
+        {
+            if (File.Exists(path))
+            {
+                File.Copy(pathFiles, path);
+            }
+        }
+
+        public async Task DeleteFile(string NameFile) 
+        {
+            string FilePath = path + NameFile;
+            if (File.Exists(FilePath))
+            {
+                File.Delete(FilePath);
+            }
+        }
+    }
+}
