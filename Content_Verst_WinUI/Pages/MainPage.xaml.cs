@@ -32,15 +32,16 @@ namespace Content_Verst_WinUI
     /// </summary>
     public sealed partial class MainPage : Page
     {
-        private PostLogic logic=new();
+        private PostLogic logic;
         private int? editPostId;
         private DateTimeOffset? LocalDate { get; set; } = DateTimeOffset.Now;
         private App app = (App)Application.Current;
-        private FileSystem file = new();
+        internal FileSystem file = new();
 
         public MainPage()
         {
             InitializeComponent();
+            logic = new(file);
             LoadPost();
         }
 
@@ -115,7 +116,7 @@ namespace Content_Verst_WinUI
 
                     if (postEdit.FileURL != null && postEdit.FileURL!="") { 
                         FileLink.Content = postEdit.FileURL.Substring(9);
-                        FileBox.Tag = postEdit.FileURL;
+                        file.OldNameFile=postEdit.FileURL;
                         FileBox.Visibility = Visibility.Visible;
                         ComboBox_ViewMedia.SelectedItem = postEdit.ViewMediaPost;
                     }
@@ -157,11 +158,10 @@ namespace Content_Verst_WinUI
                     var result = await confirmDialog.ShowAsync();
                     if (result == ContentDialogResult.Primary)
                     {
-
                         try
                         {
+                            file.OldNameFile = postDelete.FileURL;
                             await logic.DeleteAsyncPost(postID);
-                            await file.DeleteFile(postDelete.FileURL);
                             LoadPost();
                             await app.dialog.ShowInfoDialog("Пост успешно удалён!", this.XamlRoot);
                         }
@@ -169,7 +169,6 @@ namespace Content_Verst_WinUI
                             await app.dialog.ShowErrorDialog("Тест", XamlRoot);
                         }
                     }
-
                 }
                 else
                 {
@@ -236,8 +235,9 @@ namespace Content_Verst_WinUI
             if (result != null)
             {
                 app.log.Info("Пользователь выбрал: " + result.Path);
-                FileLink.Tag = result.Path;
+                file.NewPathFile = result.Path;
                 FileLink.Content = result.Name;
+                FileBox.Visibility = Visibility.Visible;
             }
             else
             {
@@ -251,7 +251,7 @@ namespace Content_Verst_WinUI
             FileBox.Visibility = Visibility.Collapsed;
             FileBox.Tag = FileLink.Content;
             FileLink.Content = "";
-            FileLink.Tag = null;
+            file.NewPathFile = null;
         }
         private async void Btn_SavePost_Click(object sender, RoutedEventArgs e)
         {
@@ -272,28 +272,6 @@ namespace Content_Verst_WinUI
                 else { Post.FileURL = FileLink.Content.ToString(); }
                 Post.IsApproved = AprovedPost_CheckBox.IsChecked.GetValueOrDefault();
                 Post.IsPublished = ArchivePost_CheckBox.IsChecked.GetValueOrDefault();
-                try
-                {
-                    if (editPostId != null && editPostId >= 0 && FileLink.Tag != null)
-                    {
-                        await file.OverriteFile(FileLink.Tag.ToString(), FileBox.Tag.ToString());
-                        app.log.Info("Файл перезаписан в существующей записи");
-                    }
-                    else if (editPostId != null && editPostId >= 0 && FileLink.Content.ToString() == "")
-                    {
-                        file.DeleteFile(FileBox.Tag.ToString());
-                        app.log.Info("Файл удалён");
-                    }
-                    else if (editPostId == null && FileLink.Tag != null)
-                    {
-                        file.SaveFile(FileLink.Tag.ToString());
-                        app.log.Info("Файл сохранён для нового поста");
-                    }
-                }
-                catch 
-                { 
-                
-                }
 
                 if (editPostId != null && editPostId >= 0)
                 {

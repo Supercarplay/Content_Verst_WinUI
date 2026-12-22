@@ -15,6 +15,8 @@ namespace Content_Verst_WinUI.Logic
     internal class FileSystem
     {
         private string? path;
+        public string? OldNameFile { get; set; }
+        public string NewPathFile { get; set; }
         private PostService service = new(((App)Application.Current).db);
 
         public FileSystem() {
@@ -60,26 +62,28 @@ namespace Content_Verst_WinUI.Logic
             }
         }
 
-        public async Task OverriteFile(string NewFilePath, string OldFileName)
+        public async Task OverwriteFile(string NewNameFile)
         {
-            string OldFilePath = path + OldFileName;
+            string OldFilePath = path + OldNameFile;
             if (File.Exists(OldFilePath))
             {
                 File.Delete(OldFilePath);
             }
-            File.Copy(NewFilePath, OldFilePath);
+            string ServerPath = path + NewNameFile;
+            File.Copy(NewPathFile, ServerPath);
         }
-        public async Task SaveFile(string pathFiles)
+        public async Task SaveFile(string NewNameFile)
         {
             if (File.Exists(path))
             {
-                File.Copy(pathFiles, path);
+                string ServerPath = path + NewNameFile;
+                File.Copy(NewPathFile, ServerPath);
             }
         }
 
-        public async Task DeleteFile(string NameFile) 
+        public async Task DeleteFile() 
         {
-            string FilePath = path + NameFile;
+            string FilePath = path + OldNameFile;
             if (File.Exists(FilePath))
             {
                 File.Delete(FilePath);
