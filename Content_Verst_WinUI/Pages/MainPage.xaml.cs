@@ -1,5 +1,6 @@
 using Content_Verst_WinUI.Logic;
 using Content_Verst_WinUI.Services;
+using Microsoft.Data.SqlClient;
 using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -31,21 +32,20 @@ namespace Content_Verst_WinUI
     /// </summary>
     public sealed partial class MainPage : Page
     {
-        private PostService service;
+        private PostLogic logic=new();
         private int? editPostId;
         private DateTimeOffset? LocalDate { get; set; } = DateTimeOffset.Now;
+        private App app = (App)Application.Current;
 
         public MainPage()
         {
             InitializeComponent();
-            service = new(((App)Application.Current).db);
             LoadPost();
         }
 
         private async void LoadPost() {
             var scroll = PostsTableView.VerticalOffset;
-            var PostsAll = await service.GetAllPosts(((App)Application.Current).userSession.Id);
-            var PostsList = PostsAll.Where(p => !p.IsPublished).ToList();
+            var PostsList = await logic.GetPostsAsync(false);
             PostsTableView.ItemsSource = PostsList;
             PostsTableView.UpdateLayout();
             FindScrollViewer(PostsTableView)?.ChangeView(null, scroll, null);
@@ -127,7 +127,7 @@ namespace Content_Verst_WinUI
                 }
                 else
                 {
-                    await ((App)Application.Current).InfoContext.ShowErrorDialog("Пост не найден. Перезагрузите приложение!", this.XamlRoot);
+                    await ((App)Application.Current).dialog.ShowErrorDialog("Пост не найден. Перезагрузите приложение!", this.XamlRoot);
                 }
             }
         }
@@ -146,7 +146,7 @@ namespace Content_Verst_WinUI
                     {
                         XamlRoot = this.XamlRoot,
                         Title = "Подтверждение удаления",
-                        Content = "Вы уверены, что хотите удалить этот пост? Это действие нельзя отменить.",
+                        Content = "Вы уверены, что хотите удалить этот пост?",
                         PrimaryButtonText = "Удалить",
                         CloseButtonText = "Отмена",
                         DefaultButton = ContentDialogButton.Close
@@ -158,18 +158,19 @@ namespace Content_Verst_WinUI
 
                         try
                         {
-                            service.DeleteAsyncPost(postID);
+                            await logic.DeleteAsyncPost(postID);
                             LoadPost();
-                            await ((App)Application.Current).InfoContext.ShowInfoDialog("Пост успешно удалён!", this.XamlRoot);
+                            await ((App)Application.Current).dialog.ShowInfoDialog("Пост успешно удалён!", this.XamlRoot);
                         }
                         catch {
+                            await app.dialog.ShowErrorDialog("Тест", XamlRoot);
                         }
                     }
 
                 }
                 else
                 {
-                    await ((App)Application.Current).InfoContext.ShowErrorDialog("Пост не найден. Перезагрузите приложение!", this.XamlRoot);
+                    await ((App)Application.Current).dialog.ShowErrorDialog("Пост не найден. Перезагрузите приложение!", this.XamlRoot);
                 }
             }
         }
@@ -208,8 +209,6 @@ namespace Content_Verst_WinUI
         }
         private async void FileLink_Click(object sender, RoutedEventArgs e)
         {
-            PostLogic logic = new PostLogic();
-
             if (sender is HyperlinkButton link && link.Tag is string FileName)
             {
                 logic.OpenFile(FileName);
@@ -233,25 +232,38 @@ namespace Content_Verst_WinUI
         }
         private async void Btn_SavePost_Click(object sender, RoutedEventArgs e)
         {
-            if (editPostId!=null && editPostId>=0)
+            try
             {
-                var updatePost = new ContentElement();
-                DateTime selectedDate = PostDatePicker.Date?.DateTime.Date?? DateTime.Today;
-                TimeSpan selectedTime = PostTimePicker.Time;
-                DateTime newDateTime = selectedDate + selectedTime;
-                updatePost.ID = Convert.ToInt32(editPostId);
-                updatePost.dateTime = newDateTime;
-                updatePost.NamePost = NamePost.Text;
-                updatePost.AboutPost = AboutPost.Text;
-                updatePost.TextPost = TextPost.Text;
-                updatePost.ScriptPost = ScenarioPost.Text;
-                updatePost.ViewMediaPost = Convert.ToString(ComboBox_ViewMedia.SelectedItem);
-                updatePost.IsApproved=AprovedPost_CheckBox.IsChecked.GetValueOrDefault();
-                updatePost.IsPublished = ArchivePost_CheckBox.IsChecked.GetValueOrDefault();
-                service.UpdateAsyncPost(updatePost);
-            }else if (Btn_SavePost.Tag == null)
-            {
+                if (editPostId != null && editPostId >= 0)
+                {
+                    var updatePost = new ContentElement();
+                    DateTime selectedDate = PostDatePicker.Date?.DateTime.Date ?? DateTime.Today;
+                    TimeSpan selectedTime = PostTimePicker.Time;
+                    DateTime newDateTime = selectedDate + selectedTime;
+                    updatePost.ID = Convert.ToInt32(editPostId);
+                    updatePost.dateTime = newDateTime;
+                    updatePost.NamePost = NamePost.Text;
+                    updatePost.AboutPost = AboutPost.Text;
+                    updatePost.TextPost = TextPost.Text;
+                    updatePost.ScriptPost = ScenarioPost.Text;
+                    updatePost.ViewMediaPost = Convert.ToString(ComboBox_ViewMedia.SelectedItem);
+                    updatePost.IsApproved = AprovedPost_CheckBox.IsChecked.GetValueOrDefault();
+                    updatePost.IsPublished = ArchivePost_CheckBox.IsChecked.GetValueOrDefault();
+                    await logic.UpdateAsyncPost(updatePost);
+                    PanelAddEdit_post.Visibility = Visibility.Collapsed;
+                    LoadPost();
+                }
+                else if (Btn_SavePost.Tag == null)
+                {
 
+                }
+            }
+            catch (ServerException ex)
+            {
+                await app.dialog.ShowErrorDialog(ex.Message, XamlRoot);
+            }
+            catch (Exception ex) {
+                app.log.Error(ex.Message);
             }
         }
     }

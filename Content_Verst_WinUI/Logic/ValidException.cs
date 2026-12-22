@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace Content_Verst_WinUI.Logic
 {
-    internal class PersonalException : Exception
+    internal class ValidException:Exception
     {
-        public PersonalException(string message):base(message) { }
+        public ValidException(string message) : base(message) { }
     }
 }

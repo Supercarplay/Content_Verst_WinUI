@@ -11,8 +11,6 @@ namespace Content_Verst_WinUI.Pages
 {
     internal class InfoDialog
     {
-        private readonly Logger log;
-        public InfoDialog(Logger logger) { log = logger; }
         public async Task ShowErrorDialog(string message, Microsoft.UI.Xaml.XamlRoot xamlRoot)
         {
             var dialog = new ContentDialog

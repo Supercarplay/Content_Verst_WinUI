@@ -33,11 +33,10 @@ namespace Content_Verst_WinUI
         internal Database db = new Database();
         internal UserSession userSession { get; set; }
         internal Logger log = new();
-        internal InfoDialog InfoContext;
+        internal InfoDialog dialog=new();
         
         protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
         {
-            InfoContext = new InfoDialog(log);
             Window = new MainWindow();
             var rootFrame=Window.Content as Frame;
             //rootFrame?.Navigate(typeof(WaitingPage), typeof(MainPage));

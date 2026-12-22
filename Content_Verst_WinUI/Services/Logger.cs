@@ -27,11 +27,11 @@ namespace Content_Verst_WinUI.Services
         }
         public void Warn(string message) {
             using var writer = new StreamWriter(LogPath, true, Encoding.UTF8);
-            writer.WriteLine($"[{DateTimeOffset.Now}][INFO] {message}");
+            writer.WriteLine($"[{DateTimeOffset.Now}][WARN] {message}");
         }
         public void Error(string message) {
             using var writer = new StreamWriter(LogPath, true, Encoding.UTF8);
-            writer.WriteLine($"[{DateTimeOffset.Now}][INFO] {message}");
+            writer.WriteLine($"[{DateTimeOffset.Now}][ERROR] {message}");
         }
     }
 }
