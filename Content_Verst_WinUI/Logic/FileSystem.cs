@@ -74,11 +74,8 @@ namespace Content_Verst_WinUI.Logic
         }
         public async Task SaveFile(string NewNameFile)
         {
-            if (File.Exists(path))
-            {
-                string ServerPath = path + NewNameFile;
-                File.Copy(NewPathFile, ServerPath);
-            }
+            string ServerPath = path + NewNameFile;
+            File.Copy(NewPathFile, ServerPath);
         }
 
         public async Task DeleteFile() 

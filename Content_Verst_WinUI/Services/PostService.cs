@@ -65,8 +65,8 @@ namespace Content_Verst_WinUI.Services
             {
                 int UserID = ((App)Application.Current).userSession.Id;
                 await using var connection = await db.GetConnectionAsync();
-                string query = @"INSERT INTO TablePost Users_ID, Date_post, name_post, About_post, Text_post, Scencens_post, ViewMedia_post, Files, Published, Approved
-                            VALUES @ID, @Date_post, @name_post, @About_post, @Text_post, @Scencens_post, @ViewMedia_post, @Files, @Published, @Approved";
+                string query = @"INSERT INTO TablePost (Users_ID, Date_post, name_post, About_post, Text_post, Scencens_post, ViewMedia_post, Files, Published, Approved)
+                            VALUES (@ID, @Date_post, @name_post, @About_post, @Text_post, @Scencens_post, @ViewMedia_post, @Files, @Published, @Approved)";
                 using var command = new SqlCommand(query, connection);
                 command.Parameters.AddWithValue("@ID", UserID);
                 command.Parameters.AddWithValue("@Date_post", NewPost.dateTime);
@@ -91,7 +91,7 @@ namespace Content_Verst_WinUI.Services
             }
         }
         /// <summary>
-        /// Удаление выбранного поста из базы данных
+        /// Ассинхронное удаление выбранного поста из базы данных
         /// </summary>
         /// <param name="postId">ID поста, который подлежит удалению</param>
         public async Task DeleteAsyncPost(int postId)
