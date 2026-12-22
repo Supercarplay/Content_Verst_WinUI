@@ -49,7 +49,6 @@ namespace Content_Verst_WinUI.Services
                 return false;
             }
 
-
             string query = @"INSERT INTO Login (Name_Users, Password_Users) 
                             Values (@login, @password)";
 

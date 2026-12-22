@@ -50,11 +50,37 @@ namespace Content_Verst_WinUI.Services
         /// <summary>
         /// Ассинхроное добавление в базу данных поста
         /// </summary>
-        /// <param name="NewPost"></param>
-        /// <returns></returns>
+        /// <param name="NewPost">Пост который должен будет добавлен в Базу данных</param>
         public async void AddAsyncPost(ContentElement NewPost)
         {
-            
+            try
+            {
+                int UserID = ((App)Application.Current).userSession.Id;
+                await using var connection = await db.GetConnectionAsync();
+                string query = @"INSERT INTO TablePost Users_ID, Date_post, name_post, About_post, Text_post, Scencens_post, ViewMedia_post, Files, Published, Approved
+                            VALUES @ID, @Date_post, @name_post, @About_post, @Text_post, @Scencens_post, @ViewMedia_post, @Files, @Published, @Approved";
+                using var command = new SqlCommand(query, connection);
+                command.Parameters.AddWithValue("@ID", UserID);
+                command.Parameters.AddWithValue("@Date_post", NewPost.dateTime);
+                command.Parameters.AddWithValue("@name_post", NewPost.NamePost);
+                command.Parameters.AddWithValue("@About_post", NewPost.AboutPost);
+                command.Parameters.AddWithValue("@Text_post", NewPost.TextPost);
+                command.Parameters.AddWithValue("@Scencens_post", NewPost.ScriptPost);
+                command.Parameters.AddWithValue("@ViewMedia_post", NewPost.ViewMediaPost);
+                command.Parameters.AddWithValue("@Files", NewPost.FileURL);
+                command.Parameters.AddWithValue("@Published", NewPost.IsPublished);
+                command.Parameters.AddWithValue("@Approved", NewPost.IsApproved);
+
+                var count = await command.ExecuteNonQueryAsync();
+                if (count == 0)
+                {
+                    ((App)Application.Current).log.Warn("Добавить пост не удалось! Изменилось 0 строк!");
+                    throw new PersonalException("Добавить пост не удалось!");
+                }
+            }catch (Exception ex) {
+                ((App)Application.Current).log.Error(ex.ToString());
+                throw new PersonalException("Добавить пост не удалось. Причина в логах.");
+            }
         }
         /// <summary>
         /// Удаление выбранного поста из базы данных
@@ -62,11 +88,67 @@ namespace Content_Verst_WinUI.Services
         /// <param name="postId">ID поста, который подлежит удалению</param>
         public async void DeleteAsyncPost(int postId)
         {
-            
+            try
+            {
+                int UserID = ((App)Application.Current).userSession.Id;
+                await using var connection = await db.GetConnectionAsync();
+                string query = @"DELETE FROM TablePost
+                            WHERE ID=@postID AND Users_ID=@ID";
+                using var command = new SqlCommand(query, connection);
+                command.Parameters.AddWithValue("@postID", postId);
+                command.Parameters.AddWithValue("@ID", UserID);
+
+                var count = await command.ExecuteNonQueryAsync();
+                if (count == 0)
+                {
+                    ((App)Application.Current).log.Warn("Добавить пост не удалось! Изменилось 0 строк!");
+                    throw new PersonalException("Добавить пост не удалось!");
+                }
+            }
+            catch (Exception ex)
+            {
+                ((App)Application.Current).log.Error(ex.ToString());
+                throw new PersonalException("Удалить пост не удалось. Причина в логах.");
+            }
         }
+        /// <summary>
+        /// Обновление существеющих постов в базе данных
+        /// </summary>
+        /// <param name="UpdatePost">Пост подлежащий обновлению</param>
         public async void UpdateAsyncPost(ContentElement UpdatePost)
         {
-            
+            try
+            {
+                int UserID = ((App)Application.Current).userSession.Id;
+                await using var connection = await db.GetConnectionAsync();
+                string query = @"UPDATE INTO TablePost Date_post, name_post, About_post, Text_post, Scencens_post, ViewMedia_post, Files, Published, Approved
+                                VALUES @Date_post, @name_post, @About_post, @Text_post, @Scencens_post, @ViewMedia_post, @Files, @Published, @Approved
+                                WHERE ID=@postID AND Users_ID=@UsersID";
+                using var command = new SqlCommand(query, connection);
+                command.Parameters.AddWithValue("@postID", UpdatePost.ID);
+                command.Parameters.AddWithValue("@UsersID", UserID);
+                command.Parameters.AddWithValue("@Date_post", UpdatePost.dateTime);
+                command.Parameters.AddWithValue("@name_post", UpdatePost.NamePost);
+                command.Parameters.AddWithValue("@About_post", UpdatePost.AboutPost);
+                command.Parameters.AddWithValue("@Text_post", UpdatePost.TextPost);
+                command.Parameters.AddWithValue("@Scencens_post", UpdatePost.ScriptPost);
+                command.Parameters.AddWithValue("@ViewMedia_post", UpdatePost.ViewMediaPost);
+                command.Parameters.AddWithValue("@Files", UpdatePost.FileURL);
+                command.Parameters.AddWithValue("@Published", UpdatePost.IsPublished);
+                command.Parameters.AddWithValue("@Approved", UpdatePost.IsApproved);
+
+                var count = await command.ExecuteNonQueryAsync();
+                if (count == 0)
+                {
+                    ((App)Application.Current).log.Warn("Обновить пост не удалось! Изменилось 0 строк!");
+                    throw new PersonalException("Обновить пост не удалось!");
+                }
+            }
+            catch (Exception ex)
+            {
+                ((App)Application.Current).log.Error(ex.ToString());
+                throw new PersonalException("Обновить пост не удалось. Причина в логах.");
+            }
         }
     }
 }
