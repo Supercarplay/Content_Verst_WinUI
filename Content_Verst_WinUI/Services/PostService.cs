@@ -47,22 +47,26 @@ namespace Content_Verst_WinUI.Services
             }
             return postList;
         }
-
-        public async Task<bool> AddAsyncPost(ContentElement NewPost)
+        /// <summary>
+        /// Ассинхроное добавление в базу данных поста
+        /// </summary>
+        /// <param name="NewPost"></param>
+        /// <returns></returns>
+        public async void AddAsyncPost(ContentElement NewPost)
         {
-            return false;
+            
         }
         /// <summary>
         /// Удаление выбранного поста из базы данных
         /// </summary>
         /// <param name="postId">ID поста, который подлежит удалению</param>
-        public async Task<bool> DeleteAsyncPost(int postId)
+        public async void DeleteAsyncPost(int postId)
         {
-            return false;
+            
         }
-        public async Task<bool> UpdateAsyncPost(ContentElement UpdatePost)
+        public async void UpdateAsyncPost(ContentElement UpdatePost)
         {
-            return false;
+            
         }
     }
 }
