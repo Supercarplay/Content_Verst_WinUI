@@ -155,14 +155,14 @@ namespace Content_Verst_WinUI
                     var result = await confirmDialog.ShowAsync();
                     if (result == ContentDialogResult.Primary)
                     {
-                        var status = await service.DeleteAsyncPost(postID);
-                        if (!status)
+
+                        try
                         {
+                            service.DeleteAsyncPost(postID);
                             LoadPost();
                             await ((App)Application.Current).InfoContext.ShowInfoDialog("Пост успешно удалён!", this.XamlRoot);
                         }
-                        else{
-                            await ((App)Application.Current).InfoContext.ShowErrorDialog("Пост не удалён", this.XamlRoot);
+                        catch {
                         }
                     }
 
@@ -208,7 +208,16 @@ namespace Content_Verst_WinUI
         }
         private async void FileLink_Click(object sender, RoutedEventArgs e)
         {
-            
+            PostLogic logic = new PostLogic();
+
+            if (sender is HyperlinkButton link && link.Tag is string FileName)
+            {
+                logic.OpenFile(FileName);
+            }
+            else if (sender is HyperlinkButton linkContent && linkContent.Content is string FileNameContent) {
+                DateTime date = PostDatePicker.Date?.DateTime.Date ?? DateTime.Today;
+                logic.OpenFile(FileNameContent, date);
+            }
         }
 
 
@@ -239,7 +248,7 @@ namespace Content_Verst_WinUI
                 updatePost.ViewMediaPost = Convert.ToString(ComboBox_ViewMedia.SelectedItem);
                 updatePost.IsApproved=AprovedPost_CheckBox.IsChecked.GetValueOrDefault();
                 updatePost.IsPublished = ArchivePost_CheckBox.IsChecked.GetValueOrDefault();
-                var status = await service.UpdateAsyncPost(updatePost);
+                service.UpdateAsyncPost(updatePost);
             }else if (Btn_SavePost.Tag == null)
             {
 
