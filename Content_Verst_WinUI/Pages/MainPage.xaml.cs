@@ -43,8 +43,12 @@ namespace Content_Verst_WinUI
             InitializeComponent();
             logic = new(file);
             LoadPost();
+            LoadSettings();
         }
 
+        /// <summary>
+        /// Загрузка постов в Frame
+        /// </summary>
         private async void LoadPost() {
             var scroll = PostsTableView.VerticalOffset;
             var PostsList = await logic.GetPostsAsync(false);
@@ -53,6 +57,9 @@ namespace Content_Verst_WinUI
             FindScrollViewer(PostsTableView)?.ChangeView(null, scroll, null);
         }
 
+        /// <summary>
+        /// Функция отвественная за сохранение места нахождение скролла в таблице
+        /// </summary>
         private static ScrollViewer? FindScrollViewer(DependencyObject element)
         {
             int count = VisualTreeHelper.GetChildrenCount(element);
@@ -68,14 +75,14 @@ namespace Content_Verst_WinUI
             return null;
         }
 
+        /// <summary>
+        /// Обновление таблицы
+        /// </summary>
         private async void Update_TablePost_click(object sender, RoutedEventArgs e)
         {
             LoadPost();
         }
-        private void Btn_Archive_click(object sender, RoutedEventArgs e)
-        {
-            Frame?.Navigate(typeof(WaitingPage), typeof(ArchivePage));
-        }
+
         private void Btn_Open_Settings_click(object sender, RoutedEventArgs e)
         {
             SettingsContainer.Visibility = Visibility.Visible;
@@ -88,6 +95,18 @@ namespace Content_Verst_WinUI
         {
 
         }
+        private async void LoadSettings() 
+        { 
+            var settings = await settingsContainer.DataContext;
+        }
+        /// <summary>
+        /// Переход в архив
+        /// </summary>
+        private void Btn_Archive_click(object sender, RoutedEventArgs e)
+        {
+            Frame?.Navigate(typeof(WaitingPage), typeof(ArchivePage));
+        }
+        
         /// <summary>
         /// Редактирование постов из таблицы. Вывод панели редактирования
         /// </summary>
@@ -134,6 +153,7 @@ namespace Content_Verst_WinUI
                 }
             }
         }
+
         /// <summary>
         /// Удаление постов из таблицы и вызов функции удаления из базы данных
         /// </summary>
@@ -176,15 +196,46 @@ namespace Content_Verst_WinUI
                 }
             }
         }
+
+        /// <summary>
+        /// Открытие панели добавления/редактирования постов
+        /// </summary>
         private void Btn_Add_Post_click(object sender, RoutedEventArgs e)
         {
             PanelAddEdit_post.Visibility = Visibility.Visible;
             editPostId = null;
+
+            TextBlock_AddEdit_post.Text = "Добавление поста";
+            PanelAddEdit_post.Visibility = Visibility.Visible;
+            TextPanel.Visibility = Visibility.Collapsed;
+            MediaPanel.Visibility = Visibility.Collapsed;
+
+            NamePost.Text=null;
+            AboutPost.Text = null;
+            TextPost.Text = null;
+            ScenarioPost.Text = null;
+
+            PostDatePicker.Date = DateTime.Now;
+            //PostTimePicker.Time = DateTime.Now;
+
+            FileLink.Content = null;
+            FileLink.Tag=null;
+
+            FileBox.Visibility = Visibility.Collapsed;
+            ComboBox_ViewMedia.SelectedIndex = 0;
         }
+        
+        /// <summary>
+        /// Скрытие панели добавления/редактирования постов
+        /// </summary>
         private void Btn_Close_AddEdit_click(object sender, RoutedEventArgs e)
         {
             PanelAddEdit_post.Visibility = Visibility.Collapsed;
         }
+
+        /// <summary>
+        /// Панель внутри панели добавления/редактирования постов, отвечающая за наполнение текстом и сценария
+        /// </summary>
         private void Btn_TextPanel_Click(object sender, RoutedEventArgs e)
         {
             if (TextPanel.Visibility == Visibility.Visible)
@@ -197,6 +248,10 @@ namespace Content_Verst_WinUI
                 MediaPanel.Visibility = Visibility.Collapsed;
             }
         }
+
+        /// <summary>
+        /// Панель внутри панели добавления/редактирования постов, отвечающая за медиа наполненность
+        /// </summary>
         private void Btn_MediaPanel_Click(object sender, RoutedEventArgs e)
         {
             if (MediaPanel.Visibility == Visibility.Visible)
@@ -209,6 +264,10 @@ namespace Content_Verst_WinUI
                 TextPanel.Visibility = Visibility.Collapsed;
             }
         }
+        
+        /// <summary>
+        /// Открытие файла прикреплённого к посту
+        /// </summary>
         private async void FileLink_Click(object sender, RoutedEventArgs e)
         {
             if (sender is HyperlinkButton link && link.Tag is string FileName)
@@ -221,6 +280,9 @@ namespace Content_Verst_WinUI
             }
         }
 
+        /// <summary>
+        /// Выбор файла из системы
+        /// </summary>
         private async void AttachFile_Click(object sender, RoutedEventArgs e)
         {
             var picker = new FileOpenPicker();
@@ -245,14 +307,21 @@ namespace Content_Verst_WinUI
             }
         }
 
+        /// <summary>
+        /// Удаление файла из поста
+        /// </summary>
         private async void DeleteFile_Click(object sender, RoutedEventArgs e)
         {
             ComboBox_ViewMedia.SelectedIndex = 0;
             FileBox.Visibility = Visibility.Collapsed;
             FileBox.Tag = FileLink.Content;
-            FileLink.Content = "";
+            FileLink.Content = null;
             file.NewPathFile = null;
         }
+
+        /// <summary>
+        /// Кнопка сохранения постов
+        /// </summary>
         private async void Btn_SavePost_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -268,7 +337,7 @@ namespace Content_Verst_WinUI
                 Post.TextPost = TextPost.Text.Trim();
                 Post.ScriptPost = ScenarioPost.Text.Trim();
                 Post.ViewMediaPost = Convert.ToString(ComboBox_ViewMedia.SelectedItem);
-                if (FileLink.Content.ToString() == "") { Post.FileURL = null; }
+                if (FileLink.Content == null) { Post.FileURL = null; }
                 else { Post.FileURL = FileLink.Content.ToString(); }
                 Post.IsApproved = AprovedPost_CheckBox.IsChecked.GetValueOrDefault();
                 Post.IsPublished = ArchivePost_CheckBox.IsChecked.GetValueOrDefault();

@@ -47,7 +47,10 @@ namespace Content_Verst_WinUI.Logic
                 content.FileURL = content.dateTime.ToString("yyyddMM") + "_" + content.FileURL;
             }
             await service.AddAsyncPost(content);
-            await fileSystem.SaveFile(content.FileURL);
+            if (content.FileURL != null)
+            {
+                await fileSystem.SaveFile(content.FileURL);
+            }
         }
         public async Task DeleteAsyncPost(int id)
         {
@@ -77,7 +80,13 @@ namespace Content_Verst_WinUI.Logic
                 content.FileURL = content.dateTime.ToString("yyyddMM") + "_" + content.FileURL;
             }
             await service.UpdateAsyncPost(content);
-            await fileSystem.OverwriteFile(content.FileURL);
+            if (content.FileURL != null)
+            {
+                await fileSystem.OverwriteFile(content.FileURL);
+            }
+            else if (content.FileURL == null) {
+                await fileSystem.DeleteFile();
+            }
         }
     }
 }

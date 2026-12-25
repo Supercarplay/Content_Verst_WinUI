@@ -16,8 +16,7 @@ namespace Content_Verst_WinUI.Logic
     {
         private string? path;
         public string? OldNameFile { get; set; }
-        public string NewPathFile { get; set; }
-        private PostService service = new(((App)Application.Current).db);
+        public string? NewPathFile { get; set; }
 
         public FileSystem() {
             Config config = new Config();
@@ -64,6 +63,7 @@ namespace Content_Verst_WinUI.Logic
 
         public async Task OverwriteFile(string NewNameFile)
         {
+            if(NewNameFile!=null && NewPathFile!=null){ 
             string OldFilePath = path + OldNameFile;
             if (File.Exists(OldFilePath))
             {
@@ -71,20 +71,30 @@ namespace Content_Verst_WinUI.Logic
             }
             string ServerPath = path + NewNameFile;
             File.Copy(NewPathFile, ServerPath);
+            }
+            OldNameFile = null;
+            NewPathFile=null;
         }
         public async Task SaveFile(string NewNameFile)
         {
-            string ServerPath = path + NewNameFile;
-            File.Copy(NewPathFile, ServerPath);
+            if (NewPathFile != null)
+            {
+                string ServerPath = path + NewNameFile;
+                File.Copy(NewPathFile, ServerPath);
+            }
+            OldNameFile = null;
+            NewPathFile = null;
         }
 
-        public async Task DeleteFile() 
+        public async Task DeleteFile()
         {
             string FilePath = path + OldNameFile;
             if (File.Exists(FilePath))
             {
                 File.Delete(FilePath);
             }
+            OldNameFile = null;
+            NewPathFile = null;
         }
     }
 }
