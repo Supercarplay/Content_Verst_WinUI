@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Content_Verst_WinUI.Logic
 {
-    internal class SettingsItem
+    internal class SettingsInfo
     {
         public bool Visible_Data { get; set; }
         public bool Visible_Name { get; set; }
