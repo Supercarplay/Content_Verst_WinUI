@@ -63,21 +63,31 @@ namespace Content_Verst_WinUI
         /// </summary>
         private async void LoadSettings()
         {
-            var settings = await logicSettings.GetSettingsAsync();
-            VisibleData_CheckBox.IsChecked = settings.Visible_Data;
-            ColData.Visibility = settings.Visible_Data ? Visibility.Visible : Visibility.Collapsed;
-            VisibleName_CheckBox.IsChecked = settings.Visible_Name;
-            ColName.Visibility = settings.Visible_Name ? Visibility.Visible : Visibility.Collapsed;
-            VisibleAbout_CheckBox.IsChecked = settings.Visible_About;
-            ColAbout.Visibility = settings.Visible_About ? Visibility.Visible : Visibility.Collapsed;
-            VisibleText_CheckBox.IsChecked = settings.Visible_Text;
-            ColText.Visibility = settings.Visible_Text ? Visibility.Visible : Visibility.Collapsed;
-            VisibleScenario_CheckBox.IsChecked = settings.Visible_Scences;
-            ColScript.Visibility = settings.Visible_Scences ? Visibility.Visible : Visibility.Collapsed;
-            VisibleMedia_CheckBox.IsChecked = settings.Visible_Media;
-            ColMedia.Visibility = settings.Visible_Media ? Visibility.Visible : Visibility.Collapsed;
-            HasApproved_CheckBox.IsChecked = settings.has_Approved;
-            End_Word_textbox.Text = settings.End_Word;
+            try
+            {
+                var settings = await logicSettings.GetSettingsAsync();
+                VisibleData_CheckBox.IsChecked = settings.Visible_Data;
+                ColData.Visibility = settings.Visible_Data ? Visibility.Visible : Visibility.Collapsed;
+                VisibleName_CheckBox.IsChecked = settings.Visible_Name;
+                ColName.Visibility = settings.Visible_Name ? Visibility.Visible : Visibility.Collapsed;
+                VisibleAbout_CheckBox.IsChecked = settings.Visible_About;
+                ColAbout.Visibility = settings.Visible_About ? Visibility.Visible : Visibility.Collapsed;
+                VisibleText_CheckBox.IsChecked = settings.Visible_Text;
+                ColText.Visibility = settings.Visible_Text ? Visibility.Visible : Visibility.Collapsed;
+                VisibleScenario_CheckBox.IsChecked = settings.Visible_Scences;
+                ColScript.Visibility = settings.Visible_Scences ? Visibility.Visible : Visibility.Collapsed;
+                VisibleMedia_CheckBox.IsChecked = settings.Visible_Media;
+                ColMedia.Visibility = settings.Visible_Media ? Visibility.Visible : Visibility.Collapsed;
+                HasApproved_CheckBox.IsChecked = settings.has_Approved;
+                End_Word_textbox.Text = settings.End_Word;
+            }
+            catch (ServerException ex)
+            {
+                await app.dialog.ShowErrorDialog(ex.Message, XamlRoot);
+            }
+            catch (Exception ex) {
+                app.log.Error(ex.Message);
+            }
         }
 
         /// <summary>
@@ -173,7 +183,7 @@ namespace Content_Verst_WinUI
                 }
                 else
                 {
-                    await ((App)Application.Current).dialog.ShowErrorDialog("Пост не найден. Перезагрузите приложение!", this.XamlRoot);
+                    await app.dialog.ShowErrorDialog("Пост не найден. Обновите таблицу!", this.XamlRoot);
                 }
             }
         }
@@ -209,14 +219,18 @@ namespace Content_Verst_WinUI
                             LoadPost();
                             await app.dialog.ShowInfoDialog("Пост успешно удалён!", this.XamlRoot);
                         }
-                        catch {
-                            await app.dialog.ShowErrorDialog("Тест", XamlRoot);
+                        catch (ValidException ex)
+                        {
+                            await app.dialog.ShowErrorDialog(ex.Message, XamlRoot);
+                        }
+                        catch (Exception ex) {
+                            app.log.Error(ex.Message);
                         }
                     }
                 }
                 else
                 {
-                    await app.dialog.ShowErrorDialog("Пост не найден. Перезагрузите приложение!", this.XamlRoot);
+                    await app.dialog.ShowErrorDialog("Пост не найден. Обновите таблицу!", this.XamlRoot);
                 }
             }
         }

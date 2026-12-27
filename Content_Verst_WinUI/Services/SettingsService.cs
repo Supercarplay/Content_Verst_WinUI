@@ -49,7 +49,7 @@ namespace Content_Verst_WinUI.Services
             catch (SqlException ex)
             {
                 app.log.Error(ex.Message);
-                throw new ServerException("Обновить список постов не получилось. Восстановите соединение с сервером.");
+                throw new ServerException("Получить настройки пользователя не получилось. Восстановите соединение с сервером.");
             }
         }
 
