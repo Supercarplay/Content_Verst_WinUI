@@ -14,10 +14,11 @@ namespace Content_Verst_WinUI.Services
     {
         private readonly Database db;
         private App app = ((App)Application.Current);
+        private int UserID = ((App)Application.Current).userSession.Id;
         public SettingsService(Database dbApp) {
             db = dbApp;
         }
-        public async Task<SettingsInfo> GetSettingsAsync(int Userid) 
+        public async Task<SettingsInfo> GetSettingsAsync() 
         {
             SettingsInfo settings = new SettingsInfo();
             try
@@ -25,10 +26,10 @@ namespace Content_Verst_WinUI.Services
                 await using var connection = await db.GetConnectionAsync();
                 string query = @"SELECT Visible_Data, Visible_Name, Visible_About, Visible_Text, Visible_Scences, Visible_Media, has_Approved, End_Word
                         FROM UserSettings 
-                        WHERE Users_ID=@ID";
+                        WHERE ID_Users=@ID";
 
                 using var command = new SqlCommand(query, connection);
-                command.Parameters.AddWithValue("@ID", Userid);
+                command.Parameters.AddWithValue("@ID", UserID);
 
                 using var reader = await command.ExecuteReaderAsync();
 
@@ -54,7 +55,7 @@ namespace Content_Verst_WinUI.Services
 
         public async Task UpdateSettingsAsync(SettingsInfo settings)
         {
-            int UserID = app.userSession.Id;
+            
             try
             {
                 await using var connection = await db.GetConnectionAsync();

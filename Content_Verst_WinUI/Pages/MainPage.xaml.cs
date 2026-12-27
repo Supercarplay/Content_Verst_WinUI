@@ -32,7 +32,8 @@ namespace Content_Verst_WinUI
     /// </summary>
     public sealed partial class MainPage : Page
     {
-        private PostLogic logic;
+        private PostLogic logicPost;
+        private SettingsLogic logicSettings=new();
         private int? editPostId;
         private DateTimeOffset? LocalDate { get; set; } = DateTimeOffset.Now;
         private App app = (App)Application.Current;
@@ -41,7 +42,7 @@ namespace Content_Verst_WinUI
         public MainPage()
         {
             InitializeComponent();
-            logic = new(file);
+            logicPost = new(file);
             LoadPost();
             LoadSettings();
         }
@@ -51,10 +52,32 @@ namespace Content_Verst_WinUI
         /// </summary>
         private async void LoadPost() {
             var scroll = PostsTableView.VerticalOffset;
-            var PostsList = await logic.GetPostsAsync(false);
+            var PostsList = await logicPost.GetPostsAsync(false);
             PostsTableView.ItemsSource = PostsList;
             PostsTableView.UpdateLayout();
             FindScrollViewer(PostsTableView)?.ChangeView(null, scroll, null);
+        }
+
+        /// <summary>
+        /// Загрузка настроек аккаунта в Frame
+        /// </summary>
+        private async void LoadSettings()
+        {
+            var settings = await logicSettings.GetSettingsAsync();
+            VisibleData_CheckBox.IsChecked = settings.Visible_Data;
+            ColData.Visibility = settings.Visible_Data ? Visibility.Visible : Visibility.Collapsed;
+            VisibleName_CheckBox.IsChecked = settings.Visible_Name;
+            ColName.Visibility = settings.Visible_Name ? Visibility.Visible : Visibility.Collapsed;
+            VisibleAbout_CheckBox.IsChecked = settings.Visible_About;
+            ColAbout.Visibility = settings.Visible_About ? Visibility.Visible : Visibility.Collapsed;
+            VisibleText_CheckBox.IsChecked = settings.Visible_Text;
+            ColText.Visibility = settings.Visible_Text ? Visibility.Visible : Visibility.Collapsed;
+            VisibleScenario_CheckBox.IsChecked = settings.Visible_Scences;
+            ColScript.Visibility = settings.Visible_Scences ? Visibility.Visible : Visibility.Collapsed;
+            VisibleMedia_CheckBox.IsChecked = settings.Visible_Media;
+            ColMedia.Visibility = settings.Visible_Media ? Visibility.Visible : Visibility.Collapsed;
+            HasApproved_CheckBox.IsChecked = settings.has_Approved;
+            End_Word_textbox.Text = settings.End_Word;
         }
 
         /// <summary>
@@ -81,6 +104,7 @@ namespace Content_Verst_WinUI
         private async void Update_TablePost_click(object sender, RoutedEventArgs e)
         {
             LoadPost();
+            LoadSettings();
         }
 
         private void Btn_Open_Settings_click(object sender, RoutedEventArgs e)
@@ -95,10 +119,7 @@ namespace Content_Verst_WinUI
         {
 
         }
-        private async void LoadSettings() 
-        { 
-            var settings = await settingsContainer.DataContext;
-        }
+        
         /// <summary>
         /// Переход в архив
         /// </summary>
@@ -145,6 +166,9 @@ namespace Content_Verst_WinUI
                         ComboBox_ViewMedia.SelectedIndex = 0;
                     }
 
+                    AprovedPost_CheckBox.IsChecked=postEdit.IsApproved;
+                    ArchivePost_CheckBox.IsChecked=postEdit.IsPublished;
+
                     editPostId = postID;
                 }
                 else
@@ -181,7 +205,7 @@ namespace Content_Verst_WinUI
                         try
                         {
                             file.OldNameFile = postDelete.FileURL;
-                            await logic.DeleteAsyncPost(postID);
+                            await logicPost.DeleteAsyncPost(postID);
                             LoadPost();
                             await app.dialog.ShowInfoDialog("Пост успешно удалён!", this.XamlRoot);
                         }
@@ -344,11 +368,11 @@ namespace Content_Verst_WinUI
 
                 if (editPostId != null && editPostId >= 0)
                 {
-                    await logic.UpdateAsyncPost(Post);
+                    await logicPost.UpdateAsyncPost(Post);
                 }
                 else if (Btn_SavePost.Tag == null)
                 {
-                    await logic.AddAsyncPost(Post);
+                    await logicPost.AddAsyncPost(Post);
                 }
                 PanelAddEdit_post.Visibility = Visibility.Collapsed;
                 LoadPost();

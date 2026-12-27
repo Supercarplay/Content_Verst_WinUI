@@ -128,22 +128,27 @@
                                   SelectionMode="None"
                                   HeadersVisibility="Columns">
                         <tv:TableView.Columns>
-                            <tv:TableViewTextColumn Header="Дата" Binding="{Binding dateTime}" 
+                            <tv:TableViewTextColumn x:Name="ColData"
+                                                    Header="Дата" Binding="{Binding dateTime}" 
                                                     Width="*" MaxWidth="120"
                                                     ElementStyle="{StaticResource CellTextStyle}"/>
-                            <tv:TableViewTextColumn Header="Название" Binding="{Binding NamePost}" 
+                            <tv:TableViewTextColumn x:Name="ColName"
+                                                    Header="Название" Binding="{Binding NamePost}" 
                                                     Width="*" MaxWidth="200"
                                                     ElementStyle="{StaticResource CellTextStyle}"/>
-                            <tv:TableViewTextColumn Header="Описание" Binding="{Binding AboutPost}" 
+                            <tv:TableViewTextColumn x:Name="ColAbout"
+                                                    Header="Описание" Binding="{Binding AboutPost}" 
                                                     Width="*" MaxWidth="200"
                                                     ElementStyle="{StaticResource CellTextStyle}"/>
-                            <tv:TableViewTextColumn Header="Текст" Binding="{Binding TextPost}" 
-                                                    Width="*" CanFilter="False"
+                            <tv:TableViewTextColumn x:Name="ColText"
+                                                    Header="Текст" Binding="{Binding TextPost}" 
+                                                    Width="*"
                                                     ElementStyle="{StaticResource CellTextStyle}"/>
-                            <tv:TableViewTextColumn Header="Сценарий" Binding="{Binding ScriptPost}" 
-                                                    Width="*" CanFilter="False"
+                            <tv:TableViewTextColumn x:Name="ColScript"
+                                                    Header="Сценарий" Binding="{Binding ScriptPost}" 
+                                                    Width="*"
                                                     ElementStyle="{StaticResource CellTextStyle}"/>
-                            <tv:TableViewTemplateColumn Header="Медиа">
+                            <tv:TableViewTemplateColumn x:Name="ColMedia" Header="Медиа">
                                 <tv:TableViewTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <HyperlinkButton Content="{Binding ViewMediaPost}"
@@ -153,7 +158,7 @@
                                     </DataTemplate>
                                 </tv:TableViewTemplateColumn.CellTemplate>
                             </tv:TableViewTemplateColumn>
-                            <tv:TableViewTemplateColumn Header="Действия">
+                            <tv:TableViewTemplateColumn x:Name="ColAction" Header="Действия">
                                     <tv:TableViewTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="5">

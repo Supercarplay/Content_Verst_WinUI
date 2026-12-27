@@ -52,7 +52,7 @@ public sealed partial class ArchivePage : Page
     private async void LoadSettingsToUI()
     {
         // 1. Загружаем из БД в память
-        await Settings.LoadAsync(currentUserId, _db);
+        //await SettingsLogic.LoadAsync(currentUserId, _db);
 
         // 2. Применяем из памяти к UI элементам (подставь свои реальные x:Name чекбоксов)
         //VisibleData_CheckBox.IsChecked = Settings.Current.Visible_Data;
