@@ -1,3 +1,4 @@
+using Content_Verst_WinUI.Logic;
 using Content_Verst_WinUI.Services;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -51,7 +52,7 @@ public sealed partial class ArchivePage : Page
     private async void LoadSettingsToUI()
     {
         // 1. Загружаем из БД в память
-        await Settings.LoadAsync(currentUserId, _db);
+        //await SettingsLogic.LoadAsync(currentUserId, _db);
 
         // 2. Применяем из памяти к UI элементам (подставь свои реальные x:Name чекбоксов)
         //VisibleData_CheckBox.IsChecked = Settings.Current.Visible_Data;
@@ -71,8 +72,8 @@ public sealed partial class ArchivePage : Page
     {
         try
         {
-            var posts = await _db.GetPostsByUserIdAsync(currentUserId);
-            PostsListView.ItemsSource = posts;
+            //var posts = await _db.GetPostsByUserIdAsync(currentUserId);
+            //PostsListView.ItemsSource = posts;
         }
         catch (Exception ex)
         {
@@ -88,12 +89,7 @@ public sealed partial class ArchivePage : Page
     }
     private void Btn_Return_Archive_click(object sender, RoutedEventArgs e)
     {
-        var navData = new NavigationData
-        {
-            TargetPage = typeof(MainPage),
-            UserId = currentUserId
-        };
-        this.Frame?.Navigate(typeof(WaitingPage), navData);
+        this.Frame?.Navigate(typeof(WaitingPage));
     }
     private void Btn_Open_Settings_click(object sender, RoutedEventArgs e)
     {

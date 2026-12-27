@@ -7,9 +7,9 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
-    <Page.Resources>
+    <!--<Page.Resources>
         <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="Gray"/>
-    </Page.Resources>
+    </Page.Resources>-->
 
     <Grid>
         <!--Окно авторизации-->
@@ -54,7 +54,8 @@
                             CornerRadius="20"
                             Foreground="white"
                             Background="DarkRed"
-                            HorizontalAlignment="Right"/>
+                            HorizontalAlignment="Right"
+                            Click="Btn_CloseApp_Click"/>
 
                     <TextBox x:Name="Login_User"
                              Grid.Row="1" Grid.ColumnSpan="2" Margin="0 20 0 0"
@@ -145,24 +146,36 @@
                     <TextBox x:Name="New_Login_User"
                              Grid.Row="1" Grid.ColumnSpan="2" Margin="0 20 0 0"
                              PlaceholderForeground="Gray" PlaceholderText="Логин"
-                             Background="White"/>
+                             Background="White"
+                             Foreground="Black"/>
                     <PasswordBox x:Name="New_Password_User"
                                  Grid.Row="2" Grid.ColumnSpan="2" Margin="0 10 0 0"
                                  PlaceholderText="Пароль"
                                  Background="White"
-                                 IsPasswordRevealButtonEnabled="True"/>
+                                 Foreground="Black"
+                                 IsPasswordRevealButtonEnabled="True">
+                        <PasswordBox.Resources>
+                            <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="Gray"/>
+                        </PasswordBox.Resources>
+                    </PasswordBox>
                     <PasswordBox x:Name="New_Password_User_repeat"
                                  Grid.Row="3" Grid.ColumnSpan="2" Margin="0 10 0 0"
                                  PlaceholderText="Повторите пароль"
                                  Background="White"
-                                 IsPasswordRevealButtonEnabled="True"/>   
+                                 Foreground="Black"
+                                 IsPasswordRevealButtonEnabled="True">
+                        <PasswordBox.Resources>
+                            <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="Gray"/>
+                        </PasswordBox.Resources>
+                    </PasswordBox>
 
                     <TextBlock x:Name="Warning"
                                Grid.Row="4" Grid.ColumnSpan="2" Margin="5"
                                Text="ЧЕКИНГ. Выводить ошибку из ответа БД"
                                FontFamily="Segoe UI Semibold"
                                Foreground="Red"
-                               Visibility="Collapsed"/>
+                               Visibility="Collapsed"
+                               TextWrapping="Wrap"/>
 
                     <Button x:Name="Btn_Registration_system"
                             Grid.Row="5" Grid.ColumnSpan="2"
@@ -172,6 +185,7 @@
                             Foreground="Black"
                             Content="Зарегистрироваться"
                             FontFamily="Segoe UI Semibold"
+                            Click="Btn_Registration_system_Click"
                             FontSize="15"/>
                     <HyperlinkButton x:Name="BTN_TypeofAuth_system"
                                      Click="BTN_TypeofAuth_system_Click"

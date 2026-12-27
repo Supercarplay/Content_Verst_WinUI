@@ -2,11 +2,11 @@
   "Database": {
     "Server": "localhost,1433",
     "DatabaseName": "YourDatabase",
-    "UserId": "YourUser",
+    "User": "YourUser",
     "Password": "YourPassword",
     "TrustServerCertificate": true
   },
-  "App": {
-    "CurrentUserId": 1
+  "Path": {
+    "Path": "pathInServer"
   }
 }
