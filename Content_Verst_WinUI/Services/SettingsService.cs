@@ -68,7 +68,7 @@ namespace Content_Verst_WinUI.Services
                                     Visible_Media = @Visible_Media,
                                     has_Approved = @has_Approved,
                                     End_Word = @End_Word 
-                                WHERE Users_ID=@ID";
+                                WHERE ID_Users=@ID";
 
                 using var command = new SqlCommand(query, connection);
                 command.Parameters.AddWithValue("@Visible_Data", settings.Visible_Data);

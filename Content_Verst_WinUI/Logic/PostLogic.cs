@@ -44,7 +44,7 @@ namespace Content_Verst_WinUI.Logic
                 content.ViewMediaPost = "Ничего";
             }
             else {
-                content.FileURL = content.dateTime.ToString("yyyddMM") + "_" + content.FileURL;
+                content.FileURL = content.dateTime.ToString("yyyyddMM") + "_" + content.FileURL;
             }
             await service.AddAsyncPost(content);
             if (content.FileURL != null)
@@ -77,7 +77,7 @@ namespace Content_Verst_WinUI.Logic
             }
             else
             {
-                content.FileURL = content.dateTime.ToString("yyyddMM") + "_" + content.FileURL;
+                content.FileURL = content.dateTime.ToString("yyyyddMM") + "_" + content.FileURL;
             }
             await service.UpdateAsyncPost(content);
             if (content.FileURL != null)
